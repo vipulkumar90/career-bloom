@@ -1,11 +1,32 @@
 # Career Bloom
 
-A cozy, game-like English-learning PWA: help island clients with their career worries — in English — while your garden blooms.
+A cozy, game-like English-learning PWA. You run a tiny consulting office on a garden island, help animal clients with their career worries in English, and watch your garden bloom.
 
-> Status: tech spike. Live: https://career-bloom.career-bloom.workers.dev
+**Live:** https://career-bloom.career-bloom.workers.dev
+
+> Screenshot / GIF: to be added (needs a real-device capture).
+
+## What is in it (v1: Chapter 1, "Seedling Isle")
+- 8 story lessons on a journey map: greetings, describing the office, welcoming a first client, active listening, open questions, feelings, work talk, and a finale session.
+- 4 mini-games: **Grow It by Saying It** (speaking, plant grows with your accuracy), **Leaf Match** (vocabulary), **Session Choices** (pick the best consultant reply), **Sentence Garden** (order, fill the gap, fix the mistake).
+- Japanese UI with English content. A renamable companion, town and office.
+- Offline-first progress that syncs across devices (Supabase magic-link login).
+- Speaking uses the browser's Web Speech API. Every speaking task also works by typing or self-rating.
 
 ## Run locally
-`npm install`, copy `.env.example` to `.env.local` and fill the Supabase URL and anon key, then `npm run dev`.
+```bash
+npm install
+cp .env.example .env.local   # fill VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+npm run dev                  # http://localhost:5173
+npm test                     # Vitest
+npm run build
+```
+Dev only: add `?preview` to a URL to skip login while building screens.
 
-## Tech (planned)
-Vite + React + TypeScript · Motion · Zustand + IndexedDB · Supabase · Web Speech API · PWA · Cloudflare Pages
+## Privacy
+The app stores no audio. When you use the microphone, Chrome's speech recognition may send the audio to Google's servers to turn it into text. Only the recognised text of missed phrases is saved with your progress.
+
+## Tech
+Vite · React · TypeScript (strict) · Zustand + IndexedDB · Supabase (Postgres with row-level security) · Web Speech API · vite-plugin-pwa · Vitest · Cloudflare Workers (static assets)
+
+Original characters and art only.
