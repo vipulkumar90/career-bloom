@@ -46,8 +46,40 @@ export interface LeafMatchContent {
   pairs: LeafMatchPair[]
 }
 
-// session-choices and sentence-garden content types arrive with D3.
-export type RoundContent = SayItContent | LeafMatchContent
+export interface SGBase {
+  id: string
+  ja: string
+  grammarTag: string
+  vocabIds?: string[]
+}
+export interface SGOrderItem extends SGBase {
+  mode: 'order'
+  answer: string
+  acceptAlso?: string[]
+}
+export interface SGGapItem extends SGBase {
+  mode: 'gap'
+  before: string
+  after: string
+  answer: string
+  options: string[]
+}
+export interface SGFixItem extends SGBase {
+  mode: 'fix'
+  sentence: string
+  errorIndex: number
+  correction: string
+  fixOptions: string[]
+}
+export type SentenceGardenItem = SGOrderItem | SGGapItem | SGFixItem
+export interface SentenceGardenContent {
+  gameId: 'sentence-garden'
+  lessonId: LessonId
+  items: SentenceGardenItem[]
+}
+
+// session-choices content type arrives next.
+export type RoundContent = SayItContent | LeafMatchContent | SentenceGardenContent
 
 export interface LessonMeta {
   id: LessonId

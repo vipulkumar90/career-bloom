@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LESSONS, getLesson } from './index'
+import { EXPLAIN_JA } from './grammar'
 import { bestMatch, matchScore } from '../games/sayit/match'
 
 // Counts come from lessons.md "Item counts per lesson per game".
@@ -44,7 +45,7 @@ describe('written lesson content', () => {
       })
       it('item ids are unique and follow the pattern', () => {
         const ids = l.rounds.flatMap((r) =>
-          r.gameId === 'say-it' ? r.items.map((i) => i.id) : r.pairs.map((p) => p.id),
+          r.gameId === 'leaf-match' ? r.pairs.map((p) => p.id) : r.items.map((i) => i.id),
         )
         expect(new Set(ids).size).toBe(ids.length)
         for (const id of ids) expect(id).toMatch(new RegExp(`^${l.id}-(say|leaf|ses|sg)-\\d{2}$`))
@@ -54,9 +55,12 @@ describe('written lesson content', () => {
           if (r.gameId === 'say-it')
             for (const i of r.items)
               for (const v of i.vocabIds ?? []) expect(vocabIds, `${i.id} -> ${v}`).toContain(v)
-          else
+          else if (r.gameId === 'leaf-match')
             for (const p of r.pairs)
               expect(vocabIds, `${p.id} -> ${p.vocabId}`).toContain(p.vocabId)
+          else
+            for (const i of r.items)
+              for (const v of i.vocabIds ?? []) expect(vocabIds, `${i.id} -> ${v}`).toContain(v)
         }
       })
       it('say-it targets are scoreable and 2-12 words; leaf decks have 4-10 pairs', () => {
@@ -77,9 +81,21 @@ describe('written lesson content', () => {
               expect(words).toBeLessThanOrEqual(12)
               expect(i.ja.length).toBeGreaterThan(0)
             }
-          } else {
+          } else if (r.gameId === 'leaf-match') {
             expect(r.pairs.length).toBeGreaterThanOrEqual(4)
             expect(r.pairs.length).toBeLessThanOrEqual(10)
+          } else {
+            expect(r.items.length).toBeGreaterThanOrEqual(4)
+            for (const i of r.items) {
+              if (i.mode === 'fix') {
+                const words = i.sentence.split(' ')
+                expect(i.errorIndex, i.id).toBeLessThan(words.length)
+                expect(i.fixOptions, i.id).toContain(i.correction)
+                expect(words[i.errorIndex], i.id).not.toBe(i.correction)
+              }
+              if (i.mode === 'gap') expect(i.options, i.id).toContain(i.answer)
+              expect(EXPLAIN_JA[i.grammarTag], `${i.id} grammarTag`).toBeTruthy()
+            }
           }
         }
       })

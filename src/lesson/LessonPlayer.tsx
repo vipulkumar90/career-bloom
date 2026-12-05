@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { getLesson, lessonMeta } from '../content'
 import type { DialogueLine, LessonContent } from '../content/types'
 import SayIt from '../games/sayit/SayIt'
+import SentenceGarden from '../games/garden/SentenceGarden'
 import LeafMatch from '../games/leafmatch/LeafMatch'
 import { useProgress } from '../store/progress'
 import { useNames } from '../lib/names'
@@ -114,11 +115,16 @@ function Player({ lesson }: { lesson: LessonContent }) {
         step.i + 1 < lesson.rounds.length ? { kind: 'round', i: step.i + 1 } : { kind: 'end' },
       )
     }
-    return round.gameId === 'say-it' ? (
-      <SayIt key={step.i} content={round} onDone={done} onExit={exit} />
-    ) : (
-      <LeafMatch key={step.i} content={round} onDone={done} onExit={exit} />
-    )
+    switch (round.gameId) {
+      case 'say-it':
+        return <SayIt key={step.i} content={round} onDone={done} onExit={exit} />
+      case 'leaf-match':
+        return <LeafMatch key={step.i} content={round} onDone={done} onExit={exit} />
+      case 'sentence-garden':
+        return <SentenceGarden key={step.i} content={round} onDone={done} onExit={exit} />
+      default:
+        return null
+    }
   }
   const total = results.reduce((s, r) => s + r.leaves, 0)
   return (

@@ -554,3 +554,103 @@ input:focus-visible {
     transform: none;
   }
 }
+
+/* sentence-garden */
+.garden {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: center;
+  text-align: center;
+}
+.garden-ja {
+  margin: 0;
+  color: var(--g-muted);
+}
+.row,
+.tray,
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+.row {
+  min-height: 64px;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, #8a5a34 14%, white);
+  border: 2px dashed color-mix(in srgb, #8a5a34 45%, transparent);
+}
+.tile,
+.word {
+  min-height: 48px;
+  padding: 0 1rem;
+  border-radius: 4px 16px 4px 16px;
+  border: 2px solid var(--g-line);
+  background: var(--g-card);
+  font: inherit;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  color: var(--g-ink);
+  cursor: pointer;
+}
+.tile.placed {
+  border-color: var(--g-leaf);
+  background: color-mix(in srgb, var(--g-leaf) 18%, white);
+}
+.tile.again,
+.word.again {
+  border-style: dashed;
+  border-color: var(--g-blue);
+}
+.punct {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--g-muted);
+}
+.gap-sentence {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  margin: 0;
+  text-wrap: balance;
+}
+.hole {
+  display: inline-block;
+  min-width: 4.5rem;
+  padding: 0 0.4rem;
+  border-bottom: 3px dotted #8a5a34;
+  color: var(--g-muted);
+}
+.hole.filled {
+  color: var(--g-leaf);
+  border-bottom-style: solid;
+}
+.options {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.chip.on {
+  border-color: var(--g-green);
+  border-width: 3px;
+  background: color-mix(in srgb, var(--g-leaf) 18%, white);
+}
+.word.weed {
+  border-bottom: 3px wavy var(--g-gold);
+}
+.word.flower {
+  color: var(--g-leaf);
+  border-color: var(--g-leaf);
+}
+.instr {
+  margin: 0;
+  color: var(--g-muted);
+}
