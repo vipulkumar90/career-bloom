@@ -794,3 +794,34 @@ input:focus-visible {
 .reply.no {
   border: 3px dashed var(--g-blue);
 }
+
+/* medal celebration */
+.toast-backdrop {
+  place-items: center;
+}
+.medal-toast {
+  border-radius: 20px;
+  justify-items: center;
+  text-align: center;
+  max-width: 22rem;
+  animation: pop 0.4s var(--ease-out);
+}
+.medal-toast h2,
+.medal-toast p {
+  margin: 0;
+}
+.medal-toast .en {
+  font-family: 'Nunito', sans-serif;
+  color: var(--g-muted);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .medal-toast {
+    animation: none;
+  }
+}

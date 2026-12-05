@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useSession } from './auth/useSession'
 import { useT } from './i18n'
 import { useProfile } from './store/profile'
+import MedalToast from './screens/MedalToast'
 import Check from './screens/Check'
 import Home from './screens/Home'
 import Login from './screens/Login'
@@ -47,6 +48,7 @@ function Shell() {
         <Route path="/lesson/:id" element={<LessonPlayer />} />
         <Route path="/check" element={<Check />} />
       </Routes>
+      {!inLesson && <MedalToast />}
       {!inLesson && (
         <nav className="tabs" aria-label="main">
           {tabs.map(([to, label, d]) => (
