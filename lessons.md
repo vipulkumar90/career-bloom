@@ -127,7 +127,7 @@ Each lesson uses the same fields in the same order so D2 can turn it into typed 
 - **Games:** `say-it`, `leaf-match`
 - **Career concept (easy English):** A career is not only a job. It is your whole life road: study, work, family and hobbies. A career consultant helps people think about their work and life. In Japan, キャリアコンサルタント is a national qualification (国家資格) since April 2016.
 - **Reuses from previous lesson:** none (first step).
-- **New this lesson:** introducing yourself with *be*.
+- **New this lesson:** greetings and self-introduction (name, where from, what you do), with *be*.
 
 ### c1-l2 · Opening the Office
 
@@ -168,8 +168,8 @@ Each lesson uses the same fields in the same order so D2 can turn it into typed 
 - **Pronunciation focus:** voiced *th* /ð/ in *this, that, there* (tongue between the teeth, not ザ). No extra vowel at the end: *desk* (not デスク), *sign*, *plant*.
 - **Games:** `leaf-match`, `sentence-garden` (first time)
 - **Career concept (easy English):** Before you talk, make a good place. The room is quiet and private. The client feels safe. The consultant keeps the client's story secret (守秘義務). This is part of the first process step, 相談場面の設定 (setting up the consultation).
-- **Reuses from previous lesson:** *be* (*The room is …*, *It's …*), greetings to welcome `{{companion}}` into the room.
-- **New this lesson:** describing a place with *There is / There are*.
+- **Reuses from previous lesson:** greetings and self-introduction (`{{companion}}` introduces itself to the desk; `{{player}}` introduces the office), with *be*.
+- **New this lesson:** describing places and things (*There is / There are*, prepositions of place, simple adjectives).
 
 ### c1-l3 · First Client (a shy rabbit)
 
@@ -209,8 +209,8 @@ Each lesson uses the same fields in the same order so D2 can turn it into typed 
 - **Pronunciation focus:** linking: *Can I* → "ca-nai", *help you* → "hel-pyu", *Could you* → "cu-dju". Intonation: yes/no question rises ↗ (*Is this your first time here?*), Wh-question falls ↘ (*How can I help you today?*).
 - **Games:** `say-it`, `session-choices` (first time), `leaf-match`
 - **Career concept (easy English):** The first minutes are very important. The consultant smiles, says hello and explains, "This is your time." Trust between client and consultant is called **rapport** (ラポール). Rapport starts here.
-- **Reuses from previous lesson:** describing the room (*There is a chair for you by the plants*), *be* questions (*Is this your first time?*).
-- **New this lesson:** polite questions with *can / could* (opening a session).
+- **Reuses from previous lesson:** describing the office (offering the seat by the plants), plus greetings and self-introduction (*Welcome to `{{office}}`. I'm `{{player}}`.*).
+- **New this lesson:** polite questions and session opening (*How can I help you today? Could you …? Please have a seat.*).
 
 ### c1-l4 · Just Listen
 
@@ -251,8 +251,8 @@ Each lesson uses the same fields in the same order so D2 can turn it into typed 
 - **Pronunciation focus:** warm falling intonation on *I see ↘* and *That sounds hard ↘* (a flat or rising tone sounds cold or surprised). /l/ vs /r/: *listen*, *really* (r: lips round, tongue does not touch).
 - **Games:** `say-it` (speaking-heavy: shadow backchannels with the right tone), `session-choices` (choose listen vs advise)
 - **Career concept (easy English):** Active listening (傾聴) means: listen with your whole body. Look at the client (eye contact), use a kind voice, nod, and stay on the client's topic. In Ivey's micro-skills this is called 「かかわり行動」 (attending behaviour). Short words like "I see" and "Mm-hm" tell the client, "Please talk more." (はげまし / minimal encouragers). Silence is also listening. Do not give advice too fast.
-- **Reuses from previous lesson:** opening lines (*Please have a seat. Could you tell me about yesterday?*) start every dialogue.
-- **New this lesson:** backchannelling (short listening responses).
+- **Reuses from previous lesson:** polite questions from c1-l3 (*Could you tell me about yesterday?*).
+- **New this lesson:** active listening and backchannelling (*I see. Mm-hm. That sounds hard. And then?*).
 
 ### c1-l5 · Open the Door
 
@@ -292,8 +292,8 @@ Each lesson uses the same fields in the same order so D2 can turn it into typed 
 - **Pronunciation focus:** reductions: *Do you* → /dəjə/, *What do you* → "wha-da-ya". Linking: *Tell me more about it* → "tel-me-mo-ra-bou-tit". Stress the question word: **WHAT** do you like?
 - **Games:** `sentence-garden` (build open questions; fix question errors), `session-choices` (pick the open question)
 - **Career concept (easy English):** A **closed question** (閉ざされた質問) gets "yes" or "no". It checks facts. An **open question** (開かれた質問) starts with *What* or *How*. It invites a story. Use both. Be careful with *Why …?*: it can sound like blame. Try *What happens when …?* instead.
-- **Reuses from previous lesson:** backchannels (*I see. And then?*) after each answer.
-- **New this lesson:** open vs closed questions.
+- **Reuses from previous lesson:** active listening (backchannels between answers: *I see. And then?*).
+- **New this lesson:** open vs closed questions (*What / How / Tell me more* vs *Do / Are / Is*).
 
 ### c1-l6 · Feelings Garden
 
@@ -334,8 +334,8 @@ Each lesson uses the same fields in the same order so D2 can turn it into typed 
 - **Pronunciation focus:** /l/ vs /r/: *lonely, relieved, really, worried*. /v/ vs /b/: *nervous, relieved* (top teeth on the bottom lip for v). Word stress: **NER-vous**, **LONE-ly**, re-**LIEVED**, con-**FUSED**. Adjectives in *-ed* end softly: *tired* /taɪərd/, *worried* /ˈwɜːrid/ (no extra vowel).
 - **Games:** `leaf-match` (feeling word ↔ picture), `sentence-garden` (fill the gap / fix: *You feel ___ because ___*), `say-it` (say the reflection with a kind voice)
 - **Career concept (easy English):** **Reflecting feelings** (感情の反映) means: say the client's feeling back in simple words. The client thinks, "You understand me." Carl Rogers called this **empathic understanding** (共感的理解): feel the client's world "as if" it is your own, but do not lose yourself.
-- **Reuses from previous lesson:** open questions (*How do you feel when …? What is the hardest part?*) to find the feeling.
-- **New this lesson:** reflecting a feeling (*You feel ___ because ___*).
+- **Reuses from previous lesson:** open questions (*How do you feel when …? What is the hardest part?*).
+- **New this lesson:** emotion words and empathy: reflecting a feeling (*You feel ___ because ___*).
 
 ### c1-l7 · The Robot Who Wants a New Job
 
@@ -377,8 +377,8 @@ Each lesson uses the same fields in the same order so D2 can turn it into typed 
 - **Pronunciation focus:** *-ing* ends in /ŋ/ (not イング-u): *watering, talking, standing*. *work* /wɜːrk/ vs *walk* /wɔːk/. /w/ + /ɔː/ in *water* (not ウォーター with a strong t; American /ˈwɔːtər/ often has a soft "d"-like t).
 - **Games:** `sentence-garden` (gap + fix: present simple vs continuous), `leaf-match` (jobs and garden words), `session-choices` (respond without judging)
 - **Career concept (easy English):** Accept the client as they are. Do not judge ("A robot can't change jobs!"). Rogers called this **unconditional positive regard** (無条件の肯定的配慮). Also: a job is one part of a career. Gearwell's likes (plants, bees, walking, talking) are clues for his next step (this leads to 自己理解, Chapter 2; Gearwell returns in Chapter 4).
-- **Reuses from previous lesson:** reflecting feelings (*You feel bored because you stand in one place all day.*), open questions.
-- **New this lesson:** present simple vs present continuous to talk about jobs.
+- **Reuses from previous lesson:** emotion words and empathy (*You feel bored because you stand in one place all day.*), plus open questions.
+- **New this lesson:** jobs and likes/dislikes, with present simple (habits: *I water plants every day*) vs present continuous (now / these days: *I am feeling bored*).
 
 ### c1-l8 · Session Day (finale)
 
@@ -677,7 +677,8 @@ Lesson 8 of every chapter is "Session Day" (finale using all that chapter's skil
 ### Chapter 2 · Riverbend Village (A2+) · Self-understanding with Holland's RIASEC
 
 - **Grammar:** past simple (regular/irregular, *Did you …?*), *enjoy / be good at* + -ing, comparatives & superlatives, *can / could* for ability.
-- **Theory:** Holland's six types (RIASEC) and the hexagon; people and work environments described with the same six types; a 2–3 letter code.
+- **Clients:** Ripple (river otter: tried five part-time jobs, "likes nothing"), Wren (Session Day). Clover sends a thank-you bun.
+- **Theory:** Holland's six types (RIASEC) and the hexagon; people and work environments described with the same six types; a 2–3 letter code. RIASEC is a mirror, not a box.
 - **Lessons:**
   1. River Welcome: *What did you do yesterday?* (past simple)
   2. When I Was Little: childhood likes (*What did you like as a child?*)
@@ -686,12 +687,13 @@ Lesson 8 of every chapter is "Session Day" (finale using all that chapter's skil
   5. Persuaders and Organizers: Enterprising & Conventional
   6. The Hexagon Map: comparatives (*closer, more similar, the most*)
   7. Strengths Tree: *I'm good at …*, *I could … when I was …*
-  8. Session Day: a client who is unsure what they like → promotion to Junior Consultant
+  8. Session Day: **Wren** (songbird) — everyone says "You should sing", but she is not sure what *she* likes → promotion to Junior Consultant
 
 ### Chapter 3 · Tidepool Harbor (B1) · Life roles with Super's life-career rainbow
 
 - **Grammar:** present perfect (*Have you ever …? for / since*), *be going to*, *too much / not enough*, *have to / don't have to*; agreeing and disagreeing politely (group session).
-- **Theory:** Super's life-span, life-space theory; life roles and five life stages; the rainbow shows how much time and energy each role takes.
+- **Clients:** Clover returns (first returning client; her problem is time, not interests), Marlo (Session Day).
+- **Theory:** Super's life-span, life-space theory; nine life roles (Super, 1980) and five life stages; the rainbow shows how much time and energy each role takes.
 - **Lessons:**
   1. Many Hats: life roles (child, student, worker, citizen …)
   2. The Rainbow Chart: drawing your roles
@@ -700,11 +702,12 @@ Lesson 8 of every chapter is "Session Day" (finale using all that chapter's skil
   5. Worker and Parent: two roles collide (*have to / don't have to*)
   6. Group Session: polite agreeing and disagreeing
   7. Balance Plan: *I'm going to …*
-  8. Session Day: a client with two competing life roles → promotion to Consultant
+  8. Session Day: **Marlo** (sea turtle) — harbor master plus caring for his elderly mother; draws his rainbow and finds one small balance step → promotion to Consultant
 
 ### Chapter 4 · Circuit Grove (B1) · Understanding work and the future of work
 
 - **Grammar:** simple passive (*is done by machines*), *will / might / may* for predictions, *need to*, *Have you tried …?*
+- **Clients:** Gearwell returns (sensors now water automatically: reskilling), Ripple returns (wants a green job, plans a learning path), Kibi (Session Day).
 - **Theory:** 仕事の理解 (job information: tasks, skills, conditions) and 自己啓発の支援 (trying things: job shadowing, internships, short courses); reskilling (リスキリング); green jobs. Labour-market facts must be checked at writing time (no fixed numbers in this outline).
 - **Lessons:**
   1. Gears and Jobs: industries and job information
@@ -714,11 +717,12 @@ Lesson 8 of every chapter is "Session Day" (finale using all that chapter's skil
   5. Green Jobs
   6. Job Hunt Map: reading a simple job ad
   7. Try It First: *Have you tried …?* (short experiences)
-  8. Session Day: a client whose job is changing because of AI → promotion to Senior Consultant
+  8. Session Day: **Kibi** (delivery robot) — his route is changing because of new AI logistics; research how the work is changing and list skills that transfer → promotion to Senior Consultant
 
 ### Chapter 5 · Mistpeak Ridge (B1+) · Values and decisions with Schein's career anchors
 
 - **Grammar:** first & second conditional, *should / could* for advice and options, verb + to-infinitive (*decide to, plan to*), relative clauses (*a job which …, a person who …*).
+- **Clients:** Bramble returns (two job offers: lead the Seedling mail team or a delivery-drone project), Marlo returns (promotion means moving away from his mother), Hazel (Session Day). **Tansy** (young squirrel) is the trainee `{{player}}` mentors all chapter (not a client).
 - **Theory:** Schein's eight career anchors (what you will not give up); decision-making support; simple, concrete goal setting.
 - **Lessons:**
   1. What Matters Most: values words
@@ -728,11 +732,12 @@ Lesson 8 of every chapter is "Session Day" (finale using all that chapter's skil
   5. What If …?: first & second conditional
   6. Choosing Well: *should / could*, deciding
   7. Goal Steps: small, clear goals with a date (*I plan to … by …*)
-  8. Session Day: `{{player}}` mentors a new trainee through a hard choice → promotion to Lead Consultant
+  8. Session Day: **Hazel** (mountain goat) — mountain guide or cliff-school teacher? Name anchors, compare two paths, write one small clear goal; Tansy observes and helps → promotion to Lead Consultant
 
 ### Chapter 6 · Lantern Bay (B2−) · Action, change and chance with Krumboltz
 
 - **Grammar:** past continuous + past simple (*I was working when …*), present perfect continuous, reported speech (*You said that …*), *I wish …*
+- **Clients:** Wren returns (moved away and came back; a chance meeting opens a new path), Kibi (follow-up on his own new career), Hazel (guest speaker who now does both jobs), Clover (final client).
 - **Theory:** planned happenstance (five skills), action plans (方策の実行), adapting to new work (新たな仕事への適応), follow-up and closing the process (相談過程の総括).
 - **Lessons:**
   1. Lucky Surprises: chance events (*I was … when …*)
@@ -742,7 +747,7 @@ Lesson 8 of every chapter is "Session Day" (finale using all that chapter's skil
   5. New Place, New Job: adapting (*I've been working …*)
   6. Follow-up Call: reported speech (*Last time you said that …*)
   7. Looking Back: summarizing the whole process
-  8. Session Day: the final client is a returning Ch1 client with an unexpected life change → promotion to Certified Career Consultant
+  8. Session Day: **Clover** (final client, returning from Ch1) — her bakery has burned; every skill from Ch1–6; she leads part of the talk herself and `{{companion}}` runs the follow-up alone → promotion to Certified Career Consultant
 
 ---
 

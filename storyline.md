@@ -132,7 +132,7 @@ Every chapter follows the same shape: **hook → lessons that stack one skill ea
 
 ### Ch3 — Tidepool Harbor (Junior → Consultant · B1)
 - **Hook:** Clover arrives on the harbor ferry — the first returning client. She uses the new assessment corner from Ch2, but her problem isn't about interests: it's about time.
-- **Skill:** life roles and balance — Super's life-career rainbow (roles like child, student, worker, homemaker, citizen, leisure across a life span).
+- **Skill:** life roles and balance — Super's life-career rainbow (life roles such as child, student, leisurite, citizen, worker and homemaker across a life span; Super named nine).
 - **Clients:** Clover (returning), Marlo (sea turtle, Session Day).
 - **Session Day:** Marlo — listening + interests (Ch1–2) + drawing his "rainbow" of roles and finding a small balance step.
 - **Promotion:** rank **Consultant** (no prefix — a real milestone); office adds a **group-session room**; the **Circuit Grove** bridge opens.
