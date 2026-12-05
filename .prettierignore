@@ -1,0 +1,4 @@
+dist
+.impeccable
+node_modules
+*.md

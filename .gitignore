@@ -12,3 +12,5 @@ changes.md
 test-report.md
 decisions.md
 playtest-feedback.md
+*.tsbuildinfo
+dev-dist
