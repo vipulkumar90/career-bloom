@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { CH1, RANKS } from '../content/ch1'
+import { LESSONS } from '../content/lessons'
+import { RANKS } from '../content/ranks'
+import { currentLessonIndex, useProgress } from '../store/progress'
 import { useT } from '../i18n'
 import scene from '../assets/plates/scene.webp'
 import logoFlower from '../assets/plates/logo-flower.webp'
@@ -21,8 +23,7 @@ const BADGE = {
   Certified: bCertified,
 } as const
 
-// Placeholder progress until D4 wires the real store: lessons 1-4 done, 5 current.
-const DONE = 4
+// Level and weekly goal are placeholders until D4 (XP and weekly goals).
 const LEVEL = 3
 const GOAL = { done: 2, of: 3 }
 
@@ -43,7 +44,10 @@ const Check = () => (
 export default function Home() {
   const t = useT()
   const nav = useNavigate()
-  const current = CH1[DONE]
+  const rounds = useProgress((st) => st.rounds)
+  const DONE = Math.min(currentLessonIndex(rounds), LESSONS.length - 1)
+  const allDone = currentLessonIndex(rounds) >= LESSONS.length
+  const current = LESSONS[DONE]
   const lessonRegion = (i: number) => `r-lesson-${i + 1}`
 
   return (
@@ -87,8 +91,9 @@ export default function Home() {
         </ol>
 
         <ol className="lessons" aria-label="Seedling Isle">
-          {CH1.map((l, i) => {
-            const state = i < DONE ? 'done' : i === DONE ? 'current' : 'locked'
+          {LESSONS.map((l, i) => {
+            const state =
+              i < DONE || (allDone && i === DONE) ? 'done' : i === DONE ? 'current' : 'locked'
             return (
               <li key={l.id} className={`pill ${state} ${lessonRegion(i)}`}>
                 <button
@@ -98,7 +103,7 @@ export default function Home() {
                   onClick={() => nav(`/lesson/${l.id}`)}
                 >
                   <span className="num">{i + 1}</span>
-                  <span className="ttl">{l.title}</span>
+                  <span className="ttl">{l.titleEn}</span>
                   {state === 'done' && <Check />}
                 </button>
               </li>
@@ -106,7 +111,7 @@ export default function Home() {
           })}
         </ol>
 
-        <p className="bubble r-bubble">{t('home.bubble')}</p>
+        <p className="bubble r-bubble">{current.bubbleJa}</p>
         <img className="plate r-sprout" src={sprout} alt={t('home.sproutAlt')} />
 
         <div className="today-card r-today-card" aria-hidden="true" />
@@ -114,8 +119,8 @@ export default function Home() {
         <span className="today-num r-today-badge" aria-hidden="true">
           {DONE + 1}
         </span>
-        <h2 className="today-title r-today-title">{current.title}</h2>
-        <p className="today-sub r-today-sub">{'topic' in current ? current.topic : ''}</p>
+        <h2 className="today-title r-today-title">{current.titleEn}</h2>
+        <p className="today-sub r-today-sub">{current.topicJa}</p>
         <button
           type="button"
           className="go r-today-go"

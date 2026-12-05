@@ -9,6 +9,11 @@ export type Op = {
 }
 
 const K = key('outbox')
+const DEAD = key('outbox-dead')
+
+/** 0 = no response (offline), 5xx = server, 401/408/429 = try again later. Other 4xx will never succeed. */
+export const isRetryable = (status: number) =>
+  status === 0 || status >= 500 || [401, 408, 429].includes(status)
 let flushing = false
 
 async function read(): Promise<Op[]> {
@@ -33,10 +38,20 @@ export async function flush() {
     let q = await read()
     while (q.length) {
       const [op, ...rest] = q
-      const { error } = await supabase
+      const { error, status } = await supabase
         .from(op.table)
         .upsert({ ...op.row, user_id: uid }, { ignoreDuplicates: op.table === 'xp_events' })
-      if (error) break // keep the op, retry next time
+      if (error) {
+        // A rejected row (constraint or policy, 4xx) can never succeed: park it so it cannot block
+        // every later write. Network and server errors keep the op for the next flush.
+        if (!isRetryable(status)) {
+          await idbSet(DEAD, [...((await idbGet<Op[]>(DEAD)) ?? []), op])
+          q = rest
+          await idbSet(K, q)
+          continue
+        }
+        break
+      }
       q = rest
       await idbSet(K, q)
     }

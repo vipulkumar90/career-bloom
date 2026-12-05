@@ -13,3 +13,11 @@ describe('outbox', () => {
     expect(q.filter((o) => o.table === 'xp_events')).toHaveLength(1)
   })
 })
+
+import { isRetryable } from './outbox'
+describe('isRetryable', () => {
+  it('retries offline, server, auth-expired and rate-limit errors; parks other 4xx', () => {
+    expect([0, 500, 503, 401, 408, 429].every(isRetryable)).toBe(true)
+    expect([400, 403, 404, 409, 422].some(isRetryable)).toBe(false)
+  })
+})
