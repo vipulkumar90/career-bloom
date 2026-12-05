@@ -15,8 +15,8 @@ export default function Check() {
   async function tryListen() {
     setSpeechMsg('聞いてるよ…話してね')
     try {
-      const r = await listen()
-      setHeard(`${r.transcript} (${Math.round(r.confidence * 100)}%)`)
+      const alts = await listen()
+      setHeard(alts[0] ?? '')
       setSpeechMsg('')
     } catch (e) {
       setSpeechMsg(`うまくいかなかった: ${(e as Error).message}`)

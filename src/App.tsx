@@ -1,4 +1,5 @@
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import LessonPlayer from './lesson/LessonPlayer'
 import { useEffect, useState } from 'react'
 import { useSession } from './auth/useSession'
 import { useT } from './i18n'
@@ -23,6 +24,7 @@ function Shell() {
       window.removeEventListener('offline', off)
     }
   }, [])
+  const inLesson = useLocation().pathname.startsWith('/lesson/')
   const tabs = [
     ['/', 'tabs.map', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14'],
     ['/medals', 'tabs.medals', 'M12 14a5 5 0 100-10 5 5 0 000 10zM8.5 14L6 21l6-3 6 3-2.5-7'],
@@ -39,34 +41,29 @@ function Shell() {
         <Route path="/" element={<Home />} />
         <Route path="/medals" element={<Medals />} />
         <Route path="/profile" element={<Profile />} />
-        <Route
-          path="/lesson/:id"
-          element={
-            <main>
-              <p>{t('home.soon')}</p>
-            </main>
-          }
-        />
+        <Route path="/lesson/:id" element={<LessonPlayer />} />
         <Route path="/check" element={<Check />} />
       </Routes>
-      <nav className="tabs" aria-label="main">
-        {tabs.map(([to, label, d]) => (
-          <NavLink key={to} to={to} end>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d={d} />
-            </svg>
-            {t(label)}
-          </NavLink>
-        ))}
-      </nav>
+      {!inLesson && (
+        <nav className="tabs" aria-label="main">
+          {tabs.map(([to, label, d]) => (
+            <NavLink key={to} to={to} end>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d={d} />
+              </svg>
+              {t(label)}
+            </NavLink>
+          ))}
+        </nav>
+      )}
     </>
   )
 }
