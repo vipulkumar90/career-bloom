@@ -747,7 +747,7 @@ Lesson 8 of every chapter is "Session Day" (finale using all that chapter's skil
   5. New Place, New Job: adapting (*I've been working …*)
   6. Follow-up Call: reported speech (*Last time you said that …*)
   7. Looking Back: summarizing the whole process
-  8. Session Day: **Clover** (final client, returning from Ch1) — her bakery has burned; every skill from Ch1–6; she leads part of the talk herself and `{{companion}}` runs the follow-up alone → promotion to Certified Career Consultant
+  8. Session Day: **Clover** (final client, returning from Ch1) — a storm has flooded her bakery; every skill from Ch1–6; she leads part of the talk herself and `{{companion}}` runs the follow-up alone → promotion to Certified Career Consultant
 
 ---
 

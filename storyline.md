@@ -100,7 +100,7 @@ An old red deer with moss growing on her antlers and round reading glasses. She 
 
 | # | Name | Species | Chapter(s) | First career worry | Returns with… |
 |---|---|---|---|---|---|
-| 1 | **Clover** | shy rabbit | Ch1 (L3–L6) → Ch3 → **Ch6 finale** | Starting a job at the bakery but too shy to talk to customers. | **Ch3:** now head baker, but also caring for her little brothers — work role vs. family role. **Ch6:** the bakery burns down in a storm; unexpected change (final client of the game). |
+| 1 | **Clover** | shy rabbit | Ch1 (L3–L6) → Ch3 → **Ch6 finale** | Starting a job at the bakery but too shy to talk to customers. | **Ch3:** now head baker, but also caring for her little brothers — work role vs. family role. **Ch6:** a storm floods the bakery; unexpected change — the town helps rebuild (final client of the game). |
 | 2 | **Gearwell** | old garden-watering robot (wooden case, copper can for a hand) | Ch1 (L7) → Ch4 | Bored of watering; wants a new job but only knows watering. | **Ch4:** a new sensor network now waters automatically. His job is disappearing because of AI — reskilling. |
 | 3 | **Bramble** | young hedgehog | Ch1 (L8 Session Day) → Ch5 | Wants to join the island mail team but worries he is too slow. | **Ch5:** offered two jobs — run the mail team on Seedling, or a delivery-drone project on Circuit Grove. Hard choice between two paths (career anchors). |
 | 4 | **Ripple** | river otter | Ch2 → Ch4 | Has tried five part-time jobs and "likes nothing." | **Ch4:** wants a green job (river clean-up tech) but feels behind; planning a learning path. |
@@ -152,7 +152,7 @@ Every chapter follows the same shape: **hook → lessons that stack one skill ea
 - **Promotion:** rank **Lead Consultant**; `{{player}}` officially **mentors the new trainee** (Tansy gets her own desk); the **Lantern Bay** bridge opens.
 
 ### Ch6 — Lantern Bay (Lead → Certified Career Consultant · B2−)
-- **Hook:** Tansy, trained in Ch5, now runs the Seedling desk, so `{{player}}` and `{{companion}}` can sail to the summit. A storm night: news that Clover's bakery has burned.
+- **Hook:** Tansy, trained in Ch5, now runs the Seedling desk, so `{{player}}` and `{{companion}}` can sail to the summit. A storm night: news that the storm has flooded Clover's bakery.
 - **Skill:** action, change and chance — Krumboltz's planned happenstance (curiosity, persistence, flexibility, optimism, risk-taking), and follow-up after a session.
 - **Clients:** Wren (returning), Kibi (returning), **Clover (final client, returning from Ch1)**. Hazel guest-speaks.
 - **Session Day (game finale):** Clover — every skill from Ch1–6 in one session; she is no longer shy and leads part of the conversation herself. `{{companion}}` runs the follow-up step alone.
