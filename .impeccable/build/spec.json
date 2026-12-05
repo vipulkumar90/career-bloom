@@ -1,0 +1,2294 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-05T16:48:55.121Z",
+  "comp": ".impeccable/mocks/comp-varB.png",
+  "warnings": [
+    "region scene: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region badge-certified: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region badge-senior: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region badge-associate: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region badge-junior: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region badge-trainee: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region today-card: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region today-badge: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)"
+  ],
+  "uncoveredInkCells": [],
+  "compSize": {
+    "width": 898,
+    "height": 1751
+  },
+  "aspect": 0.5128,
+  "orientation": "portrait",
+  "palette": [
+    {
+      "hex": "#f7f5e7",
+      "coverage": 0.5986
+    },
+    {
+      "hex": "#e4e8b9",
+      "coverage": 0.1261
+    },
+    {
+      "hex": "#5eb9f7",
+      "coverage": 0.109
+    },
+    {
+      "hex": "#325840",
+      "coverage": 0.0969
+    },
+    {
+      "hex": "#15403d",
+      "coverage": 0.0693
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.036,
+      "strength": 0.3119
+    },
+    {
+      "y": 0.076,
+      "strength": 0.4873
+    },
+    {
+      "y": 0.116,
+      "strength": 0.7242
+    },
+    {
+      "y": 0.176,
+      "strength": 0.3676
+    },
+    {
+      "y": 0.224,
+      "strength": 0.3105
+    },
+    {
+      "y": 0.268,
+      "strength": 0.3884
+    },
+    {
+      "y": 0.316,
+      "strength": 0.4058
+    },
+    {
+      "y": 0.364,
+      "strength": 0.5602
+    },
+    {
+      "y": 0.384,
+      "strength": 0.6688
+    },
+    {
+      "y": 0.424,
+      "strength": 0.5183
+    },
+    {
+      "y": 0.464,
+      "strength": 0.663
+    },
+    {
+      "y": 0.504,
+      "strength": 0.6019
+    },
+    {
+      "y": 0.532,
+      "strength": 0.624
+    },
+    {
+      "y": 0.576,
+      "strength": 0.5564
+    },
+    {
+      "y": 0.624,
+      "strength": 0.5094
+    },
+    {
+      "y": 0.668,
+      "strength": 0.5811
+    },
+    {
+      "y": 0.708,
+      "strength": 0.4902
+    },
+    {
+      "y": 0.728,
+      "strength": 0.7276
+    },
+    {
+      "y": 0.764,
+      "strength": 0.2961
+    },
+    {
+      "y": 0.788,
+      "strength": 0.5299
+    },
+    {
+      "y": 0.836,
+      "strength": 0.2669
+    },
+    {
+      "y": 0.88,
+      "strength": 0.9317
+    },
+    {
+      "y": 0.912,
+      "strength": 1
+    },
+    {
+      "y": 0.972,
+      "strength": 0.3042
+    }
+  ],
+  "regions": [
+    {
+      "id": "scene",
+      "kind": "plate",
+      "note": "Painted satoyama hillside: sky, forest, flooded rice terraces with sky reflections, gold current terrace, farmhouse, hydrangeas, pond. UI removed.",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.9109
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 898,
+        "h": 1595
+      },
+      "aspect": 0.563,
+      "palette": [
+        {
+          "hex": "#f6f4e6",
+          "coverage": 0.5472
+        },
+        {
+          "hex": "#5cb6f3",
+          "coverage": 0.1475
+        },
+        {
+          "hex": "#335b42",
+          "coverage": 0.1025
+        },
+        {
+          "hex": "#eae7b8",
+          "coverage": 0.102
+        },
+        {
+          "hex": "#18423c",
+          "coverage": 0.1007
+        }
+      ],
+      "detail": {
+        "energy": 58.2315
+      },
+      "medium": "raster",
+      "plate": "assets/plates/scene.png",
+      "text": null
+    },
+    {
+      "id": "logo-flower",
+      "kind": "plate",
+      "note": "White flower with green leaves logo mark",
+      "grid": null,
+      "box": {
+        "x": 0.0557,
+        "y": 0.0069,
+        "w": 0.098,
+        "h": 0.0571
+      },
+      "px": {
+        "x": 50,
+        "y": 12,
+        "w": 88,
+        "h": 100
+      },
+      "aspect": 0.88,
+      "palette": [
+        {
+          "hex": "#2995f0",
+          "coverage": 0.5647
+        },
+        {
+          "hex": "#f5f7f8",
+          "coverage": 0.2522
+        },
+        {
+          "hex": "#c1e68e",
+          "coverage": 0.0804
+        },
+        {
+          "hex": "#99ce5c",
+          "coverage": 0.0748
+        },
+        {
+          "hex": "#1c8bca",
+          "coverage": 0.0279
+        }
+      ],
+      "detail": {
+        "energy": 9.1418
+      },
+      "medium": "raster",
+      "plate": "assets/plates/logo-flower.png",
+      "text": null
+    },
+    {
+      "id": "logo-text",
+      "kind": "text",
+      "note": "Career Bloom wordmark in white with yellow underline swoosh",
+      "grid": null,
+      "box": {
+        "x": 0.1648,
+        "y": 0.0114,
+        "w": 0.4198,
+        "h": 0.048
+      },
+      "px": {
+        "x": 148,
+        "y": 20,
+        "w": 377,
+        "h": 84
+      },
+      "aspect": 4.4881,
+      "palette": [
+        {
+          "hex": "#2d9cf2",
+          "coverage": 0.6932
+        },
+        {
+          "hex": "#f6f8f8",
+          "coverage": 0.196
+        },
+        {
+          "hex": "#54b4f2",
+          "coverage": 0.0618
+        },
+        {
+          "hex": "#f7e452",
+          "coverage": 0.0316
+        },
+        {
+          "hex": "#99cff3",
+          "coverage": 0.0173
+        }
+      ],
+      "detail": {
+        "energy": 31.0825
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 40,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.75,
+          "advTall": 0.5125,
+          "advX": 0.75,
+          "gap": 0.1,
+          "xRatio": 0.7,
+          "stemW": 0.2289,
+          "contrast": 1.2222,
+          "serif": 0.9561,
+          "densTall": 0.851,
+          "densX": 0.6126,
+          "weight": 0.851
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "level-chip",
+      "kind": "control",
+      "note": "Pill chip 'Lv 3' with small leaf sprig",
+      "grid": null,
+      "box": {
+        "x": 0.7684,
+        "y": 0.0148,
+        "w": 0.1893,
+        "h": 0.0423
+      },
+      "px": {
+        "x": 690,
+        "y": 26,
+        "w": 170,
+        "h": 74
+      },
+      "aspect": 2.2973,
+      "palette": [
+        {
+          "hex": "#f8f8e8",
+          "coverage": 0.6697
+        },
+        {
+          "hex": "#63b9f5",
+          "coverage": 0.1098
+        },
+        {
+          "hex": "#0b2d16",
+          "coverage": 0.0839
+        },
+        {
+          "hex": "#bddf8d",
+          "coverage": 0.0766
+        },
+        {
+          "hex": "#4c99c9",
+          "coverage": 0.06
+        }
+      ],
+      "detail": {
+        "energy": 24.6122
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "goal-chip",
+      "kind": "control",
+      "note": "Weekly goal chip: calendar icon, 週間目標 2/3 days",
+      "grid": null,
+      "box": {
+        "x": 0.5935,
+        "y": 0.0617,
+        "w": 0.3931,
+        "h": 0.0354
+      },
+      "px": {
+        "x": 533,
+        "y": 108,
+        "w": 353,
+        "h": 62
+      },
+      "aspect": 5.6935,
+      "palette": [
+        {
+          "hex": "#f2f7e8",
+          "coverage": 0.673
+        },
+        {
+          "hex": "#dbf5c7",
+          "coverage": 0.1585
+        },
+        {
+          "hex": "#081009",
+          "coverage": 0.0672
+        },
+        {
+          "hex": "#0e3015",
+          "coverage": 0.0542
+        },
+        {
+          "hex": "#5eb367",
+          "coverage": 0.0471
+        }
+      ],
+      "detail": {
+        "energy": 64.2353
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "chapter-banner",
+      "kind": "control",
+      "note": "Parchment banner 'Seedling Isle' with leaf ends",
+      "grid": null,
+      "box": {
+        "x": 0.0646,
+        "y": 0.0742,
+        "w": 0.4655,
+        "h": 0.0434
+      },
+      "px": {
+        "x": 58,
+        "y": 130,
+        "w": 418,
+        "h": 76
+      },
+      "aspect": 5.5,
+      "palette": [
+        {
+          "hex": "#f7eeda",
+          "coverage": 0.706
+        },
+        {
+          "hex": "#0d2616",
+          "coverage": 0.1114
+        },
+        {
+          "hex": "#cfb786",
+          "coverage": 0.0752
+        },
+        {
+          "hex": "#a2834e",
+          "coverage": 0.0581
+        },
+        {
+          "hex": "#46acef",
+          "coverage": 0.0493
+        }
+      ],
+      "detail": {
+        "energy": 57.5127
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "badge-certified",
+      "kind": "plate",
+      "note": "Round pressed-leaf rank badge for Certified",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.0312,
+        "y": 0.1291,
+        "w": 0.1047,
+        "h": 0.0537
+      },
+      "px": {
+        "x": 28,
+        "y": 226,
+        "w": 94,
+        "h": 94
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#856e50",
+          "coverage": 0.3067
+        },
+        {
+          "hex": "#f3edd8",
+          "coverage": 0.26
+        },
+        {
+          "hex": "#0a282c",
+          "coverage": 0.205
+        },
+        {
+          "hex": "#18493a",
+          "coverage": 0.1183
+        },
+        {
+          "hex": "#f7e984",
+          "coverage": 0.11
+        }
+      ],
+      "detail": {
+        "energy": 26.6558
+      },
+      "medium": "raster",
+      "plate": "assets/plates/badge-certified.png",
+      "text": null
+    },
+    {
+      "id": "rank-certified",
+      "kind": "text",
+      "note": "Rank label 'Certified' in small cream pill",
+      "grid": null,
+      "box": {
+        "x": 0.0156,
+        "y": 0.177,
+        "w": 0.1336,
+        "h": 0.0171
+      },
+      "px": {
+        "x": 14,
+        "y": 310,
+        "w": 120,
+        "h": 30
+      },
+      "aspect": 4,
+      "palette": [
+        {
+          "hex": "#f3ebd5",
+          "coverage": 0.729
+        },
+        {
+          "hex": "#0a0a0a",
+          "coverage": 0.122
+        },
+        {
+          "hex": "#162721",
+          "coverage": 0.0542
+        },
+        {
+          "hex": "#7d826f",
+          "coverage": 0.0488
+        },
+        {
+          "hex": "#484d40",
+          "coverage": 0.0461
+        }
+      ],
+      "detail": {
+        "energy": 39.6583
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 10,
+          "capHeightPx": 20.3,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.4437,
+          "advTall": 0.1972,
+          "advX": 0.5176,
+          "gap": 0.0493,
+          "xRatio": 0.5967,
+          "stemW": 0.1663,
+          "contrast": 1.1176,
+          "serif": null,
+          "densTall": 0.7642,
+          "densX": 0.6643,
+          "weight": 0.7642
+        },
+        "widthClass": "condensed",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "badge-senior",
+      "kind": "plate",
+      "note": "Round pressed-leaf rank badge for Senior",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.0312,
+        "y": 0.2164,
+        "w": 0.1047,
+        "h": 0.0537
+      },
+      "px": {
+        "x": 28,
+        "y": 379,
+        "w": 94,
+        "h": 94
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#eeecdf",
+          "coverage": 0.3705
+        },
+        {
+          "hex": "#82919b",
+          "coverage": 0.2829
+        },
+        {
+          "hex": "#0e302e",
+          "coverage": 0.1827
+        },
+        {
+          "hex": "#1e4c35",
+          "coverage": 0.1089
+        },
+        {
+          "hex": "#dadbe8",
+          "coverage": 0.0551
+        }
+      ],
+      "detail": {
+        "energy": 23.3249
+      },
+      "medium": "raster",
+      "plate": "assets/plates/badge-senior.png",
+      "text": null
+    },
+    {
+      "id": "rank-senior",
+      "kind": "text",
+      "note": "Rank label 'Senior' in small cream pill",
+      "grid": null,
+      "box": {
+        "x": 0.0156,
+        "y": 0.2627,
+        "w": 0.1336,
+        "h": 0.0183
+      },
+      "px": {
+        "x": 14,
+        "y": 460,
+        "w": 120,
+        "h": 32
+      },
+      "aspect": 3.75,
+      "palette": [
+        {
+          "hex": "#f3e9cf",
+          "coverage": 0.7949
+        },
+        {
+          "hex": "#090b09",
+          "coverage": 0.0744
+        },
+        {
+          "hex": "#243724",
+          "coverage": 0.0564
+        },
+        {
+          "hex": "#b8bea6",
+          "coverage": 0.0462
+        },
+        {
+          "hex": "#3f581f",
+          "coverage": 0.0282
+        }
+      ],
+      "detail": {
+        "energy": 29.5921
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 8,
+          "capHeightPx": 21,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.4395,
+          "advTall": 0.2138,
+          "advX": 0.5226,
+          "gap": 0.0713,
+          "xRatio": 0.5557,
+          "stemW": 0.1711,
+          "contrast": 1.0896,
+          "serif": 0.8749,
+          "densTall": 0.6727,
+          "densX": 0.657,
+          "weight": 0.6727
+        },
+        "widthClass": "condensed",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "badge-associate",
+      "kind": "plate",
+      "note": "Round pressed-leaf rank badge for Associate",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.0312,
+        "y": 0.3021,
+        "w": 0.1047,
+        "h": 0.0537
+      },
+      "px": {
+        "x": 28,
+        "y": 529,
+        "w": 94,
+        "h": 94
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#eadfc5",
+          "coverage": 0.5496
+        },
+        {
+          "hex": "#174137",
+          "coverage": 0.1603
+        },
+        {
+          "hex": "#baab8e",
+          "coverage": 0.105
+        },
+        {
+          "hex": "#467247",
+          "coverage": 0.0933
+        },
+        {
+          "hex": "#294d24",
+          "coverage": 0.0918
+        }
+      ],
+      "detail": {
+        "energy": 24.3967
+      },
+      "medium": "raster",
+      "plate": "assets/plates/badge-associate.png",
+      "text": null
+    },
+    {
+      "id": "rank-associate",
+      "kind": "text",
+      "note": "Rank label 'Associate' in small cream pill",
+      "grid": null,
+      "box": {
+        "x": 0.0156,
+        "y": 0.3484,
+        "w": 0.1336,
+        "h": 0.0183
+      },
+      "px": {
+        "x": 14,
+        "y": 610,
+        "w": 120,
+        "h": 32
+      },
+      "aspect": 3.75,
+      "palette": [
+        {
+          "hex": "#f4ecd4",
+          "coverage": 0.6062
+        },
+        {
+          "hex": "#090e0a",
+          "coverage": 0.1281
+        },
+        {
+          "hex": "#233722",
+          "coverage": 0.0938
+        },
+        {
+          "hex": "#66643f",
+          "coverage": 0.0875
+        },
+        {
+          "hex": "#11413f",
+          "coverage": 0.0844
+        }
+      ],
+      "detail": {
+        "energy": 42.7496
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 11,
+          "capHeightPx": 12.6,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.7817,
+          "advTall": 0.7817,
+          "advX": null,
+          "gap": 0.0391,
+          "xRatio": 0.7389,
+          "stemW": 0.2733,
+          "contrast": 1.3994,
+          "serif": null,
+          "densTall": 0.6507,
+          "densX": null,
+          "weight": 0.6507
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "badge-junior",
+      "kind": "plate",
+      "note": "Round pressed-leaf rank badge for Junior",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.0312,
+        "y": 0.3849,
+        "w": 0.1047,
+        "h": 0.0537
+      },
+      "px": {
+        "x": 28,
+        "y": 674,
+        "w": 94,
+        "h": 94
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#ede1c5",
+          "coverage": 0.4946
+        },
+        {
+          "hex": "#13423d",
+          "coverage": 0.2677
+        },
+        {
+          "hex": "#386e4c",
+          "coverage": 0.0829
+        },
+        {
+          "hex": "#f6f6ee",
+          "coverage": 0.0788
+        },
+        {
+          "hex": "#d0be91",
+          "coverage": 0.0761
+        }
+      ],
+      "detail": {
+        "energy": 19.5524
+      },
+      "medium": "raster",
+      "plate": "assets/plates/badge-junior.png",
+      "text": null
+    },
+    {
+      "id": "rank-junior",
+      "kind": "text",
+      "note": "Rank label 'Junior' in small cream pill",
+      "grid": null,
+      "box": {
+        "x": 0.0156,
+        "y": 0.4215,
+        "w": 0.1336,
+        "h": 0.0183
+      },
+      "px": {
+        "x": 14,
+        "y": 738,
+        "w": 120,
+        "h": 32
+      },
+      "aspect": 3.75,
+      "palette": [
+        {
+          "hex": "#f2e9cf",
+          "coverage": 0.6872
+        },
+        {
+          "hex": "#15442e",
+          "coverage": 0.095
+        },
+        {
+          "hex": "#47754a",
+          "coverage": 0.081
+        },
+        {
+          "hex": "#48562a",
+          "coverage": 0.0698
+        },
+        {
+          "hex": "#10130f",
+          "coverage": 0.067
+        }
+      ],
+      "detail": {
+        "energy": 30.1096
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 8,
+          "capHeightPx": 19.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5508,
+          "advTall": 0.5771,
+          "advX": 0.5508,
+          "gap": 0.0787,
+          "xRatio": 0.5757,
+          "stemW": 0.1847,
+          "contrast": 1.1128,
+          "serif": 1.4437,
+          "densTall": 0.7779,
+          "densX": 0.677,
+          "weight": 0.7779
+        },
+        "widthClass": "condensed",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "badge-trainee",
+      "kind": "plate",
+      "note": "Round pressed-leaf rank badge for Trainee",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.0312,
+        "y": 0.4557,
+        "w": 0.1047,
+        "h": 0.0537
+      },
+      "px": {
+        "x": 28,
+        "y": 798,
+        "w": 94,
+        "h": 94
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#f7f0d2",
+          "coverage": 0.3377
+        },
+        {
+          "hex": "#f8e672",
+          "coverage": 0.2597
+        },
+        {
+          "hex": "#6f7324",
+          "coverage": 0.1656
+        },
+        {
+          "hex": "#c19442",
+          "coverage": 0.1185
+        },
+        {
+          "hex": "#cd9415",
+          "coverage": 0.1185
+        }
+      ],
+      "detail": {
+        "energy": 18.0407
+      },
+      "medium": "raster",
+      "plate": "assets/plates/badge-trainee.png",
+      "text": null
+    },
+    {
+      "id": "rank-trainee",
+      "kind": "text",
+      "note": "Rank label 'Trainee' in small cream pill",
+      "grid": null,
+      "box": {
+        "x": 0.0156,
+        "y": 0.5014,
+        "w": 0.1336,
+        "h": 0.0228
+      },
+      "px": {
+        "x": 14,
+        "y": 878,
+        "w": 120,
+        "h": 40
+      },
+      "aspect": 3,
+      "palette": [
+        {
+          "hex": "#f8e66f",
+          "coverage": 0.7384
+        },
+        {
+          "hex": "#0b0c08",
+          "coverage": 0.1167
+        },
+        {
+          "hex": "#cb9816",
+          "coverage": 0.0644
+        },
+        {
+          "hex": "#f8f2bc",
+          "coverage": 0.0463
+        },
+        {
+          "hex": "#b5ad5b",
+          "coverage": 0.0342
+        }
+      ],
+      "detail": {
+        "energy": 27.5255
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 6,
+          "capHeightPx": 19.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6591,
+          "advTall": 0.2281,
+          "advX": 0.6591,
+          "gap": 0.1014,
+          "xRatio": 0.7059,
+          "stemW": 0.2141,
+          "contrast": 1.2305,
+          "serif": 0.9446,
+          "densTall": 0.8697,
+          "densX": 0.6754,
+          "weight": 0.8697
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "lesson-8",
+      "kind": "control",
+      "note": "Lesson pill 8: numbered circle and title 'Session Day'",
+      "grid": null,
+      "box": {
+        "x": 0.6826,
+        "y": 0.1588,
+        "w": 0.2394,
+        "h": 0.0251
+      },
+      "px": {
+        "x": 613,
+        "y": 278,
+        "w": 215,
+        "h": 44
+      },
+      "aspect": 4.8864,
+      "palette": [
+        {
+          "hex": "#f4ebdd",
+          "coverage": 0.7895
+        },
+        {
+          "hex": "#090f0c",
+          "coverage": 0.0724
+        },
+        {
+          "hex": "#7a6650",
+          "coverage": 0.057
+        },
+        {
+          "hex": "#bfa588",
+          "coverage": 0.0439
+        },
+        {
+          "hex": "#999785",
+          "coverage": 0.0373
+        }
+      ],
+      "detail": {
+        "energy": 50.0738
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "lesson-7",
+      "kind": "control",
+      "note": "Lesson pill 7: numbered circle and title 'The Robot Who Wants a New Job'",
+      "grid": null,
+      "box": {
+        "x": 0.6659,
+        "y": 0.1942,
+        "w": 0.294,
+        "h": 0.0354
+      },
+      "px": {
+        "x": 598,
+        "y": 340,
+        "w": 264,
+        "h": 62
+      },
+      "aspect": 4.2581,
+      "palette": [
+        {
+          "hex": "#f5ede1",
+          "coverage": 0.6924
+        },
+        {
+          "hex": "#0b110e",
+          "coverage": 0.0988
+        },
+        {
+          "hex": "#746d62",
+          "coverage": 0.0877
+        },
+        {
+          "hex": "#b5b8ab",
+          "coverage": 0.0747
+        },
+        {
+          "hex": "#505d52",
+          "coverage": 0.0463
+        }
+      ],
+      "detail": {
+        "energy": 77.1923
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "lesson-6",
+      "kind": "control",
+      "note": "Lesson pill 6: numbered circle and title 'Feelings Garden'",
+      "grid": null,
+      "box": {
+        "x": 0.6258,
+        "y": 0.241,
+        "w": 0.3073,
+        "h": 0.0274
+      },
+      "px": {
+        "x": 562,
+        "y": 422,
+        "w": 276,
+        "h": 48
+      },
+      "aspect": 5.75,
+      "palette": [
+        {
+          "hex": "#f4eade",
+          "coverage": 0.7124
+        },
+        {
+          "hex": "#6c6251",
+          "coverage": 0.1371
+        },
+        {
+          "hex": "#09120d",
+          "coverage": 0.0712
+        },
+        {
+          "hex": "#1d3329",
+          "coverage": 0.0494
+        },
+        {
+          "hex": "#a1a99a",
+          "coverage": 0.03
+        }
+      ],
+      "detail": {
+        "energy": 68.3169
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "lesson-5",
+      "kind": "control",
+      "note": "Lesson pill 5: numbered circle and title 'Open the Door (current, gold)'",
+      "grid": null,
+      "box": {
+        "x": 0.6013,
+        "y": 0.2856,
+        "w": 0.3252,
+        "h": 0.032
+      },
+      "px": {
+        "x": 540,
+        "y": 500,
+        "w": 292,
+        "h": 56
+      },
+      "aspect": 5.2143,
+      "palette": [
+        {
+          "hex": "#f8e998",
+          "coverage": 0.7151
+        },
+        {
+          "hex": "#f8e574",
+          "coverage": 0.0791
+        },
+        {
+          "hex": "#f7ce29",
+          "coverage": 0.0712
+        },
+        {
+          "hex": "#0b1009",
+          "coverage": 0.0698
+        },
+        {
+          "hex": "#1e2e15",
+          "coverage": 0.0647
+        }
+      ],
+      "detail": {
+        "energy": 55.166
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "lesson-4",
+      "kind": "control",
+      "note": "Lesson pill 4: numbered circle and title 'Just Listen (done, check)'",
+      "grid": null,
+      "box": {
+        "x": 0.5546,
+        "y": 0.3358,
+        "w": 0.3073,
+        "h": 0.0274
+      },
+      "px": {
+        "x": 498,
+        "y": 588,
+        "w": 276,
+        "h": 48
+      },
+      "aspect": 5.75,
+      "palette": [
+        {
+          "hex": "#f6f5df",
+          "coverage": 0.7793
+        },
+        {
+          "hex": "#1f8529",
+          "coverage": 0.0736
+        },
+        {
+          "hex": "#79a756",
+          "coverage": 0.0599
+        },
+        {
+          "hex": "#0b140d",
+          "coverage": 0.0522
+        },
+        {
+          "hex": "#c4cdbd",
+          "coverage": 0.0351
+        }
+      ],
+      "detail": {
+        "energy": 58.3499
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "lesson-3",
+      "kind": "control",
+      "note": "Lesson pill 3: numbered circle and title 'First Client (done, check)'",
+      "grid": null,
+      "box": {
+        "x": 0.51,
+        "y": 0.3815,
+        "w": 0.343,
+        "h": 0.0286
+      },
+      "px": {
+        "x": 458,
+        "y": 668,
+        "w": 308,
+        "h": 50
+      },
+      "aspect": 6.16,
+      "palette": [
+        {
+          "hex": "#f7f4e0",
+          "coverage": 0.7733
+        },
+        {
+          "hex": "#0a0f0a",
+          "coverage": 0.0678
+        },
+        {
+          "hex": "#61994e",
+          "coverage": 0.0621
+        },
+        {
+          "hex": "#136c21",
+          "coverage": 0.0501
+        },
+        {
+          "hex": "#1b8b29",
+          "coverage": 0.0466
+        }
+      ],
+      "detail": {
+        "energy": 60.3421
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "lesson-2",
+      "kind": "control",
+      "note": "Lesson pill 2: numbered circle and title 'Opening the Office (done, check)'",
+      "grid": null,
+      "box": {
+        "x": 0.461,
+        "y": 0.4363,
+        "w": 0.4009,
+        "h": 0.0286
+      },
+      "px": {
+        "x": 414,
+        "y": 764,
+        "w": 360,
+        "h": 50
+      },
+      "aspect": 7.2,
+      "palette": [
+        {
+          "hex": "#f7f6e2",
+          "coverage": 0.7829
+        },
+        {
+          "hex": "#090f0a",
+          "coverage": 0.0964
+        },
+        {
+          "hex": "#1f822d",
+          "coverage": 0.0432
+        },
+        {
+          "hex": "#93c662",
+          "coverage": 0.0401
+        },
+        {
+          "hex": "#c5dfb6",
+          "coverage": 0.0375
+        }
+      ],
+      "detail": {
+        "energy": 73.2832
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "lesson-1",
+      "kind": "control",
+      "note": "Lesson pill 1: numbered circle and title 'Welcome to the Isles (done, check)'",
+      "grid": null,
+      "box": {
+        "x": 0.4287,
+        "y": 0.5026,
+        "w": 0.4421,
+        "h": 0.0297
+      },
+      "px": {
+        "x": 385,
+        "y": 880,
+        "w": 397,
+        "h": 52
+      },
+      "aspect": 7.6346,
+      "palette": [
+        {
+          "hex": "#f6f6e3",
+          "coverage": 0.7496
+        },
+        {
+          "hex": "#0d160e",
+          "coverage": 0.0861
+        },
+        {
+          "hex": "#22872c",
+          "coverage": 0.0798
+        },
+        {
+          "hex": "#788673",
+          "coverage": 0.0446
+        },
+        {
+          "hex": "#51904f",
+          "coverage": 0.0399
+        }
+      ],
+      "detail": {
+        "energy": 71.7702
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "bubble",
+      "kind": "chrome",
+      "note": "Speech bubble: 今日はオープンクエスチョンだよ!",
+      "grid": null,
+      "box": {
+        "x": 0.3318,
+        "y": 0.578,
+        "w": 0.5969,
+        "h": 0.0617
+      },
+      "px": {
+        "x": 298,
+        "y": 1012,
+        "w": 536,
+        "h": 108
+      },
+      "aspect": 4.963,
+      "palette": [
+        {
+          "hex": "#f7f8f8",
+          "coverage": 0.819
+        },
+        {
+          "hex": "#0a130a",
+          "coverage": 0.0529
+        },
+        {
+          "hex": "#406e2f",
+          "coverage": 0.0517
+        },
+        {
+          "hex": "#122e16",
+          "coverage": 0.0413
+        },
+        {
+          "hex": "#518776",
+          "coverage": 0.0351
+        }
+      ],
+      "detail": {
+        "energy": 57.1174
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "sprout",
+      "kind": "plate",
+      "note": "Sprout: round seed-pod robot, leaf antenna, green smiling screen face, with small spark lines",
+      "grid": null,
+      "box": {
+        "x": 0.0757,
+        "y": 0.5357,
+        "w": 0.2829,
+        "h": 0.177
+      },
+      "px": {
+        "x": 68,
+        "y": 938,
+        "w": 254,
+        "h": 310
+      },
+      "aspect": 0.8194,
+      "palette": [
+        {
+          "hex": "#f8f4e0",
+          "coverage": 0.3815
+        },
+        {
+          "hex": "#417446",
+          "coverage": 0.2195
+        },
+        {
+          "hex": "#2e635e",
+          "coverage": 0.1965
+        },
+        {
+          "hex": "#d0b98e",
+          "coverage": 0.1083
+        },
+        {
+          "hex": "#f0e5b9",
+          "coverage": 0.0942
+        }
+      ],
+      "detail": {
+        "energy": 32.2446
+      },
+      "medium": "raster",
+      "plate": "assets/plates/sprout.png",
+      "text": null
+    },
+    {
+      "id": "today-card",
+      "kind": "chrome",
+      "note": "Cream card with gold border for the current lesson",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.0312,
+        "y": 0.6682,
+        "w": 0.9376,
+        "h": 0.2113
+      },
+      "px": {
+        "x": 28,
+        "y": 1170,
+        "w": 842,
+        "h": 370
+      },
+      "aspect": 2.2757,
+      "palette": [
+        {
+          "hex": "#f8f7e5",
+          "coverage": 0.4929
+        },
+        {
+          "hex": "#f2e9bc",
+          "coverage": 0.1872
+        },
+        {
+          "hex": "#f8db4a",
+          "coverage": 0.1338
+        },
+        {
+          "hex": "#f8bf1e",
+          "coverage": 0.11
+        },
+        {
+          "hex": "#1a250b",
+          "coverage": 0.0761
+        }
+      ],
+      "detail": {
+        "energy": 43.142
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "today-badge",
+      "kind": "plate",
+      "note": "Gold circle with laurel leaves behind the number 5",
+      "grid": null,
+      "bleed": true,
+      "parentId": "today-card",
+      "box": {
+        "x": 0.0824,
+        "y": 0.6842,
+        "w": 0.2428,
+        "h": 0.0937
+      },
+      "px": {
+        "x": 74,
+        "y": 1198,
+        "w": 218,
+        "h": 164
+      },
+      "aspect": 1.3293,
+      "palette": [
+        {
+          "hex": "#f8f6e0",
+          "coverage": 0.5901
+        },
+        {
+          "hex": "#f8dd57",
+          "coverage": 0.2429
+        },
+        {
+          "hex": "#94b30f",
+          "coverage": 0.0811
+        },
+        {
+          "hex": "#503f09",
+          "coverage": 0.0549
+        },
+        {
+          "hex": "#f3ecbb",
+          "coverage": 0.0311
+        }
+      ],
+      "detail": {
+        "energy": 12.6131
+      },
+      "medium": "raster",
+      "plate": "assets/plates/today-badge.png",
+      "text": null
+    },
+    {
+      "id": "today-title",
+      "kind": "text",
+      "note": "Open the Door heading",
+      "grid": null,
+      "parentId": "today-card",
+      "box": {
+        "x": 0.314,
+        "y": 0.6967,
+        "w": 0.5122,
+        "h": 0.04
+      },
+      "px": {
+        "x": 282,
+        "y": 1220,
+        "w": 460,
+        "h": 70
+      },
+      "aspect": 6.5714,
+      "palette": [
+        {
+          "hex": "#f8f8eb",
+          "coverage": 0.6952
+        },
+        {
+          "hex": "#19290e",
+          "coverage": 0.1706
+        },
+        {
+          "hex": "#0e1109",
+          "coverage": 0.1033
+        },
+        {
+          "hex": "#61675b",
+          "coverage": 0.0193
+        },
+        {
+          "hex": "#9da092",
+          "coverage": 0.0116
+        }
+      ],
+      "detail": {
+        "energy": 61.7855
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 45.8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.7416,
+          "advTall": 0.8071,
+          "advX": 0.7416,
+          "gap": 0.0982,
+          "xRatio": 0.7509,
+          "stemW": 0.2527,
+          "contrast": 1.2413,
+          "serif": 0.995,
+          "densTall": 0.5883,
+          "densX": 0.6466,
+          "weight": 0.5883
+        },
+        "widthClass": "wide",
+        "weightClass": "bold",
+        "chosen": {
+          "family": "Baloo Bhai 2",
+          "weight": 700,
+          "fontSizePx": 73,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 11,
+            "capHeightPx": 46,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.7391,
+            "advTall": 0.8043,
+            "advX": 0.7391,
+            "gap": 0.1522,
+            "xRatio": 0.7631,
+            "stemW": 0.244,
+            "contrast": 1.2352,
+            "serif": 0.9388,
+            "densTall": 0.6169,
+            "densX": 0.65,
+            "weight": 0.6169
+          },
+          "stamp": "345e05c121c4"
+        }
+      }
+    },
+    {
+      "id": "today-sub",
+      "kind": "control",
+      "note": "Pill: オープンクエスチョン",
+      "grid": null,
+      "parentId": "today-card",
+      "box": {
+        "x": 0.3374,
+        "y": 0.7401,
+        "w": 0.4866,
+        "h": 0.0331
+      },
+      "px": {
+        "x": 303,
+        "y": 1296,
+        "w": 437,
+        "h": 58
+      },
+      "aspect": 7.5345,
+      "palette": [
+        {
+          "hex": "#ede8ba",
+          "coverage": 0.7629
+        },
+        {
+          "hex": "#f8f8e7",
+          "coverage": 0.128
+        },
+        {
+          "hex": "#1b250c",
+          "coverage": 0.0829
+        },
+        {
+          "hex": "#080808",
+          "coverage": 0.0131
+        },
+        {
+          "hex": "#484e2e",
+          "coverage": 0.0131
+        }
+      ],
+      "detail": {
+        "energy": 47.3383
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "today-go",
+      "kind": "control",
+      "note": "Gold button はじめる with play triangle",
+      "grid": null,
+      "parentId": "today-card",
+      "box": {
+        "x": 0.2272,
+        "y": 0.787,
+        "w": 0.539,
+        "h": 0.0737
+      },
+      "px": {
+        "x": 204,
+        "y": 1378,
+        "w": 484,
+        "h": 129
+      },
+      "aspect": 3.7519,
+      "palette": [
+        {
+          "hex": "#f8bf1d",
+          "coverage": 0.4433
+        },
+        {
+          "hex": "#f8d943",
+          "coverage": 0.3409
+        },
+        {
+          "hex": "#262808",
+          "coverage": 0.1107
+        },
+        {
+          "hex": "#d98b08",
+          "coverage": 0.0614
+        },
+        {
+          "hex": "#f6e067",
+          "coverage": 0.0436
+        }
+      ],
+      "detail": {
+        "energy": 31.3808
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "tabbar",
+      "kind": "chrome",
+      "note": "Bottom tab bar, cream, rounded top",
+      "grid": null,
+      "box": {
+        "x": 0,
+        "y": 0.9115,
+        "w": 1,
+        "h": 0.0885
+      },
+      "px": {
+        "x": 0,
+        "y": 1596,
+        "w": 898,
+        "h": 155
+      },
+      "aspect": 5.7935,
+      "palette": [
+        {
+          "hex": "#f8f8e9",
+          "coverage": 0.7796
+        },
+        {
+          "hex": "#d9e8bc",
+          "coverage": 0.1617
+        },
+        {
+          "hex": "#0f2711",
+          "coverage": 0.0397
+        },
+        {
+          "hex": "#0c0c09",
+          "coverage": 0.0097
+        },
+        {
+          "hex": "#71b346",
+          "coverage": 0.0094
+        }
+      ],
+      "detail": {
+        "energy": 38.5326
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "tab-map",
+      "kind": "control",
+      "note": "Active tab マップ with green pill, map icon",
+      "grid": null,
+      "box": {
+        "x": 0.0401,
+        "y": 0.9206,
+        "w": 0.2584,
+        "h": 0.0742
+      },
+      "px": {
+        "x": 36,
+        "y": 1612,
+        "w": 232,
+        "h": 130
+      },
+      "aspect": 1.7846,
+      "palette": [
+        {
+          "hex": "#d9e9bc",
+          "coverage": 0.7229
+        },
+        {
+          "hex": "#f8f8ea",
+          "coverage": 0.1406
+        },
+        {
+          "hex": "#0e2e13",
+          "coverage": 0.0486
+        },
+        {
+          "hex": "#70b245",
+          "coverage": 0.0467
+        },
+        {
+          "hex": "#081308",
+          "coverage": 0.0412
+        }
+      ],
+      "detail": {
+        "energy": 20.7174
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "tab-medals",
+      "kind": "control",
+      "note": "Tab メダル with medal icon",
+      "grid": null,
+      "box": {
+        "x": 0.4009,
+        "y": 0.9206,
+        "w": 0.2004,
+        "h": 0.0742
+      },
+      "px": {
+        "x": 360,
+        "y": 1612,
+        "w": 180,
+        "h": 130
+      },
+      "aspect": 1.3846,
+      "palette": [
+        {
+          "hex": "#f8f8e9",
+          "coverage": 0.8476
+        },
+        {
+          "hex": "#f7d554",
+          "coverage": 0.0572
+        },
+        {
+          "hex": "#131209",
+          "coverage": 0.0423
+        },
+        {
+          "hex": "#0e2916",
+          "coverage": 0.031
+        },
+        {
+          "hex": "#2e2a0d",
+          "coverage": 0.0218
+        }
+      ],
+      "detail": {
+        "energy": 21.0195
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "tab-profile",
+      "kind": "control",
+      "note": "Tab プロフィール with person icon",
+      "grid": null,
+      "box": {
+        "x": 0.6904,
+        "y": 0.9206,
+        "w": 0.2673,
+        "h": 0.0742
+      },
+      "px": {
+        "x": 620,
+        "y": 1612,
+        "w": 240,
+        "h": 130
+      },
+      "aspect": 1.8462,
+      "palette": [
+        {
+          "hex": "#f8f8ea",
+          "coverage": 0.8905
+        },
+        {
+          "hex": "#0d170d",
+          "coverage": 0.0699
+        },
+        {
+          "hex": "#113015",
+          "coverage": 0.0249
+        },
+        {
+          "hex": "#949f90",
+          "coverage": 0.0083
+        },
+        {
+          "hex": "#4a594a",
+          "coverage": 0.0063
+        }
+      ],
+      "detail": {
+        "energy": 20.1246
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "rank-line-0",
+      "kind": "chrome",
+      "note": "Segment of the thin vertical rank ladder line between badges",
+      "grid": null,
+      "box": {
+        "x": 0.0757,
+        "y": 0.1782,
+        "w": 0.0111,
+        "h": 0.0445
+      },
+      "px": {
+        "x": 68,
+        "y": 312,
+        "w": 10,
+        "h": 78
+      },
+      "aspect": 0.1282,
+      "palette": [
+        {
+          "hex": "#f6eccf",
+          "coverage": 0.7045
+        },
+        {
+          "hex": "#0d1e17",
+          "coverage": 0.1705
+        },
+        {
+          "hex": "#747868",
+          "coverage": 0.0455
+        },
+        {
+          "hex": "#ac9c78",
+          "coverage": 0.0455
+        },
+        {
+          "hex": "#d8c89d",
+          "coverage": 0.0341
+        }
+      ],
+      "detail": {
+        "energy": 3.3902
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "rank-line-1",
+      "kind": "chrome",
+      "note": "Segment of the thin vertical rank ladder line between badges",
+      "grid": null,
+      "box": {
+        "x": 0.0757,
+        "y": 0.265,
+        "w": 0.0111,
+        "h": 0.0434
+      },
+      "px": {
+        "x": 68,
+        "y": 464,
+        "w": 10,
+        "h": 76
+      },
+      "aspect": 0.1316,
+      "palette": [
+        {
+          "hex": "#f5e9ca",
+          "coverage": 0.6562
+        },
+        {
+          "hex": "#1f3424",
+          "coverage": 0.1146
+        },
+        {
+          "hex": "#0c0e10",
+          "coverage": 0.0833
+        },
+        {
+          "hex": "#c8b48c",
+          "coverage": 0.0833
+        },
+        {
+          "hex": "#284828",
+          "coverage": 0.0625
+        }
+      ],
+      "detail": {
+        "energy": 2.6224
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "rank-line-2",
+      "kind": "chrome",
+      "note": "Segment of the thin vertical rank ladder line between badges",
+      "grid": null,
+      "box": {
+        "x": 0.0757,
+        "y": 0.3507,
+        "w": 0.0111,
+        "h": 0.04
+      },
+      "px": {
+        "x": 68,
+        "y": 614,
+        "w": 10,
+        "h": 70
+      },
+      "aspect": 0.1429,
+      "palette": [
+        {
+          "hex": "#f6eac8",
+          "coverage": 0.6737
+        },
+        {
+          "hex": "#091614",
+          "coverage": 0.2316
+        },
+        {
+          "hex": "#c5b282",
+          "coverage": 0.0526
+        },
+        {
+          "hex": "#637363",
+          "coverage": 0.0316
+        },
+        {
+          "hex": "#a8b898",
+          "coverage": 0.0105
+        }
+      ],
+      "detail": {
+        "energy": 3.2105
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "rank-line-3",
+      "kind": "chrome",
+      "note": "Segment of the thin vertical rank ladder line between badges",
+      "grid": null,
+      "box": {
+        "x": 0.0757,
+        "y": 0.434,
+        "w": 0.0111,
+        "h": 0.0286
+      },
+      "px": {
+        "x": 68,
+        "y": 760,
+        "w": 10,
+        "h": 50
+      },
+      "aspect": 0.2,
+      "palette": [
+        {
+          "hex": "#f8eb9e",
+          "coverage": 0.4918
+        },
+        {
+          "hex": "#f1eac7",
+          "coverage": 0.2623
+        },
+        {
+          "hex": "#1d4133",
+          "coverage": 0.1148
+        },
+        {
+          "hex": "#ceb575",
+          "coverage": 0.082
+        },
+        {
+          "hex": "#f8e873",
+          "coverage": 0.0492
+        }
+      ],
+      "detail": {
+        "energy": 1.7213
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "5934aae87ebc1959bb7273c82dc89ceeb7d4636218802b5df762834e7867200e",
+  "regionsSource": {
+    "path": "regions.json",
+    "sha256": "c2ed7d1bc45fdce4e3727eb929a694c673b135e8c81bbcdc4c7ae61a1f0ef2df"
+  }
+}

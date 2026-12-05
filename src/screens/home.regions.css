@@ -1,0 +1,235 @@
+/* generated from .impeccable/build/scaffold/layout.css; units are % of stage width (cqw) */
+.r-scene {
+  left: 0%;
+  top: 0cqw;
+  width: 100%;
+  height: 177.615cqw;
+}
+.r-logo-flower {
+  left: 5.57%;
+  top: 1.345cqw;
+  width: 9.8%;
+  height: 11.134cqw;
+}
+.r-logo-text {
+  left: 16.48%;
+  top: 2.223cqw;
+  width: 41.98%;
+  height: 9.359cqw;
+}
+.r-level-chip {
+  left: 76.84%;
+  top: 2.886cqw;
+  width: 18.93%;
+  height: 8.248cqw;
+}
+.r-goal-chip {
+  left: 59.35%;
+  top: 12.031cqw;
+  width: 39.31%;
+  height: 6.903cqw;
+}
+.r-chapter-banner {
+  left: 6.46%;
+  top: 14.468cqw;
+  width: 46.55%;
+  height: 8.463cqw;
+}
+.r-badge-certified {
+  left: 3.12%;
+  top: 25.173cqw;
+  width: 10.47%;
+  height: 10.471cqw;
+}
+.r-rank-certified {
+  left: 1.56%;
+  top: 34.513cqw;
+  width: 13.36%;
+  height: 3.334cqw;
+}
+.r-badge-senior {
+  left: 3.12%;
+  top: 42.196cqw;
+  width: 10.47%;
+  height: 10.471cqw;
+}
+.r-rank-senior {
+  left: 1.56%;
+  top: 51.224cqw;
+  width: 13.36%;
+  height: 3.568cqw;
+}
+.r-badge-associate {
+  left: 3.12%;
+  top: 58.906cqw;
+  width: 10.47%;
+  height: 10.471cqw;
+}
+.r-rank-associate {
+  left: 1.56%;
+  top: 67.934cqw;
+  width: 13.36%;
+  height: 3.568cqw;
+}
+.r-badge-junior {
+  left: 3.12%;
+  top: 75.051cqw;
+  width: 10.47%;
+  height: 10.471cqw;
+}
+.r-rank-junior {
+  left: 1.56%;
+  top: 82.188cqw;
+  width: 13.36%;
+  height: 3.568cqw;
+}
+.r-badge-trainee {
+  left: 3.12%;
+  top: 88.856cqw;
+  width: 10.47%;
+  height: 10.471cqw;
+}
+.r-rank-trainee {
+  left: 1.56%;
+  top: 97.767cqw;
+  width: 13.36%;
+  height: 4.446cqw;
+}
+.r-lesson-8 {
+  left: 68.26%;
+  top: 30.964cqw;
+  width: 23.94%;
+  height: 4.894cqw;
+}
+.r-lesson-7 {
+  left: 66.59%;
+  top: 37.867cqw;
+  width: 29.4%;
+  height: 6.903cqw;
+}
+.r-lesson-6 {
+  left: 62.58%;
+  top: 46.992cqw;
+  width: 30.73%;
+  height: 5.343cqw;
+}
+.r-lesson-5 {
+  left: 60.13%;
+  top: 55.689cqw;
+  width: 32.52%;
+  height: 6.24cqw;
+}
+.r-lesson-4 {
+  left: 55.46%;
+  top: 65.477cqw;
+  width: 30.73%;
+  height: 5.343cqw;
+}
+.r-lesson-3 {
+  left: 51%;
+  top: 74.388cqw;
+  width: 34.3%;
+  height: 5.577cqw;
+}
+.r-lesson-2 {
+  left: 46.1%;
+  top: 85.074cqw;
+  width: 40.09%;
+  height: 5.577cqw;
+}
+.r-lesson-1 {
+  left: 42.87%;
+  top: 98.001cqw;
+  width: 44.21%;
+  height: 5.791cqw;
+}
+.r-bubble {
+  left: 33.18%;
+  top: 112.704cqw;
+  width: 59.69%;
+  height: 12.031cqw;
+}
+.r-sprout {
+  left: 7.57%;
+  top: 104.456cqw;
+  width: 28.29%;
+  height: 34.513cqw;
+}
+.r-today-card {
+  left: 3.12%;
+  top: 130.292cqw;
+  width: 93.76%;
+  height: 41.201cqw;
+}
+.r-today-badge {
+  left: 8.24%;
+  top: 133.411cqw;
+  width: 24.28%;
+  height: 18.27cqw;
+}
+.r-today-title {
+  left: 31.4%;
+  top: 135.849cqw;
+  width: 51.22%;
+  height: 7.8cqw;
+}
+.r-today-sub {
+  left: 33.74%;
+  top: 144.311cqw;
+  width: 48.66%;
+  height: 6.454cqw;
+}
+.r-today-go {
+  left: 22.72%;
+  top: 153.456cqw;
+  width: 53.9%;
+  height: 14.371cqw;
+}
+.r-tabbar {
+  left: 0%;
+  top: 177.732cqw;
+  width: 100%;
+  height: 17.257cqw;
+}
+.r-tab-map {
+  left: 4.01%;
+  top: 179.507cqw;
+  width: 25.84%;
+  height: 14.468cqw;
+}
+.r-tab-medals {
+  left: 40.09%;
+  top: 179.507cqw;
+  width: 20.04%;
+  height: 14.468cqw;
+}
+.r-tab-profile {
+  left: 69.04%;
+  top: 179.507cqw;
+  width: 26.73%;
+  height: 14.468cqw;
+}
+.r-rank-line-0 {
+  left: 7.57%;
+  top: 34.747cqw;
+  width: 1.11%;
+  height: 8.677cqw;
+}
+.r-rank-line-1 {
+  left: 7.57%;
+  top: 51.672cqw;
+  width: 1.11%;
+  height: 8.463cqw;
+}
+.r-rank-line-2 {
+  left: 7.57%;
+  top: 68.383cqw;
+  width: 1.11%;
+  height: 7.8cqw;
+}
+.r-rank-line-3 {
+  left: 7.57%;
+  top: 84.625cqw;
+  width: 1.11%;
+  height: 5.577cqw;
+}

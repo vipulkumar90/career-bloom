@@ -126,3 +126,37 @@ main {
   color: var(--cedar);
   background: #e6efd6;
 }
+
+/* Tab bar follows the comp: same width as the stage, fixed to the bottom */
+.tabs {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: var(--stage-w);
+  height: var(--tab-h);
+  background: var(--cream, #f7f4e1);
+  border-top: 0;
+  border-radius: 5% 5% 0 0 / 28% 28% 0 0;
+  padding: 0 3%;
+  align-items: center;
+  box-sizing: border-box;
+  box-shadow: 0 -0.5rem 1.5rem #0b3d5a22;
+}
+.tabs a {
+  min-height: 48px;
+  border-radius: 20px;
+  font-size: calc(var(--stage-w) * 0.034);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.tabs a.active {
+  background: #d9e9bc;
+}
+.tabs svg {
+  width: calc(var(--stage-w) * 0.075);
+  height: calc(var(--stage-w) * 0.075);
+  flex: none;
+}

@@ -24,9 +24,9 @@ function Shell() {
     }
   }, [])
   const tabs = [
-    ['/', 'tabs.map'],
-    ['/medals', 'tabs.medals'],
-    ['/profile', 'tabs.profile'],
+    ['/', 'tabs.map', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14'],
+    ['/medals', 'tabs.medals', 'M12 14a5 5 0 100-10 5 5 0 000 10zM8.5 14L6 21l6-3 6 3-2.5-7'],
+    ['/profile', 'tabs.profile', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-7 8-7s8 3 8 7'],
   ] as const
   return (
     <>
@@ -39,11 +39,30 @@ function Shell() {
         <Route path="/" element={<Home />} />
         <Route path="/medals" element={<Medals />} />
         <Route path="/profile" element={<Profile />} />
+        <Route
+          path="/lesson/:id"
+          element={
+            <main>
+              <p>{t('home.soon')}</p>
+            </main>
+          }
+        />
         <Route path="/check" element={<Check />} />
       </Routes>
       <nav className="tabs" aria-label="main">
-        {tabs.map(([to, label]) => (
+        {tabs.map(([to, label, d]) => (
           <NavLink key={to} to={to} end>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d={d} />
+            </svg>
             {t(label)}
           </NavLink>
         ))}
@@ -59,6 +78,13 @@ export default function App() {
   const [, force] = useState(0)
   useEffect(() => useProfile.persist.onFinishHydration(() => force((n) => n + 1)), [])
 
+  const preview = import.meta.env.DEV && new URLSearchParams(location.search).has('preview')
+  if (preview)
+    return (
+      <BrowserRouter>
+        <Shell />
+      </BrowserRouter>
+    )
   if (!ready || !hydrated) return null
   if (!session) return <Login />
   if (!onboarded) return <Onboarding />

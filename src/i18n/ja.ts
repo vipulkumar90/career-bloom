@@ -19,7 +19,15 @@ export const ja = {
     useDefault: '「{{name}}」にする',
     start: 'はじめる',
   },
-  home: { greeting: '{{player}}、おかえり!', today: '今日のレッスン' },
+  home: {
+    today: '今日のレッスン',
+    goal: '週間目標',
+    ranks: 'ランク',
+    bubble: '今日はオープンクエスチョンだよ!',
+    sproutAlt: '{{companion}}',
+    start: 'はじめる',
+    soon: 'このレッスンはもうすぐ遊べるよ。',
+  },
   medals: { title: 'メダル', empty: 'ここにメダルが集まるよ。' },
   profile: {
     title: 'プロフィール',

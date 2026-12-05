@@ -1,0 +1,445 @@
+{
+ "regions": [
+  {
+   "id": "scene",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 0,
+    "y": 0,
+    "w": 898,
+    "h": 1595
+   },
+   "note": "Painted satoyama hillside: sky, forest, flooded rice terraces with sky reflections, gold current terrace, farmhouse, hydrangeas, pond. UI removed.",
+   "bleed": true
+  },
+  {
+   "id": "logo-flower",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 50,
+    "y": 12,
+    "w": 88,
+    "h": 100
+   },
+   "note": "White flower with green leaves logo mark"
+  },
+  {
+   "id": "logo-text",
+   "kind": "text",
+   "pixelBox": {
+    "x": 148,
+    "y": 20,
+    "w": 377,
+    "h": 84
+   },
+   "note": "Career Bloom wordmark in white with yellow underline swoosh"
+  },
+  {
+   "id": "level-chip",
+   "kind": "control",
+   "pixelBox": {
+    "x": 690,
+    "y": 26,
+    "w": 170,
+    "h": 74
+   },
+   "note": "Pill chip 'Lv 3' with small leaf sprig"
+  },
+  {
+   "id": "goal-chip",
+   "kind": "control",
+   "pixelBox": {
+    "x": 533,
+    "y": 108,
+    "w": 353,
+    "h": 62
+   },
+   "note": "Weekly goal chip: calendar icon, 週間目標 2/3 days"
+  },
+  {
+   "id": "chapter-banner",
+   "kind": "control",
+   "pixelBox": {
+    "x": 58,
+    "y": 130,
+    "w": 418,
+    "h": 76
+   },
+   "note": "Parchment banner 'Seedling Isle' with leaf ends"
+  },
+  {
+   "id": "badge-certified",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 28,
+    "y": 226,
+    "w": 94,
+    "h": 94
+   },
+   "note": "Round pressed-leaf rank badge for Certified",
+   "bleed": true
+  },
+  {
+   "id": "rank-certified",
+   "kind": "text",
+   "pixelBox": {
+    "x": 14,
+    "y": 310,
+    "w": 120,
+    "h": 30
+   },
+   "note": "Rank label 'Certified' in small cream pill"
+  },
+  {
+   "id": "badge-senior",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 28,
+    "y": 379,
+    "w": 94,
+    "h": 94
+   },
+   "note": "Round pressed-leaf rank badge for Senior",
+   "bleed": true
+  },
+  {
+   "id": "rank-senior",
+   "kind": "text",
+   "pixelBox": {
+    "x": 14,
+    "y": 460,
+    "w": 120,
+    "h": 32
+   },
+   "note": "Rank label 'Senior' in small cream pill"
+  },
+  {
+   "id": "badge-associate",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 28,
+    "y": 529,
+    "w": 94,
+    "h": 94
+   },
+   "note": "Round pressed-leaf rank badge for Associate",
+   "bleed": true
+  },
+  {
+   "id": "rank-associate",
+   "kind": "text",
+   "pixelBox": {
+    "x": 14,
+    "y": 610,
+    "w": 120,
+    "h": 32
+   },
+   "note": "Rank label 'Associate' in small cream pill"
+  },
+  {
+   "id": "badge-junior",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 28,
+    "y": 674,
+    "w": 94,
+    "h": 94
+   },
+   "note": "Round pressed-leaf rank badge for Junior",
+   "bleed": true
+  },
+  {
+   "id": "rank-junior",
+   "kind": "text",
+   "pixelBox": {
+    "x": 14,
+    "y": 738,
+    "w": 120,
+    "h": 32
+   },
+   "note": "Rank label 'Junior' in small cream pill"
+  },
+  {
+   "id": "badge-trainee",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 28,
+    "y": 798,
+    "w": 94,
+    "h": 94
+   },
+   "note": "Round pressed-leaf rank badge for Trainee",
+   "bleed": true
+  },
+  {
+   "id": "rank-trainee",
+   "kind": "text",
+   "pixelBox": {
+    "x": 14,
+    "y": 878,
+    "w": 120,
+    "h": 40
+   },
+   "note": "Rank label 'Trainee' in small cream pill"
+  },
+  {
+   "id": "lesson-8",
+   "kind": "control",
+   "pixelBox": {
+    "x": 613,
+    "y": 278,
+    "w": 215,
+    "h": 44
+   },
+   "note": "Lesson pill 8: numbered circle and title 'Session Day'"
+  },
+  {
+   "id": "lesson-7",
+   "kind": "control",
+   "pixelBox": {
+    "x": 598,
+    "y": 340,
+    "w": 264,
+    "h": 62
+   },
+   "note": "Lesson pill 7: numbered circle and title 'The Robot Who Wants a New Job'"
+  },
+  {
+   "id": "lesson-6",
+   "kind": "control",
+   "pixelBox": {
+    "x": 562,
+    "y": 422,
+    "w": 276,
+    "h": 48
+   },
+   "note": "Lesson pill 6: numbered circle and title 'Feelings Garden'"
+  },
+  {
+   "id": "lesson-5",
+   "kind": "control",
+   "pixelBox": {
+    "x": 540,
+    "y": 500,
+    "w": 292,
+    "h": 56
+   },
+   "note": "Lesson pill 5: numbered circle and title 'Open the Door (current, gold)'"
+  },
+  {
+   "id": "lesson-4",
+   "kind": "control",
+   "pixelBox": {
+    "x": 498,
+    "y": 588,
+    "w": 276,
+    "h": 48
+   },
+   "note": "Lesson pill 4: numbered circle and title 'Just Listen (done, check)'"
+  },
+  {
+   "id": "lesson-3",
+   "kind": "control",
+   "pixelBox": {
+    "x": 458,
+    "y": 668,
+    "w": 308,
+    "h": 50
+   },
+   "note": "Lesson pill 3: numbered circle and title 'First Client (done, check)'"
+  },
+  {
+   "id": "lesson-2",
+   "kind": "control",
+   "pixelBox": {
+    "x": 414,
+    "y": 764,
+    "w": 360,
+    "h": 50
+   },
+   "note": "Lesson pill 2: numbered circle and title 'Opening the Office (done, check)'"
+  },
+  {
+   "id": "lesson-1",
+   "kind": "control",
+   "pixelBox": {
+    "x": 385,
+    "y": 880,
+    "w": 397,
+    "h": 52
+   },
+   "note": "Lesson pill 1: numbered circle and title 'Welcome to the Isles (done, check)'"
+  },
+  {
+   "id": "bubble",
+   "kind": "chrome",
+   "pixelBox": {
+    "x": 298,
+    "y": 1012,
+    "w": 536,
+    "h": 108
+   },
+   "note": "Speech bubble: 今日はオープンクエスチョンだよ!"
+  },
+  {
+   "id": "sprout",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 68,
+    "y": 938,
+    "w": 254,
+    "h": 310
+   },
+   "note": "Sprout: round seed-pod robot, leaf antenna, green smiling screen face, with small spark lines"
+  },
+  {
+   "id": "today-card",
+   "kind": "chrome",
+   "pixelBox": {
+    "x": 28,
+    "y": 1170,
+    "w": 842,
+    "h": 370
+   },
+   "note": "Cream card with gold border for the current lesson",
+   "container": true
+  },
+  {
+   "id": "today-badge",
+   "kind": "plate",
+   "pixelBox": {
+    "x": 74,
+    "y": 1198,
+    "w": 218,
+    "h": 164
+   },
+   "note": "Gold circle with laurel leaves behind the number 5",
+   "bleed": true,
+   "parentId": "today-card"
+  },
+  {
+   "id": "today-title",
+   "kind": "text",
+   "pixelBox": {
+    "x": 282,
+    "y": 1220,
+    "w": 460,
+    "h": 70
+   },
+   "note": "Open the Door heading",
+   "parentId": "today-card"
+  },
+  {
+   "id": "today-sub",
+   "kind": "control",
+   "pixelBox": {
+    "x": 303,
+    "y": 1296,
+    "w": 437,
+    "h": 58
+   },
+   "note": "Pill: オープンクエスチョン",
+   "parentId": "today-card"
+  },
+  {
+   "id": "today-go",
+   "kind": "control",
+   "pixelBox": {
+    "x": 204,
+    "y": 1378,
+    "w": 484,
+    "h": 129
+   },
+   "note": "Gold button はじめる with play triangle",
+   "parentId": "today-card"
+  },
+  {
+   "id": "tabbar",
+   "kind": "chrome",
+   "pixelBox": {
+    "x": 0,
+    "y": 1596,
+    "w": 898,
+    "h": 155
+   },
+   "note": "Bottom tab bar, cream, rounded top"
+  },
+  {
+   "id": "tab-map",
+   "kind": "control",
+   "pixelBox": {
+    "x": 36,
+    "y": 1612,
+    "w": 232,
+    "h": 130
+   },
+   "note": "Active tab マップ with green pill, map icon"
+  },
+  {
+   "id": "tab-medals",
+   "kind": "control",
+   "pixelBox": {
+    "x": 360,
+    "y": 1612,
+    "w": 180,
+    "h": 130
+   },
+   "note": "Tab メダル with medal icon"
+  },
+  {
+   "id": "tab-profile",
+   "kind": "control",
+   "pixelBox": {
+    "x": 620,
+    "y": 1612,
+    "w": 240,
+    "h": 130
+   },
+   "note": "Tab プロフィール with person icon"
+  },
+  {
+   "id": "rank-line-0",
+   "kind": "chrome",
+   "pixelBox": {
+    "x": 68,
+    "y": 312,
+    "w": 10,
+    "h": 78
+   },
+   "note": "Segment of the thin vertical rank ladder line between badges"
+  },
+  {
+   "id": "rank-line-1",
+   "kind": "chrome",
+   "pixelBox": {
+    "x": 68,
+    "y": 464,
+    "w": 10,
+    "h": 76
+   },
+   "note": "Segment of the thin vertical rank ladder line between badges"
+  },
+  {
+   "id": "rank-line-2",
+   "kind": "chrome",
+   "pixelBox": {
+    "x": 68,
+    "y": 614,
+    "w": 10,
+    "h": 70
+   },
+   "note": "Segment of the thin vertical rank ladder line between badges"
+  },
+  {
+   "id": "rank-line-3",
+   "kind": "chrome",
+   "pixelBox": {
+    "x": 68,
+    "y": 760,
+    "w": 10,
+    "h": 50
+   },
+   "note": "Segment of the thin vertical rank ladder line between badges"
+  }
+ ]
+}
