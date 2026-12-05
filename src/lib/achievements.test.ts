@@ -73,4 +73,38 @@ describe('achievements', () => {
     expect(d['first-step']).toBe('2026-12-06T02:00:00Z')
     expect(d['clean-round']).toBe('2026-12-06T01:00:00Z')
   })
+  it('welcome-back after a 14 day gap; never-give-up after a speech retry', () => {
+    const a = ev({
+      lessonId: 'c1-l1',
+      roundIndex: 0,
+      gameId: 'say-it',
+      at: '2026-12-01T01:00:00Z',
+      score: 50,
+      leaves: 1,
+      meta: { inputMode: 'speech' },
+    })
+    const b = ev({
+      lessonId: 'c1-l1',
+      roundIndex: 0,
+      gameId: 'say-it',
+      at: '2026-12-20T01:00:00Z',
+      score: 80,
+      leaves: 2,
+      meta: { inputMode: 'speech' },
+    })
+    const st = evaluate(ctx([a, b]))
+    expect(st['welcome-back'].earned).toBe(true)
+    expect(st['never-give-up'].earned).toBe(true)
+    expect(evaluate(ctx([a]))['never-give-up'].earned).toBe(false)
+  })
+  it('three consecutive goal weeks earn streak-3', () => {
+    const wk = (w: number, d: number) =>
+      new Date(Date.parse('2026-11-02T12:00:00Z') + (w * 7 + d) * 86_400_000).toISOString()
+    const log = [0, 1, 2].flatMap((w) =>
+      [0, 2, 4].map((d, i) =>
+        ev({ lessonId: 'c1-l1', roundIndex: i % 2, gameId: 'say-it', at: wk(w, d) }),
+      ),
+    )
+    expect(evaluate({ ...ctx(log), now: Date.parse(wk(3, 0)) })['streak-3'].earned).toBe(true)
+  })
 })

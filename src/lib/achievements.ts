@@ -6,6 +6,7 @@ import type { LoggedResult } from '../store/progress'
 import { LESSONS } from '../content/lessons'
 import { getLesson } from '../content'
 import { computeXp, studyDay, studyWeek } from './xp'
+import { computeStreak } from './streak'
 
 export type Tier = 'bronze' | 'silver' | 'gold'
 export type Category =
@@ -261,6 +262,68 @@ export const ACHIEVEMENTS: Achievement[] = [
     category: 'games',
   },
   {
+    id: 'streak-3',
+    ja: '3週つづいた',
+    en: 'Three Good Weeks',
+    desc: '3週連続で目標を達成したよ。',
+    condition: '週の目標を3週つづける',
+    tier: 'silver',
+    category: 'streaks',
+  },
+  {
+    id: 'streak-8',
+    ja: '8週の森',
+    en: 'Eight-Week Grove',
+    desc: '2か月、コツコツ育てたよ。',
+    condition: '週の目標を8週つづける',
+    tier: 'gold',
+    category: 'streaks',
+  },
+  {
+    id: 'never-give-up',
+    ja: 'あきらめない',
+    en: 'Never Give Up',
+    desc: 'もう一度やって、できたよ。',
+    condition: '話すラウンドをやり直して70点以上',
+    tier: 'bronze',
+    category: 'hidden',
+    hidden: true,
+    hint: '3回目の正直。',
+  },
+  {
+    id: 'rest-well',
+    ja: '休むのも大事',
+    en: 'Rest Is Part of It',
+    desc: 'お休みの週は、葉っぱが守ってくれたよ。',
+    condition: 'おやすみの葉がはじめて使われる',
+    tier: 'bronze',
+    category: 'hidden',
+    hidden: true,
+    hint: '庭だって休むよ。',
+  },
+  {
+    id: 'rowan-memory',
+    ja: '思い出のはじめて',
+    en: 'Remember the First Time',
+    desc: 'はじめての相談者を、もう一度。',
+    condition: 'セッションデーのあと、レッスン3をもう一度全部クリア',
+    tier: 'bronze',
+    category: 'hidden',
+    hidden: true,
+    hint: '昔の思い出が、また咲く…',
+  },
+  {
+    id: 'welcome-back',
+    ja: 'おかえり',
+    en: 'Welcome Back',
+    desc: 'またいつでも来てね。',
+    condition: '14日以上あいたあと、また学習',
+    tier: 'bronze',
+    category: 'hidden',
+    hidden: true,
+    hint: 'いつでも帰っておいで。',
+  },
+  {
     id: 'name-giver',
     ja: '名付け親',
     en: 'Name Giver',
@@ -442,6 +505,45 @@ export function evaluate(ctx: Ctx): Record<string, Status> {
   set('first-mastered', mastered >= 1)
   set('mastered-10', mastered >= 10, { n: Math.min(mastered, 10), of: 10 })
   set('mastered-50', mastered >= 50, { n: Math.min(mastered, 50), of: 50 })
+
+  const acts = [
+    ...log.map((e) => e.at),
+    ...(ctx.sessions ?? []).filter((x) => x.cards >= 5).map((x) => x.at),
+  ]
+  const streak = computeStreak(acts, ctx.weeklyGoal, ctx.now)
+  set('streak-3', streak.bestStreak >= 3, { n: Math.min(streak.bestStreak, 3), of: 3 })
+  set('streak-8', streak.bestStreak >= 8, { n: Math.min(streak.bestStreak, 8), of: 8 })
+  set('rest-well', !!streak.firstRestUsedAt)
+  const times = acts.map((a) => Date.parse(a)).sort((a, b) => a - b)
+  set(
+    'welcome-back',
+    times.some((t, i) => i > 0 && t - times[i - 1] >= 14 * 86_400_000),
+  )
+  // Never give up: a speech result >= 70 on a round whose earlier best speech score was < 70.
+  const bestSp = new Map<string, number>()
+  let retried = false
+  for (const e of [...log].sort((a, b) => a.at.localeCompare(b.at))) {
+    if (e.gameId !== 'say-it' || e.meta?.inputMode !== 'speech') continue
+    const k = `${e.lessonId}#${e.roundIndex}`
+    const prev = bestSp.get(k)
+    if (prev !== undefined && prev < 70 && e.score >= 70) retried = true
+    bestSp.set(k, Math.max(prev ?? 0, e.score))
+  }
+  set('never-give-up', retried)
+  // Rowan's memory: after the finale is complete, every round of lesson 3 is played again.
+  const sortedLog = [...log].sort((a, b) => a.at.localeCompare(b.at))
+  const fin = new Set<number>()
+  let finishedAt: string | null = null
+  for (const e of sortedLog) {
+    if (e.lessonId === 'c1-l8') fin.add(e.roundIndex)
+    if (!finishedAt && fin.size >= roundCount('c1-l8')) finishedAt = e.at
+  }
+  const again = new Set(
+    sortedLog
+      .filter((e) => finishedAt && e.at > finishedAt && e.lessonId === 'c1-l3')
+      .map((e) => e.roundIndex),
+  )
+  set('rowan-memory', !!finishedAt && again.size >= roundCount('c1-l3'))
 
   set('name-giver', ctx.companionName.trim() !== '' && ctx.companionName !== 'Sprout')
   // Night owl: a lesson-completing event between 22:00 and 03:59 local time.
