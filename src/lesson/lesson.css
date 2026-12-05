@@ -825,3 +825,35 @@ input:focus-visible {
     animation: none;
   }
 }
+
+/* session day path */
+.path {
+  list-style: none;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.path li {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  border: 2px solid var(--g-line);
+  background: var(--g-card);
+  font-variant-numeric: tabular-nums;
+}
+.path li.done {
+  background: var(--g-leaf);
+  color: #fff;
+  border-color: var(--g-leaf);
+}
+.path li.now {
+  border: 3px solid var(--g-green);
+}
+.segment {
+  text-align: center;
+}

@@ -13,7 +13,26 @@ import { IconArrowRight, IconSpeaker } from '../ui/icons'
 import { Leaf } from '../ui/icons'
 import type { GameResultEvent } from '../games/shared/score'
 
-type Step = { kind: 'story' } | { kind: 'vocab' } | { kind: 'round'; i: number } | { kind: 'end' }
+type Step =
+  | { kind: 'story' }
+  | { kind: 'vocab' }
+  | { kind: 'segment'; i: number }
+  | { kind: 'round'; i: number }
+  | { kind: 'end' }
+
+// Session Day (games.md section 7): four parts of one session.
+const SEGMENTS = [
+  { ja: '準備', goal: 'ブランブルの相談メモにあることばを確認しよう。' },
+  { ja: 'あいさつ', goal: 'あいさつと自己紹介、相談の始め方を声に出そう。' },
+  { ja: 'セッション', goal: '聴いて、質問して、気持ちを受けとめよう。' },
+  { ja: 'セッションメモ', goal: '相談のまとめを、英語で書こう。' },
+]
+const WEIGHT: Record<string, number> = {
+  'leaf-match': 0.2,
+  'say-it': 0.2,
+  'session-choices': 0.4,
+  'sentence-garden': 0.2,
+}
 
 function Dialogue({ lines }: { lines: DialogueLine[] }) {
   const { fill, names } = useNames()
@@ -56,6 +75,7 @@ function Player({ lesson }: { lesson: LessonContent }) {
   const [step, setStep] = useState<Step>({ kind: 'story' })
   const [results, setResults] = useState<GameResultEvent[]>([])
   const exit = () => nav('/')
+  const finale = lesson.id === 'c1-l8'
 
   if (step.kind === 'story')
     return (
@@ -99,7 +119,38 @@ function Player({ lesson }: { lesson: LessonContent }) {
           <button
             type="button"
             className="primary"
-            onClick={() => setStep({ kind: 'round', i: 0 })}
+            onClick={() => setStep(finale ? { kind: 'segment', i: 0 } : { kind: 'round', i: 0 })}
+            autoFocus
+          >
+            はじめる <IconArrowRight size={20} />
+          </button>
+        </div>
+      </main>
+    )
+  if (step.kind === 'segment')
+    return (
+      <main className="lesson-page end segment">
+        <ol className="path" aria-label="セッションの進み方">
+          {SEGMENTS.map((sg, k) => (
+            <li
+              key={sg.ja}
+              aria-current={k === step.i ? 'step' : undefined}
+              className={k < step.i ? 'done' : k === step.i ? 'now' : ''}
+            >
+              {k + 1}
+            </li>
+          ))}
+        </ol>
+        <h1>
+          ステップ {step.i + 1}/4: {SEGMENTS[step.i].ja}
+        </h1>
+        <p>{SEGMENTS[step.i].goal}</p>
+        <p className="sub">途中で休憩できます（進み具合は保存されます）</p>
+        <div className="actions">
+          <button
+            type="button"
+            className="primary"
+            onClick={() => setStep({ kind: 'round', i: step.i })}
             autoFocus
           >
             はじめる <IconArrowRight size={20} />
@@ -110,10 +161,18 @@ function Player({ lesson }: { lesson: LessonContent }) {
   if (step.kind === 'round') {
     const round = lesson.rounds[step.i]
     const done = (e: GameResultEvent) => {
-      record(e, step.i)
-      setResults((r) => [...r, e])
+      const ev = finale
+        ? { ...e, meta: { ...e.meta, finaleSegment: (step.i + 1) as 1 | 2 | 3 | 4 } }
+        : e
+      record(ev, step.i)
+      setResults((r) => [...r, ev])
+      const more = step.i + 1 < lesson.rounds.length
       setStep(
-        step.i + 1 < lesson.rounds.length ? { kind: 'round', i: step.i + 1 } : { kind: 'end' },
+        !more
+          ? { kind: 'end' }
+          : finale
+            ? { kind: 'segment', i: step.i + 1 }
+            : { kind: 'round', i: step.i + 1 },
       )
     }
     switch (round.gameId) {
@@ -128,9 +187,19 @@ function Player({ lesson }: { lesson: LessonContent }) {
     }
   }
   const total = results.reduce((s, r) => s + r.leaves, 0)
+  const sessionScore = Math.round(
+    results.reduce((s, r) => s + (WEIGHT[r.gameId] ?? 0) * r.score, 0),
+  )
   return (
     <main className="lesson-page end">
-      <h1>レッスン完了！</h1>
+      <h1>{finale ? 'セッションデー完了！' : 'レッスン完了！'}</h1>
+      {finale && (
+        <p className="results-line">
+          セッションスコア {sessionScore} / 100
+          <br />
+          <span className="ja">アシスタントコンサルタントに昇進したよ！</span>
+        </p>
+      )}
       <p className="leaves" role="img" aria-label={`葉っぱ ${total}枚`}>
         {Array.from({ length: lesson.rounds.length * 3 }, (_, i) => (
           <Leaf key={i} filled={i < total} size={30} />
