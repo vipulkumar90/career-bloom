@@ -1,0 +1,420 @@
+// achievements.md: the medals that can be derived from the local result log today.
+// Not built yet (need watering, streak weeks, rest leaves or a 14-day gap): first-watering, watering-100,
+// first-mastered, mastered-10, mastered-50, streak-3, streak-8, rest-well, welcome-back, never-give-up,
+// rowan-memory, rank-certified. Rewards (story unlocks) are not wired yet.
+import type { LoggedResult } from '../store/progress'
+import { LESSONS } from '../content/lessons'
+import { getLesson } from '../content'
+import { computeXp, studyDay, studyWeek } from './xp'
+
+export type Tier = 'bronze' | 'silver' | 'gold'
+export type Category =
+  'lessons' | 'levels' | 'speaking' | 'perfect' | 'games' | 'streaks' | 'hidden'
+
+export interface Achievement {
+  id: string
+  ja: string
+  en: string
+  desc: string
+  condition: string
+  tier: Tier
+  category: Category
+  hidden?: boolean
+  hint?: string
+}
+
+export const CATEGORIES: { id: Category; ja: string }[] = [
+  { id: 'lessons', ja: 'レッスンと章' },
+  { id: 'levels', ja: 'レベル' },
+  { id: 'streaks', ja: 'つづけて学ぶ' },
+  { id: 'speaking', ja: 'スピーキング' },
+  { id: 'perfect', ja: 'パーフェクト' },
+  { id: 'games', ja: 'ゲーム' },
+  { id: 'hidden', ja: 'ひみつ' },
+]
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: 'first-step',
+    ja: '最初の一歩',
+    en: 'First Step',
+    desc: 'シードリング島に到着したよ。',
+    condition: 'レッスン1をクリア',
+    tier: 'bronze',
+    category: 'lessons',
+  },
+  {
+    id: 'first-client',
+    ja: 'はじめての相談',
+    en: 'First Client',
+    desc: 'はじめての相談者を助けたよ。',
+    condition: 'レッスン3をクリア',
+    tier: 'bronze',
+    category: 'lessons',
+  },
+  {
+    id: 'promotion-day',
+    ja: '昇進の日',
+    en: 'Promotion Day',
+    desc: 'アシスタントコンサルタントになったよ。',
+    condition: 'レッスン8（セッションデー）をクリア',
+    tier: 'gold',
+    category: 'lessons',
+  },
+  {
+    id: 'full-bloom-c1',
+    ja: '満開のシードリング島',
+    en: 'Seedling Isle in Full Bloom',
+    desc: '島のすべてのステップが花ひらいたよ。',
+    condition: '第1章の全ラウンドで葉っぱ3枚',
+    tier: 'gold',
+    category: 'lessons',
+  },
+  {
+    id: 'level-3',
+    ja: '小さな芽',
+    en: 'Little Seedling',
+    desc: '成長中だよ。',
+    condition: 'レベル3に到達',
+    tier: 'bronze',
+    category: 'levels',
+  },
+  {
+    id: 'level-4',
+    ja: 'ぐんぐん成長',
+    en: 'Growing Fast',
+    desc: '第1島の半分まで来たよ。',
+    condition: 'レベル4に到達',
+    tier: 'silver',
+    category: 'levels',
+  },
+  {
+    id: 'level-5',
+    ja: '枝を広げて',
+    en: 'Branching Out',
+    desc: '次の島へ行く準備ができたよ。',
+    condition: 'レベル5に到達',
+    tier: 'silver',
+    category: 'levels',
+  },
+  {
+    id: 'level-10',
+    ja: '大きな木',
+    en: 'Tall Tree',
+    desc: 'どっしり安定した大きな木。',
+    condition: 'レベル10に到達',
+    tier: 'gold',
+    category: 'levels',
+  },
+  {
+    id: 'goal-week',
+    ja: '今週もよくできました',
+    en: 'Goal Week',
+    desc: '週の目標を達成したよ。',
+    condition: '終わった週で、目標の日数だけ学習',
+    tier: 'bronze',
+    category: 'streaks',
+  },
+  {
+    id: 'first-words',
+    ja: 'はじめての声',
+    en: 'First Words',
+    desc: 'ここでの最初の英語スピーキング。',
+    condition: 'マイクで話すラウンドを1回クリア',
+    tier: 'bronze',
+    category: 'speaking',
+  },
+  {
+    id: 'clear-voice',
+    ja: 'はっきり届いた',
+    en: 'Clear Voice',
+    desc: 'とてもクリアに届いたよ。',
+    condition: 'マイクで話して葉っぱ3枚',
+    tier: 'silver',
+    category: 'speaking',
+  },
+  {
+    id: 'perfect-echo',
+    ja: 'ぴったりエコー',
+    en: 'Perfect Echo',
+    desc: 'クリアな声を3回。',
+    condition: '話すラウンドで90点以上を3回',
+    tier: 'silver',
+    category: 'speaking',
+  },
+  {
+    id: 'steady-voice',
+    ja: '安定した声',
+    en: 'Steady Voice',
+    desc: '第1章をとおして安定したスピーキング。',
+    condition: '5つのスピーキングで、すべて70点以上、平均80点以上',
+    tier: 'gold',
+    category: 'speaking',
+  },
+  {
+    id: 'clean-round',
+    ja: 'ノーミス',
+    en: 'Clean Round',
+    desc: '全部、一回で正解。',
+    condition: '最初のプレイでミスなしのラウンド',
+    tier: 'bronze',
+    category: 'perfect',
+  },
+  {
+    id: 'perfect-lesson',
+    ja: '満点レッスン',
+    en: 'Perfect Lesson',
+    desc: '完璧なレッスン。',
+    condition: '1つのレッスンの全ラウンドで葉っぱ3枚',
+    tier: 'silver',
+    category: 'perfect',
+  },
+  {
+    id: 'perfect-session-day',
+    ja: '完璧なセッション',
+    en: 'Perfect Session Day',
+    desc: '完璧な相談セッション。',
+    condition: 'セッションデーの4ラウンドすべてで葉っぱ3枚',
+    tier: 'gold',
+    category: 'perfect',
+  },
+  {
+    id: 'all-four',
+    ja: '四つの道',
+    en: 'All Four Paths',
+    desc: 'すべての種類の練習を試したよ。',
+    condition: '4種類のゲームをそれぞれ1回クリア',
+    tier: 'bronze',
+    category: 'games',
+  },
+  {
+    id: 'perfect-pairs',
+    ja: 'ぴったりペア',
+    en: 'Perfect Pairs',
+    desc: 'まちがいなしでペアをそろえた。',
+    condition: '葉っぱマッチでまちがいゼロ',
+    tier: 'bronze',
+    category: 'games',
+  },
+  {
+    id: 'right-words',
+    ja: 'ぴったりの一言',
+    en: 'The Right Words',
+    desc: 'やさしくて役立つ返事を選べたよ。',
+    condition: '相談ゲームで、1回目にベストを15回選ぶ',
+    tier: 'silver',
+    category: 'games',
+  },
+  {
+    id: 'mistake-finder',
+    ja: 'まちがい探し名人',
+    en: 'Mistake Finder',
+    desc: '文法のまちがいを見つける目。',
+    condition: '文の庭の「まちがい探し」を1回目で5回正解',
+    tier: 'silver',
+    category: 'games',
+  },
+  {
+    id: 'name-giver',
+    ja: '名付け親',
+    en: 'Name Giver',
+    desc: '名前をつけたよ。',
+    condition: '相棒の名前を変える',
+    tier: 'bronze',
+    category: 'hidden',
+    hidden: true,
+    hint: '名前って大事…',
+  },
+  {
+    id: 'night-owl',
+    ja: '夜ふかしフクロウ',
+    en: 'Night Owl',
+    desc: '星空の下で勉強したよ。',
+    condition: '22:00〜3:59にレッスンをクリア',
+    tier: 'bronze',
+    category: 'hidden',
+    hidden: true,
+    hint: '星の下で勉強するのはだれ？',
+  },
+]
+
+export interface Ctx {
+  log: LoggedResult[]
+  companionName: string
+  weeklyGoal: number
+  now: number
+}
+export interface Status {
+  earned: boolean
+  progress?: { n: number; of: number }
+}
+
+const lessonIds = LESSONS.map((l) => l.id)
+const roundCount = (id: string) => LESSONS.find((l) => l.id === id)?.games.length ?? 0
+const LESSON_ROUNDS_TOTAL = LESSONS.reduce((s, l) => s + l.games.length, 0)
+
+function bestPerRound(log: LoggedResult[]) {
+  const m = new Map<string, { leaves: number; speech: number | null }>()
+  for (const e of log) {
+    const k = `${e.lessonId}#${e.roundIndex}`
+    const p = m.get(k) ?? { leaves: 0, speech: null }
+    const sp = e.gameId === 'say-it' && e.meta?.inputMode === 'speech' ? e.score : null
+    m.set(k, {
+      leaves: Math.max(p.leaves, e.leaves),
+      speech: sp === null ? p.speech : Math.max(p.speech ?? 0, sp),
+    })
+  }
+  return m
+}
+const lessonDone = (best: ReturnType<typeof bestPerRound>, id: string) =>
+  Array.from({ length: roundCount(id) }, (_, i) => best.has(`${id}#${i}`)).every(Boolean)
+const lessonAll3 = (best: ReturnType<typeof bestPerRound>, id: string) =>
+  Array.from({ length: roundCount(id) }, (_, i) => best.get(`${id}#${i}`)?.leaves === 3).every(
+    Boolean,
+  )
+
+const fixCount = (lessonId: string, itemIds: Set<string>) => {
+  const l = getLesson(lessonId)
+  let n = 0
+  for (const r of l?.rounds ?? [])
+    if (r.gameId === 'sentence-garden')
+      for (const i of r.items) if (i.mode === 'fix' && itemIds.has(i.id)) n++
+  return n
+}
+
+/** Evaluate every achievement against the log as it stands. */
+export function evaluate(ctx: Ctx): Record<string, Status> {
+  const { log } = ctx
+  const best = bestPerRound(log)
+  const out: Record<string, Status> = {}
+  const set = (id: string, earned: boolean, progress?: { n: number; of: number }) =>
+    (out[id] = { earned, progress: earned ? undefined : progress })
+
+  set('first-step', lessonDone(best, 'c1-l1'))
+  set('first-client', lessonDone(best, 'c1-l3'))
+  set('promotion-day', lessonDone(best, 'c1-l8'))
+  const threes = [...best.values()].filter((b) => b.leaves === 3).length
+  set('full-bloom-c1', threes >= LESSON_ROUNDS_TOTAL, { n: threes, of: LESSON_ROUNDS_TOTAL })
+
+  const { xp, level } = computeXp(log)
+  for (const [id, lv] of [
+    ['level-3', 3],
+    ['level-4', 4],
+    ['level-5', 5],
+    ['level-10', 10],
+  ] as const)
+    set(id, level >= lv, { n: Math.min(level, lv), of: lv })
+  void xp
+
+  // weeks that already closed
+  const thisWeek = studyWeek(ctx.now)
+  const perWeek = new Map<number, Set<number>>()
+  for (const e of log) {
+    const t = Date.parse(e.at)
+    const w = studyWeek(t)
+    ;(perWeek.get(w) ?? perWeek.set(w, new Set()).get(w)!).add(studyDay(t))
+  }
+  set(
+    'goal-week',
+    [...perWeek].some(([w, d]) => w < thisWeek && d.size >= ctx.weeklyGoal),
+  )
+
+  const speech = log.filter((e) => e.gameId === 'say-it' && e.meta?.inputMode === 'speech')
+  set('first-words', speech.length > 0)
+  set(
+    'clear-voice',
+    speech.some((e) => e.leaves === 3),
+  )
+  const s90 = speech.filter((e) => e.score >= 90).length
+  set('perfect-echo', s90 >= 3, { n: s90, of: 3 })
+  const sayRounds = lessonIds.flatMap(
+    (id) =>
+      (getLesson(id)?.rounds ?? [])
+        .map((r, i) => (r.gameId === 'say-it' ? `${id}#${i}` : null))
+        .filter(Boolean) as string[],
+  )
+  const sp = sayRounds.map((k) => best.get(k)?.speech ?? null)
+  const have = sp.filter((v): v is number => v !== null)
+  set(
+    'steady-voice',
+    have.length === sayRounds.length &&
+      have.every((v) => v >= 70) &&
+      have.reduce((a, b) => a + b, 0) / have.length >= 80,
+    { n: have.length, of: sayRounds.length },
+  )
+
+  const seen = new Set<string>()
+  let clean = false
+  for (const e of [...log].sort((a, b) => a.at.localeCompare(b.at))) {
+    const k = `${e.lessonId}#${e.roundIndex}`
+    if (!seen.has(k) && e.mistakes.length === 0) clean = true
+    seen.add(k)
+  }
+  set('clean-round', clean)
+  set(
+    'perfect-lesson',
+    lessonIds.some((id) => lessonAll3(best, id)),
+  )
+  set('perfect-session-day', lessonAll3(best, 'c1-l8'))
+
+  const kinds = new Set(log.map((e) => e.gameId))
+  set('all-four', kinds.size >= 4, { n: kinds.size, of: 4 })
+  set(
+    'perfect-pairs',
+    log.some((e) => e.gameId === 'leaf-match' && !e.mistakes.some((m) => m.kind === 'mismatch')),
+  )
+
+  let firstTryTurns = 0
+  let fixFirstTry = 0
+  for (const e of log) {
+    if (e.gameId === 'session-choices') {
+      const turns =
+        (
+          getLesson(e.lessonId)?.rounds.find((r) => r.gameId === 'session-choices') as
+            { turns: unknown[] } | undefined
+        )?.turns.length ?? 0
+      firstTryTurns += Math.max(0, turns - e.mistakes.length)
+    }
+    if (e.gameId === 'sentence-garden') {
+      const ids = new Set<string>()
+      for (const r of getLesson(e.lessonId)?.rounds ?? [])
+        if (r.gameId === 'sentence-garden') for (const i of r.items) ids.add(i.id)
+      const wrong = new Set(e.mistakes.map((m) => m.itemId))
+      fixFirstTry += fixCount(e.lessonId, new Set([...ids].filter((id) => !wrong.has(id))))
+    }
+  }
+  set('right-words', firstTryTurns >= 15, { n: Math.min(firstTryTurns, 15), of: 15 })
+  set('mistake-finder', fixFirstTry >= 5, { n: Math.min(fixFirstTry, 5), of: 5 })
+
+  set('name-giver', ctx.companionName.trim() !== '' && ctx.companionName !== 'Sprout')
+  // Night owl: a lesson-completing event between 22:00 and 03:59 local time.
+  const done = new Set<string>()
+  const doneRounds: Record<string, Set<number>> = {}
+  let owl = false
+  for (const e of [...log].sort((a, b) => a.at.localeCompare(b.at))) {
+    const s = (doneRounds[e.lessonId] ??= new Set())
+    s.add(e.roundIndex)
+    if (!done.has(e.lessonId) && s.size >= roundCount(e.lessonId)) {
+      done.add(e.lessonId)
+      const h = new Date(e.at).getHours()
+      if (h >= 22 || h < 4) owl = true
+    }
+  }
+  set('night-owl', owl)
+  return out
+}
+
+/** Date each medal was first earned, by replaying the log one event at a time. */
+export function earnedDates(ctx: Ctx): Record<string, string> {
+  const sorted = [...ctx.log].sort((a, b) => a.at.localeCompare(b.at))
+  const dates: Record<string, string> = {}
+  for (let i = 1; i <= sorted.length; i++) {
+    const st = evaluate({ ...ctx, log: sorted.slice(0, i), now: Date.parse(sorted[i - 1].at) })
+    for (const [id, s] of Object.entries(st))
+      if (s.earned && !dates[id]) dates[id] = sorted[i - 1].at
+  }
+  const now = evaluate(ctx)
+  for (const [id, s] of Object.entries(now))
+    if (s.earned && !dates[id]) dates[id] = new Date(ctx.now).toISOString()
+  return dates
+}

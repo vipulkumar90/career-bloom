@@ -1,0 +1,157 @@
+/* Medal board: a notebook page of medals. Tier is shown by rim pattern and text, not colour alone. */
+.medals {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(6rem + env(safe-area-inset-bottom));
+  font-family: 'Zen Maru Gothic', 'Nunito', system-ui, sans-serif;
+}
+.medals h1 {
+  margin: 0;
+  color: #1f4d3a;
+}
+.medal-total {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.medal-total b {
+  font-size: 2rem;
+  color: #1f4d3a;
+}
+.lvl {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.lvl .bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #1e2a22 12%, transparent);
+  overflow: hidden;
+}
+.lvl .bar i {
+  display: block;
+  height: 100%;
+  background: #3f8f3a;
+}
+.lvl .xp {
+  font-variant-numeric: tabular-nums;
+  color: #4d5f52;
+  font-size: 0.85rem;
+}
+.medal-sec {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+.medal-sec h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+  color: #1f4d3a;
+  display: flex;
+  justify-content: space-between;
+}
+.medal-sec h2 span {
+  color: #4d5f52;
+  font-variant-numeric: tabular-nums;
+}
+.medal-sec ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .medal-sec ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tile {
+  width: 100%;
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  grid-template-rows: auto auto auto auto;
+  column-gap: 0.75rem;
+  text-align: left;
+  border: 1px solid color-mix(in srgb, #1e2a22 14%, transparent);
+  border-radius: 14px;
+  background: #fbfcf4;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  color: #1e2a22;
+  cursor: pointer;
+}
+.tile svg {
+  grid-row: 1 / 5;
+  align-self: center;
+}
+.tile .nm {
+  font-weight: 800;
+}
+.tile .en {
+  font-size: 0.8rem;
+  color: #4d5f52;
+  font-family: 'Nunito', sans-serif;
+}
+.tile .ds {
+  font-size: 0.85rem;
+  color: #4d5f52;
+}
+.tile.locked {
+  background: #f0f2ea;
+}
+.tile.locked .nm {
+  color: #4d5f52;
+}
+.prog {
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #1e2a22 12%, transparent);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.prog i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #8fbf5a;
+}
+.prog b {
+  position: relative;
+  font-size: 0.7rem;
+  padding-left: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.medal-sheet {
+  justify-items: center;
+  text-align: center;
+  position: relative;
+}
+.medal-sheet .close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+.medal-sheet h2 {
+  margin: 0;
+}
+.medal-sheet p {
+  margin: 0;
+}
+.medal-sheet .cond {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  color: #4d5f52;
+}
+.medal-sheet .reward {
+  color: #4d5f52;
+  font-size: 0.9rem;
+}

@@ -3,6 +3,8 @@ import { LESSONS } from '../content/lessons'
 import { RANKS } from '../content/ranks'
 import { currentLessonIndex, useProgress } from '../store/progress'
 import { useT } from '../i18n'
+import { useProfile } from '../store/profile'
+import { computeXp, weekDays } from '../lib/xp'
 import scene from '../assets/plates/scene.webp'
 import logoFlower from '../assets/plates/logo-flower.webp'
 import sprout from '../assets/plates/sprout.webp'
@@ -23,10 +25,6 @@ const BADGE = {
   Certified: bCertified,
 } as const
 
-// Level and weekly goal are placeholders until D4 (XP and weekly goals).
-const LEVEL = 3
-const GOAL = { done: 2, of: 3 }
-
 const Check = () => (
   <svg className="chk" viewBox="0 0 24 24" aria-hidden="true">
     <circle cx="12" cy="12" r="11" fill="#2f8a3a" />
@@ -45,9 +43,14 @@ export default function Home() {
   const t = useT()
   const nav = useNavigate()
   const rounds = useProgress((st) => st.rounds)
+  const log = useProgress((st) => st.log)
+  const goal = useProfile((p) => p.weeklyGoal)
+  const { level } = computeXp(log)
+  const studied = weekDays(log)
   const DONE = Math.min(currentLessonIndex(rounds), LESSONS.length - 1)
   const allDone = currentLessonIndex(rounds) >= LESSONS.length
   const current = LESSONS[DONE]
+  const rank = allDone ? 'Junior' : 'Trainee'
   const lessonRegion = (i: number) => `r-lesson-${i + 1}`
 
   return (
@@ -58,12 +61,12 @@ export default function Home() {
         <img className="plate r-logo-flower" src={logoFlower} alt="" />
         <h1 className="r-logo-text logo-text">Career Bloom</h1>
         <p className="chip r-level-chip">
-          <span className="lv">Lv</span> <b>{LEVEL}</b>
+          <span className="lv">Lv</span> <b>{level}</b>
         </p>
         <p className="chip r-goal-chip">
           <span className="goal-label">{t('home.goal')}</span>{' '}
           <b>
-            {GOAL.done}/{GOAL.of}
+            {Math.min(studied, goal)}/{goal}
           </b>{' '}
           <span className="days">days</span>
         </p>
@@ -75,15 +78,13 @@ export default function Home() {
         <span className="rank-line r-rank-line-3" aria-hidden="true" />
         <ol className="ranks" aria-label={t('home.ranks')}>
           {[...RANKS].reverse().map((r) => (
-            <li key={r} aria-current={r === 'Trainee' ? 'step' : undefined}>
+            <li key={r} aria-current={r === rank ? 'step' : undefined}>
               <img
                 className={`plate r-badge-${r.toLowerCase()} ${r === 'Certified' || r === 'Senior' ? 'round' : ''}`}
                 src={BADGE[r]}
                 alt=""
               />
-              <span
-                className={`rank-label r-rank-${r.toLowerCase()} ${r === 'Trainee' ? 'now' : ''}`}
-              >
+              <span className={`rank-label r-rank-${r.toLowerCase()} ${r === rank ? 'now' : ''}`}>
                 {r}
               </span>
             </li>
