@@ -4,7 +4,7 @@ import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
 import { useActiveTimer } from '../shell/useActiveTimer'
 import { leafMatchScore, leavesFor, type GameMistake, type GameResultEvent } from '../shared/score'
-import { speak } from '../../speech'
+import { speak, ttsSupported } from '../../speech'
 import { useNames } from '../../lib/names'
 import { IconSpeaker } from '../../ui/icons'
 
@@ -43,6 +43,7 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
   const [streak, setStreak] = useState(0)
   const [done, setDone] = useState<GameResultEvent | null>(null)
   const elapsed = useActiveTimer(paused || !!done)
+  const audio = content.mode === 'audio-word' && ttsSupported // sound-to-spelling: the right branch is sounds only
   const byId = (id: string) => pairs.find((p) => p.id === id) as LeafMatchPair
 
   const restart = () => {
@@ -74,7 +75,7 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
 
   const pick = (side: 'en' | 'ja', id: string) => {
     if (matched.includes(id) || wrong) return
-    if (side === 'en') void speak(byId(id).en)
+    if (side === (audio ? 'ja' : 'en')) void speak(byId(id).en)
     if (!sel || sel.side === side) {
       setSel(sel && sel.side === side && sel.id === id ? null : { side, id })
       return
@@ -148,15 +149,31 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
       <li key={p.id}>
         <button
           type="button"
-          lang={side === 'en' ? 'en' : 'ja'}
+          lang={side === 'en' || audio ? 'en' : 'ja'}
           className={`leaf-card ${side} ${isMatched ? 'matched' : ''} ${selected ? 'selected' : ''} ${isWrong ? 'wrong' : ''}`}
           disabled={isMatched}
           aria-pressed={selected}
-          aria-label={side === 'en' ? `英語: ${p.en}。タップで音声` : `日本語: ${p.ja}`}
+          aria-label={
+            audio
+              ? side === 'en'
+                ? `英語: ${p.en}`
+                : `音 ${right.indexOf(p) + 1}。タップで音声`
+              : side === 'en'
+                ? `英語: ${p.en}。タップで音声`
+                : `日本語: ${p.ja}`
+          }
           onClick={() => pick(side, p.id)}
         >
-          {side === 'en' && <IconSpeaker size={18} />}
-          <span>{side === 'en' ? p.en : p.ja}</span>
+          {(audio ? side === 'ja' : side === 'en') && <IconSpeaker size={18} />}
+          <span>
+            {audio
+              ? side === 'en'
+                ? p.en
+                : `音 ${right.indexOf(p) + 1}`
+              : side === 'en'
+                ? p.en
+                : p.ja}
+          </span>
         </button>
       </li>
     )

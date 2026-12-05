@@ -129,7 +129,7 @@ export const c1l7: LessonContent = {
     {
       gameId: 'leaf-match',
       lessonId: 'c1-l7',
-      mode: 'en-ja',
+      mode: 'audio-word',
       reveal: 'open',
       pairs: [
         { id: 'c1-l7-leaf-01', vocabId: 'v-job', en: 'job', ja: '仕事（職）' },
