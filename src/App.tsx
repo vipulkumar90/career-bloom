@@ -1,75 +1,70 @@
-import { useState } from 'react'
-import { supabase } from './supabase'
-import { RecognitionCtor, listen, speak, ttsSupported } from './speech'
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useSession } from './auth/useSession'
+import { useT } from './i18n'
+import { useProfile } from './store/profile'
+import Check from './screens/Check'
+import Home from './screens/Home'
+import Login from './screens/Login'
+import Medals from './screens/Medals'
+import Onboarding from './screens/Onboarding'
+import Profile from './screens/Profile'
 
-const PHRASE = 'Tell me more about that.'
+function Shell() {
+  const t = useT()
+  const [online, setOnline] = useState(navigator.onLine)
+  useEffect(() => {
+    const on = () => setOnline(true),
+      off = () => setOnline(false)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', off)
+    return () => {
+      window.removeEventListener('online', on)
+      window.removeEventListener('offline', off)
+    }
+  }, [])
+  const tabs = [
+    ['/', 'tabs.map'],
+    ['/medals', 'tabs.medals'],
+    ['/profile', 'tabs.profile'],
+  ] as const
+  return (
+    <>
+      {!online && (
+        <p className="offline" role="status">
+          {t('offline')}
+        </p>
+      )}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/medals" element={<Medals />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/check" element={<Check />} />
+      </Routes>
+      <nav className="tabs" aria-label="main">
+        {tabs.map(([to, label]) => (
+          <NavLink key={to} to={to} end>
+            {t(label)}
+          </NavLink>
+        ))}
+      </nav>
+    </>
+  )
+}
 
 export default function App() {
-  const [heard, setHeard] = useState('')
-  const [speechMsg, setSpeechMsg] = useState('')
-  const [email, setEmail] = useState('')
-  const [authMsg, setAuthMsg] = useState('')
+  const { session, ready } = useSession()
+  const hydrated = useProfile.persist.hasHydrated()
+  const onboarded = useProfile((s) => s.onboarded)
+  const [, force] = useState(0)
+  useEffect(() => useProfile.persist.onFinishHydration(() => force((n) => n + 1)), [])
 
-  const standalone = window.matchMedia('(display-mode: standalone)').matches
-
-  async function tryListen() {
-    setSpeechMsg('聞いてるよ…話してね')
-    try {
-      const r = await listen()
-      setHeard(`${r.transcript} (${Math.round(r.confidence * 100)}%)`)
-      setSpeechMsg('')
-    } catch (e) {
-      setSpeechMsg(`うまくいかなかった: ${(e as Error).message}`)
-    }
-  }
-
-  async function sendLink() {
-    if (!supabase) return setAuthMsg('Supabase の設定がないよ')
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: window.location.origin },
-    })
-    setAuthMsg(error ? `エラー: ${error.message}` : 'メールを送ったよ。リンクを開いてね')
-  }
-
+  if (!ready || !hydrated) return null
+  if (!session) return <Login />
+  if (!onboarded) return <Onboarding />
   return (
-    <main>
-      <h1>Career Bloom</h1>
-      <p className="sub">技術チェック (P7) · {standalone ? 'アプリ表示' : 'ブラウザ表示'}</p>
-
-      <section>
-        <h2>1. 音声を聞く (TTS)</h2>
-        <p>{ttsSupported ? '対応してる' : '非対応'}</p>
-        <button disabled={!ttsSupported} onClick={() => speak(PHRASE)}>
-          ▶ “{PHRASE}”
-        </button>
-      </section>
-
-      <section>
-        <h2>2. 声を認識 (音声認識)</h2>
-        <p>{RecognitionCtor ? '対応してる' : '非対応'}</p>
-        <button disabled={!RecognitionCtor} onClick={tryListen}>
-          🎤 “{PHRASE}” と言ってみて
-        </button>
-        {speechMsg && <p>{speechMsg}</p>}
-        {heard && <p className="ok">聞こえた: {heard}</p>}
-      </section>
-
-      <section>
-        <h2>3. ログイン (マジックリンク)</h2>
-        <input
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          placeholder="メールアドレス"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <button disabled={!email} onClick={sendLink}>
-          リンクを送る
-        </button>
-        {authMsg && <p>{authMsg}</p>}
-      </section>
-    </main>
+    <BrowserRouter>
+      <Shell />
+    </BrowserRouter>
   )
 }

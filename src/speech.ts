@@ -2,7 +2,9 @@ type Rec = {
   lang: string
   interimResults: boolean
   maxAlternatives: number
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string; confidence: number }>> }) => void) | null
+  onresult:
+    | ((e: { results: ArrayLike<ArrayLike<{ transcript: string; confidence: number }>> }) => void)
+    | null
   onerror: ((e: { error: string }) => void) | null
   onend: (() => void) | null
   start(): void
