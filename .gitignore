@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+.env*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# Local planning logs (never committed)
+plan.md
+changes.md
+test-report.md
+decisions.md
+playtest-feedback.md
