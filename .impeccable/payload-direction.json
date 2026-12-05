@@ -1,0 +1,109 @@
+{
+  "title": "Choose the visual world for Career Bloom",
+  "question": "The roll assigned the Glasshouse Tower. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Glasshouse Tower",
+      "kicker": "THE ROLL",
+      "lineage": "solarpunk vertical greenhouses, grow-light plant shelves",
+      "thesis": "The journey map is a tall glass greenhouse she climbs: each floor a chapter, each shelf a lesson, each pot a plant she grew by speaking English.",
+      "palette": ["#0F3B3A", "#E8F3EE", "#FF6FAE", "#6BCB77", "#C9A45C"],
+      "materials": ["frosted glass panes", "brass mullions", "pink grow-light glow", "terracotta pots"],
+      "viewport": "A cutaway of the tower on a phone: Seedling floor at the bottom, the current shelf glowing under a pink grow-light with the companion hovering beside it, frosted floors above waiting; rank badge and level ring at the top, tab bar at the bottom.",
+      "risk": "Glass and glow can turn into generic glassmorphism if the frames, pots and plants are not drawn as real objects.",
+      "raised": [
+        {"from": "challenger-emission-rail", "raise": "Lesson state is carried by form (empty pot, seed, sprout, bloom; solid vs dashed shelf edge), never by hue alone."},
+        {"from": "challenger-lexicon", "raise": "Colour is quarantined: saturated colour lives only in plants she has grown and the current grow-light; unclimbed floors stay clear frosted glass."},
+        {"from": "challenger-forge", "raise": "Every finished lesson visibly grows its plant one stage in a single beat when she returns to the map."},
+        {"from": "challenger-split-flap", "raise": "Fixed topology: floors and shelves never move; only what grows on them changes."},
+        {"from": "challenger-bauhaus", "raise": "Colour rationed by role: pink = now, green = grown, brass = structure."}
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Terraced Hillside",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "satoyama rice terraces (棚田) through the seasons",
+      "thesis": "The ladder as terraced fields climbing a hillside; each terrace a lesson, the season turning as chapters pass.",
+      "palette": ["#2E5E4E", "#A8D5A2", "#F2C14E", "#7FB7D9", "#2B2B2B"],
+      "materials": ["water mirrors in flooded terraces", "rice-straw texture", "stone walls"],
+      "viewport": "A hillside of terraces rising up the screen; the current terrace has fresh water and the companion; finished terraces carry green rice; the summit is misty.",
+      "risk": "Familiar: close to the cozy island-map path most language apps ship, which you asked to avoid.",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-neon",
+      "kind": "challenger",
+      "catalogId": "magnetism-electricity-plasma-hand-bent-neon-circuit",
+      "label": "Night Circuit Garden",
+      "verdict": "competitive",
+      "lineage": "hand-bent neon signs",
+      "thesis": "The whole course is one continuous glass tube written in script; each finished lesson lights the next stretch of it.",
+      "palette": ["#0B0D1A", "#3D6BFF", "#FF7A59", "#B8F2E6"],
+      "materials": ["dark room", "glass tube glow", "electrode ends"],
+      "viewport": "A dark screen where her path is a glowing cursive line climbing upward; lit up to today's lesson, unlit glass beyond.",
+      "case": "Fuses cleanly and suits night study: lessons become one continuous lit stroke. Loses on audience: little nature, less cute.",
+      "risk": "Reads as nightlife signage, not a garden, if plants are not woven in.",
+      "comp": ".impeccable/mocks/decision/challenger-neon.png",
+      "hero": "https://impeccable.style/worlds/cards/magnetism-electricity-plasma-hand-bent-neon-circuit-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/magnetism-electricity-plasma-hand-bent-neon-circuit.webp"
+    },
+    {
+      "id": "challenger-emission-rail", "kind": "challenger", "catalogId": "operate-c-emission-line-rail",
+      "label": "Emission Line Rail", "verdict": "declined", "lineage": "glass spectrograms",
+      "palette": ["#2A2A2E", "#E9E4D8", "#F5C542"], "materials": ["charcoal continuum", "hairline light"],
+      "case": "Fuses poorly: too austere and technical for a cute, cozy learner app.",
+      "kept": "State carried by line form, not colour.",
+      "hero": "https://impeccable.style/worlds/cards/operate-c-emission-line-rail-hero.webp"
+    },
+    {
+      "id": "challenger-split-flap", "kind": "challenger", "catalogId": "signals-instruments-split-flap-concourse",
+      "label": "Split-Flap Concourse", "verdict": "declined", "lineage": "station departure boards",
+      "palette": ["#111111", "#FFFFFF", "#F2A33A"], "materials": ["flap faces", "brushed steel"],
+      "case": "Fuses poorly: rows don't climb, so the ladder disappears; not cute.",
+      "kept": "Fixed topology: only contents change.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp"
+    },
+    {
+      "id": "challenger-lexicon", "kind": "challenger", "catalogId": "rw-lexicon-shoulder-and-plate",
+      "label": "Lexicon & Plate", "verdict": "declined", "lineage": "19th-century lexicons",
+      "palette": ["#1A1A1A", "#F1E8D2", "#D9442B"], "materials": ["uncoated stock", "chromolithograph plates"],
+      "case": "Fuses poorly: reads as a textbook, the study-app feeling you want to avoid.",
+      "kept": "Colour quarantined inside earned plates.",
+      "hero": "https://impeccable.style/worlds/cards/rw-lexicon-shoulder-and-plate-hero.webp"
+    },
+    {
+      "id": "challenger-bauhaus", "kind": "challenger", "catalogId": "design-canon-bauhaus-foundation-workshop",
+      "label": "Bauhaus Workshop", "verdict": "declined", "lineage": "Bauhaus foundation course",
+      "palette": ["#FFFFFF", "#111111", "#E53935", "#FDD835", "#1E88E5"], "materials": ["primary forms", "baseline grid"],
+      "case": "Fuses poorly: no nature, no story warmth.",
+      "kept": "Primaries rationed by role.",
+      "hero": "https://impeccable.style/worlds/cards/design-canon-bauhaus-foundation-workshop-hero.webp"
+    },
+    {
+      "id": "challenger-forge", "kind": "challenger", "catalogId": "metal-forging-patina-blacksmith-scale-shower",
+      "label": "Forge & Scale", "verdict": "declined", "lineage": "blacksmith forging",
+      "palette": ["#141414", "#6E6E6E", "#FF7A1A"], "materials": ["hot iron", "scale flecks"],
+      "case": "Fuses poorly: harsh and heavy, opposite of gentle.",
+      "kept": "Each action visibly changes the object in one strike.",
+      "hero": "https://impeccable.style/worlds/cards/metal-forging-patina-blacksmith-scale-shower-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "comp", "toggle": true},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "What language-learning apps ship: a vertical path of round lesson nodes with a mascot, executed impeccably.",
+    "palette": ["#FFFFFF", "#1F2937", "#58CC6B"],
+    "materials": ["flat shapes", "rounded nodes", "mascot illustration"],
+    "viewport": "A scrolling path of circular lesson buttons on white, streak and XP chips at the top, tab bar below.",
+    "risk": "This is the Duolingo-like look you asked to avoid.",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  }
+}

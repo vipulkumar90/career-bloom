@@ -1,0 +1,7 @@
+A native-feeling mobile app home screen at phone portrait viewport (9:19.5), rendered edge to edge with crisp readable text, no device frame, no desk. The app is "Career Bloom", an English-learning game for a Japanese adult studying to become a career consultant, often used at night. The screen is her journey map: she climbs a ladder of lessons.
+
+What leads: her whole path is one continuous hand-bent glass neon tube written as a flowing script line that climbs up the screen; each lesson is a bend in the tube. The tube is lit cobalt up to the current lesson, warm electrode glow at the current bend, unlit clear glass beyond. Small glowing plants grow beside finished bends.
+
+Real content: header shows rank "Trainee" with a pressed-seed badge, "Lv 3", a small weekly goal "2/3 days". Chapter 1 "Seedling Isle" has 8 lessons: Welcome to the Isles, Opening the Office, First Client, Just Listen, Open the Door, Feelings Garden, The Robot Who Wants a New Job, Session Day. Lessons 1-4 are finished, lesson 5 "Open the Door" is current with a clear "はじめる" (start) button; 6-8 are locked. The AI companion "Sprout" (an original small round seed-pod robot with one leaf antenna and a soft screen face, not resembling any existing mascot) floats next to the current lesson with a tiny speech bubble "今日はオープンクエスチョンだよ!". Bottom tab bar: マップ, メダル, プロフィール. Japanese UI labels, English lesson titles. Cute, modern, calm for an adult learner, not childish, not busy.
+
+The attached images are style inspiration adapted into a real working product; do not copy their layout or content.

@@ -1,0 +1,11 @@
+{
+  "title": "Approve the Career Bloom home-screen comp",
+  "question": "Three compositions of the same Terraced Hillside world. Which should we build? Say in the notes what to carry over from the others or what feels off.",
+  "options": [
+    {"id":"comp-a","kind":"assigned","label":"A · Terrace ladder","kicker":"ORIGINAL PICK","lineage":"satoyama rice terraces","thesis":"The hillside is the map: each terrace is a lesson, bare earth above, mist at the summit. Sprout beside the current terrace.","palette":["#1F4D3A","#8FBF5A","#8CC8E8","#E8B83C","#1E2A22"],"materials":["flooded terraces","stone walls"],"viewport":"Rank, level and weekly goal on top; terraces 1-8 climbing; はじめる on lesson 5.","risk":"Terraces can feel small and the titles cramped.","comp":".impeccable/mocks/decision/model-pick.png"},
+    {"id":"comp-b","kind":"dealt","label":"B · Today card + rank ladder","kicker":"VARIANT","lineage":"satoyama rice terraces","thesis":"All 8 lessons as a readable stepped column, a big today card with はじめる at the bottom, and a visible rank ladder (Trainee to Certified) down the left edge.","palette":["#1F4D3A","#8FBF5A","#8CC8E8","#E8B83C","#1E2A22"],"materials":["flooded terraces","pressed-leaf badges"],"viewport":"Rank ladder left, lesson column right, today card at the thumb.","risk":"Most UI-like; busier, closer to a standard study app.","comp":".impeccable/mocks/comp-varB.png"},
+    {"id":"comp-c","kind":"dealt","label":"C · Winding path","kicker":"VARIANT","lineage":"satoyama rice terraces","thesis":"A switchback footpath climbs the hill with numbered stones; Sprout walks it. Most immersive, least text: only the current, first and last lessons are named.","palette":["#1F4D3A","#8FBF5A","#8CC8E8","#E8B83C","#1E2A22"],"materials":["flooded terraces","stone markers"],"viewport":"Full-screen hill, path zigzags to a lantern at lesson 8.","risk":"Rank ladder is only a small header chip; titles hidden until tapped.","comp":".impeccable/mocks/comp-varC.png"}
+  ],
+  "reroll": false,
+  "buildPath": "comp"
+}
