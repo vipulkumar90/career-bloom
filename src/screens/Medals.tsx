@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useProgress } from '../store/progress'
 import { useProfile } from '../store/profile'
+import { useVocab } from '../store/vocab'
 import {
   ACHIEVEMENTS,
   CATEGORIES,
@@ -62,18 +63,20 @@ function Medal({
 
 export default function Medals() {
   const log = useProgress((s) => s.log)
+  const cards = useVocab((v) => v.cards)
+  const sessions = useVocab((v) => v.sessions)
   const companionName = useProfile((p) => p.companionName)
   const weeklyGoal = useProfile((p) => p.weeklyGoal)
   const [now] = useState(() => Date.now())
   const [open, setOpen] = useState<Achievement | null>(null)
   const opener = useRef<HTMLElement | null>(null)
   const ctx = useMemo(
-    () => ({ log, companionName, weeklyGoal, now }),
-    [log, companionName, weeklyGoal, now],
+    () => ({ log, companionName, weeklyGoal, now, cards, sessions }),
+    [log, companionName, weeklyGoal, now, cards, sessions],
   )
   const status = useMemo(() => evaluate(ctx), [ctx])
   const dates = useMemo(() => earnedDates(ctx), [ctx])
-  const xp = computeXp(log)
+  const xp = computeXp(log, sessions)
   const earned = ACHIEVEMENTS.filter((a) => status[a.id].earned).length
   const pct = xp.toNext ? Math.round((100 * xp.intoLevel) / xp.toNext) : 100
   const fmt = (iso: string) =>

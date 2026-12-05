@@ -82,3 +82,16 @@ describe('weekDays', () => {
     expect(weekDays(log, now)).toBe(2)
   })
 })
+
+describe('watering XP', () => {
+  it('+3 right, +1 missed, capped at 40 a day, 15 daily bonus only if no lesson that day', () => {
+    const at = '2026-12-06T01:00:00Z'
+    expect(computeXp([], [{ at, cards: 10, correct: 8 }]).xp).toBe(15 + 26)
+    expect(computeXp([], [{ at, cards: 20, correct: 20 }]).xp).toBe(15 + 40)
+    expect(computeXp([], [{ at, cards: 4, correct: 4 }]).xp).toBe(12)
+    const withLesson = computeXp([ev('c1-l1', 0, 1, 1, at)], []).xp
+    expect(
+      computeXp([ev('c1-l1', 0, 1, 1, at)], [{ at, cards: 5, correct: 5 }]).xp - withLesson,
+    ).toBe(15)
+  })
+})

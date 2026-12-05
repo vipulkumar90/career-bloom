@@ -9,7 +9,7 @@ import { computeXp, studyDay, studyWeek } from './xp'
 
 export type Tier = 'bronze' | 'silver' | 'gold'
 export type Category =
-  'lessons' | 'levels' | 'speaking' | 'perfect' | 'games' | 'streaks' | 'hidden'
+  'lessons' | 'levels' | 'speaking' | 'perfect' | 'vocab' | 'games' | 'streaks' | 'hidden'
 
 export interface Achievement {
   id: string
@@ -29,6 +29,7 @@ export const CATEGORIES: { id: Category; ja: string }[] = [
   { id: 'streaks', ja: 'つづけて学ぶ' },
   { id: 'speaking', ja: 'スピーキング' },
   { id: 'perfect', ja: 'パーフェクト' },
+  { id: 'vocab', ja: 'ことば' },
   { id: 'games', ja: 'ゲーム' },
   { id: 'hidden', ja: 'ひみつ' },
 ]
@@ -179,6 +180,51 @@ export const ACHIEVEMENTS: Achievement[] = [
     category: 'perfect',
   },
   {
+    id: 'first-watering',
+    ja: 'はじめての水やり',
+    en: 'First Watering',
+    desc: 'ことばが、はじめての水をもらったよ。',
+    condition: '5枚以上のカードで水やり',
+    tier: 'bronze',
+    category: 'vocab',
+  },
+  {
+    id: 'watering-100',
+    ja: 'じょうろ名人',
+    en: 'Watering Pro',
+    desc: '100枚のカードを復習したよ。',
+    condition: '水やりカードを合計100枚',
+    tier: 'silver',
+    category: 'vocab',
+  },
+  {
+    id: 'first-mastered',
+    ja: 'はじめてのマスター',
+    en: 'First Mastered',
+    desc: '根づいたことばができたよ。',
+    condition: 'ことばを1つマスター',
+    tier: 'silver',
+    category: 'vocab',
+  },
+  {
+    id: 'mastered-10',
+    ja: '言葉の花壇',
+    en: 'Word Flowerbed',
+    desc: '10個のことばが満開だよ。',
+    condition: 'ことばを10個マスター',
+    tier: 'silver',
+    category: 'vocab',
+  },
+  {
+    id: 'mastered-50',
+    ja: '言葉の森',
+    en: 'Word Forest',
+    desc: 'ことばの森ができたよ。',
+    condition: 'ことばを50個マスター',
+    tier: 'gold',
+    category: 'vocab',
+  },
+  {
     id: 'all-four',
     ja: '四つの道',
     en: 'All Four Paths',
@@ -243,6 +289,8 @@ export interface Ctx {
   companionName: string
   weeklyGoal: number
   now: number
+  sessions?: { at: string; cards: number; correct: number }[]
+  cards?: Record<string, { everMasteredAt?: string }>
 }
 export interface Status {
   earned: boolean
@@ -296,7 +344,7 @@ export function evaluate(ctx: Ctx): Record<string, Status> {
   const threes = [...best.values()].filter((b) => b.leaves === 3).length
   set('full-bloom-c1', threes >= LESSON_ROUNDS_TOTAL, { n: threes, of: LESSON_ROUNDS_TOTAL })
 
-  const { xp, level } = computeXp(log)
+  const { xp, level } = computeXp(log, ctx.sessions)
   for (const [id, lv] of [
     ['level-3', 3],
     ['level-4', 4],
@@ -386,6 +434,15 @@ export function evaluate(ctx: Ctx): Record<string, Status> {
   set('right-words', firstTryTurns >= 15, { n: Math.min(firstTryTurns, 15), of: 15 })
   set('mistake-finder', fixFirstTry >= 5, { n: Math.min(fixFirstTry, 5), of: 5 })
 
+  const sessions = (ctx.sessions ?? []).filter((x) => x.cards >= 5)
+  set('first-watering', sessions.length > 0)
+  const waterCards = (ctx.sessions ?? []).reduce((a, x) => a + x.cards, 0)
+  set('watering-100', waterCards >= 100, { n: Math.min(waterCards, 100), of: 100 })
+  const mastered = Object.values(ctx.cards ?? {}).filter((c) => c.everMasteredAt).length
+  set('first-mastered', mastered >= 1)
+  set('mastered-10', mastered >= 10, { n: Math.min(mastered, 10), of: 10 })
+  set('mastered-50', mastered >= 50, { n: Math.min(mastered, 50), of: 50 })
+
   set('name-giver', ctx.companionName.trim() !== '' && ctx.companionName !== 'Sprout')
   // Night owl: a lesson-completing event between 22:00 and 03:59 local time.
   const done = new Set<string>()
@@ -413,6 +470,20 @@ export function earnedDates(ctx: Ctx): Record<string, string> {
     for (const [id, s] of Object.entries(st))
       if (s.earned && !dates[id]) dates[id] = sorted[i - 1].at
   }
+  const sess = [...(ctx.sessions ?? [])].sort((a, b) => a.at.localeCompare(b.at))
+  const firstW = sess.find((x) => x.cards >= 5)
+  if (firstW) dates['first-watering'] = firstW.at
+  let total = 0
+  for (const x of sess) {
+    total += x.cards
+    if (total >= 100 && !dates['watering-100']) dates['watering-100'] = x.at
+  }
+  const md = Object.values(ctx.cards ?? {})
+    .flatMap((c) => (c.everMasteredAt ? [c.everMasteredAt] : []))
+    .sort()
+  if (md[0]) dates['first-mastered'] = md[0]
+  if (md[9]) dates['mastered-10'] = md[9]
+  if (md[49]) dates['mastered-50'] = md[49]
   const now = evaluate(ctx)
   for (const [id, s] of Object.entries(now))
     if (s.earned && !dates[id]) dates[id] = new Date(ctx.now).toISOString()

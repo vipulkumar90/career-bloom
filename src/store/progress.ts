@@ -3,6 +3,8 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 import { idbStorage } from '../lib/idb'
 import { enqueue } from '../sync/outbox'
 import { LESSONS } from '../content/lessons'
+import { roundVocabIds } from '../content'
+import { useVocab } from './vocab'
 import type { GameResultEvent } from '../games/shared/score'
 
 export interface RoundBest {
@@ -91,6 +93,7 @@ export const useProgress = create<State>()(
           log: [...s.log, { ...e, id: crypto.randomUUID(), roundIndex, at: now }],
         }))
         void enqueue({ table: 'progress', row: toRow(merged) })
+        useVocab.getState().fromRound(e, roundVocabIds(e.lessonId, roundIndex), now)
       },
       adoptRemote: (rows) =>
         set((s) => {

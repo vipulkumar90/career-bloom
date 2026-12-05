@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../supabase'
 import { useProfile } from '../store/profile'
 import { flush } from '../sync/outbox'
+import { useVocab } from '../store/vocab'
 import { useProgress, type RoundBest } from '../store/progress'
 
 async function pullProfile(uid: string) {
@@ -19,6 +20,27 @@ async function pullProfile(uid: string) {
       onboarded: true,
     })
   }
+}
+
+async function pullVocab(uid: string) {
+  if (!supabase) return
+  const { data } = await supabase.from('vocab_mastery').select('*').eq('user_id', uid)
+  if (!data) return
+  useVocab.getState().adoptRemote(
+    Object.fromEntries(
+      data.map((r) => [
+        r.item_id,
+        {
+          box: r.box,
+          dueAt: r.due_at,
+          everMasteredAt: r.ever_mastered_at ?? undefined,
+          correct: r.correct_count,
+          miss: r.miss_count,
+          lastReviewedAt: r.last_reviewed_at,
+        },
+      ]),
+    ),
+  )
 }
 
 async function pullProgress(uid: string) {
@@ -54,11 +76,17 @@ export function useSession() {
         void Promise.all([
           pullProfile(data.session.user.id),
           pullProgress(data.session.user.id),
+          pullVocab(data.session.user.id),
         ]).then(flush)
     })
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
       setSession(s)
-      if (s) void Promise.all([pullProfile(s.user.id), pullProgress(s.user.id)]).then(flush)
+      if (s)
+        void Promise.all([
+          pullProfile(s.user.id),
+          pullProgress(s.user.id),
+          pullVocab(s.user.id),
+        ]).then(flush)
     })
     return () => sub.subscription.unsubscribe()
   }, [])

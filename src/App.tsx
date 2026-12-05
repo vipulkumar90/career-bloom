@@ -10,6 +10,7 @@ import Login from './screens/Login'
 import Medals from './screens/Medals'
 import Onboarding from './screens/Onboarding'
 import Profile from './screens/Profile'
+import Water from './screens/Water'
 
 function Shell() {
   const t = useT()
@@ -27,6 +28,7 @@ function Shell() {
   const inLesson = useLocation().pathname.startsWith('/lesson/')
   const tabs = [
     ['/', 'tabs.map', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14'],
+    ['/water', 'tabs.water', 'M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z'],
     ['/medals', 'tabs.medals', 'M12 14a5 5 0 100-10 5 5 0 000 10zM8.5 14L6 21l6-3 6 3-2.5-7'],
     ['/profile', 'tabs.profile', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-7 8-7s8 3 8 7'],
   ] as const
@@ -40,6 +42,7 @@ function Shell() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/medals" element={<Medals />} />
+        <Route path="/water" element={<Water />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/lesson/:id" element={<LessonPlayer />} />
         <Route path="/check" element={<Check />} />

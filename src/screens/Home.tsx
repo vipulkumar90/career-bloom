@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LESSONS } from '../content/lessons'
 import { RANKS } from '../content/ranks'
 import { currentLessonIndex, useProgress } from '../store/progress'
 import { useT } from '../i18n'
 import { useProfile } from '../store/profile'
+import { useVocab } from '../store/vocab'
 import { computeXp, weekDays } from '../lib/xp'
 import scene from '../assets/plates/scene.webp'
 import logoFlower from '../assets/plates/logo-flower.webp'
@@ -41,12 +43,14 @@ const Check = () => (
 
 export default function Home() {
   const t = useT()
+  const [now] = useState(() => Date.now())
   const nav = useNavigate()
   const rounds = useProgress((st) => st.rounds)
   const log = useProgress((st) => st.log)
+  const sessions = useVocab((v) => v.sessions)
   const goal = useProfile((p) => p.weeklyGoal)
-  const { level } = computeXp(log)
-  const studied = weekDays(log)
+  const { level } = computeXp(log, sessions)
+  const studied = weekDays(log, now, sessions)
   const DONE = Math.min(currentLessonIndex(rounds), LESSONS.length - 1)
   const allDone = currentLessonIndex(rounds) >= LESSONS.length
   const current = LESSONS[DONE]

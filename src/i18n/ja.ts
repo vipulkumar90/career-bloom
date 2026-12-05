@@ -1,5 +1,5 @@
 export const ja = {
-  tabs: { map: 'マップ', medals: 'メダル', profile: 'プロフィール' },
+  tabs: { map: 'マップ', water: '水やり', medals: 'メダル', profile: 'プロフィール' },
   login: {
     title: 'Career Bloom へようこそ',
     lead: 'メールアドレスにログインリンクを送るよ。パスワードはいらないよ。',

@@ -770,3 +770,27 @@ input:focus-visible {
   display: flex;
   gap: 0.5rem;
 }
+
+/* watering */
+.water {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  text-align: center;
+}
+.water h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2.4rem;
+}
+.water-opts {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+.reply.ok {
+  border: 3px solid var(--g-leaf);
+  background: color-mix(in srgb, var(--g-leaf) 20%, white);
+}
+.reply.no {
+  border: 3px dashed var(--g-blue);
+}

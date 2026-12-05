@@ -34,7 +34,13 @@ export function levelFor(xp: number): number {
   return l
 }
 
-export function computeXp(log: LoggedResult[]): XpSummary {
+export interface WaterSessionLike {
+  at: string
+  cards: number
+  correct: number
+}
+
+export function computeXp(log: LoggedResult[], sessions: WaterSessionLike[] = []): XpSummary {
   const seenRound = new Set<string>()
   const doneRounds: Record<string, Set<number>> = {}
   const completed = new Set<string>()
@@ -63,18 +69,37 @@ export function computeXp(log: LoggedResult[]): XpSummary {
       xp += e.lessonId === LESSONS[LESSONS.length - 1].id ? 100 : 50
     }
   }
+  // Watering: +3 per right card, +1 per missed, capped at 40 XP per study day; a session of 5+ cards is an activity.
+  const reviewByDay = new Map<number, number>()
+  for (const ss of sessions) {
+    const day = studyDay(Date.parse(ss.at))
+    reviewByDay.set(day, (reviewByDay.get(day) ?? 0) + 3 * ss.correct + (ss.cards - ss.correct))
+    if (ss.cards >= 5 && !days.has(day)) {
+      days.add(day)
+      xp += 15
+    }
+  }
+  for (const v of reviewByDay.values()) xp += Math.min(40, v)
   const level = levelFor(xp)
   const base = xpToReach(level)
   return { xp, level, intoLevel: xp - base, toNext: level >= 30 ? 0 : xpToReach(level + 1) - base }
 }
 
 /** Study days in the week containing `now`. */
-export function weekDays(log: LoggedResult[], now = Date.now()): number {
+export function weekDays(
+  log: LoggedResult[],
+  now = Date.now(),
+  sessions: WaterSessionLike[] = [],
+): number {
   const w = studyWeek(now)
   const days = new Set<number>()
   for (const e of log) {
     const d = studyDay(Date.parse(e.at))
     if (studyWeek(Date.parse(e.at)) === w) days.add(d)
+  }
+  for (const ss of sessions) {
+    const t = Date.parse(ss.at)
+    if (ss.cards >= 5 && studyWeek(t) === w) days.add(studyDay(t))
   }
   return days.size
 }

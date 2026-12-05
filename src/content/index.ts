@@ -1,4 +1,5 @@
 import type { LessonContent } from './types'
+import { LESSONS } from './lessons'
 import { c1l1 } from './ch1/c1-l1'
 import { c1l2 } from './ch1/c1-l2'
 import { c1l3 } from './ch1/c1-l3'
@@ -23,3 +24,22 @@ const CONTENT: Record<string, LessonContent> = {
 export const getLesson = (id: string): LessonContent | undefined => CONTENT[id]
 export { LESSONS, lessonMeta } from './lessons'
 export type * from './types'
+
+/** Vocab ids a round practises (from item vocabIds / pair vocabId). */
+export function roundVocabIds(lessonId: string, roundIndex: number): string[] {
+  const r = getLesson(lessonId)?.rounds[roundIndex]
+  if (!r) return []
+  switch (r.gameId) {
+    case 'leaf-match':
+      return r.pairs.map((p) => p.vocabId)
+    case 'session-choices':
+      return r.turns.flatMap((t) => t.vocabIds ?? [])
+    default:
+      return r.items.flatMap((i) => i.vocabIds ?? [])
+  }
+}
+
+/** Every vocab entry in the course, by id. */
+export const VOCAB: Record<string, { en: string; ja: string }> = Object.fromEntries(
+  LESSONS.flatMap((l) => getLesson(l.id)?.vocab ?? []).map((v) => [v.id, { en: v.en, ja: v.ja }]),
+)
