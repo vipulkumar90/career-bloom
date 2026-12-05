@@ -9,6 +9,7 @@ interface Props {
   onContinue: () => void
   onRetry: () => void
   explain?: (m: GameMistake) => string
+  extra?: React.ReactNode
 }
 
 const LINE: [number, string, string][] = [
@@ -24,6 +25,7 @@ export default function Results({
   onContinue,
   onRetry,
   explain,
+  extra,
 }: Props) {
   const leaves = leavesFor(score)
   const [, en, ja] = LINE.find(([min]) => score >= min)!
@@ -46,6 +48,7 @@ export default function Results({
       </p>
       <p className="results-by">— {companionName}</p>
 
+      {extra}
       {mistakes.length > 0 && (
         <details className="lookback">
           <summary>振り返り（{mistakes.length}）</summary>

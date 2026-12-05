@@ -78,8 +78,37 @@ export interface SentenceGardenContent {
   items: SentenceGardenItem[]
 }
 
-// session-choices content type arrives next.
-export type RoundContent = SayItContent | LeafMatchContent | SentenceGardenContent
+export type SkillTag = 'rapport' | 'active-listening' | 'open-question' | 'empathy'
+export interface SessionChoice {
+  id: string
+  text: string
+  quality: 'best' | 'good' | 'poor'
+  skills: SkillTag[]
+  antiPatterns?: string[]
+  why_ja: string
+  clientReaction: string
+  clientReaction_ja?: string
+}
+export interface SessionTurn {
+  id: string
+  clientLine: string
+  clientLine_ja: string
+  choices: SessionChoice[]
+  vocabIds?: string[]
+}
+export interface SessionChoicesContent {
+  gameId: 'session-choices'
+  lessonId: LessonId
+  clientId: string
+  clientName: string
+  scoredSkills: SkillTag[]
+  closingLine: string
+  closingLine_ja: string
+  turns: SessionTurn[]
+}
+
+export type RoundContent =
+  SayItContent | LeafMatchContent | SentenceGardenContent | SessionChoicesContent
 
 export interface LessonMeta {
   id: LessonId
