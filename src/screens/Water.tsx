@@ -172,15 +172,14 @@ function MeaningCard({
       <button type="button" className="chip" onClick={() => void speak(VOCAB[id].en)}>
         聞く
       </button>
-      <div role="radiogroup" aria-label="意味をえらぶ" className="water-opts">
+      <div role="group" aria-label="意味をえらぶ" className="water-opts">
         {options.map((o) => {
           const state = picked ? (o === id ? 'ok' : o === picked ? 'no' : '') : ''
           return (
             <button
               key={o}
               type="button"
-              role="radio"
-              aria-checked={picked === o}
+              aria-pressed={picked === o}
               className={`reply ${state}`}
               disabled={!!picked && o !== picked && o !== id}
               onClick={() => choose(o, o === id)}
@@ -216,7 +215,7 @@ function GapCard({
         {g.after}
       </h1>
       <p className="sub">あてはまることばは？</p>
-      <div role="radiogroup" aria-label="ことばをえらぶ" className="water-opts">
+      <div role="group" aria-label="ことばをえらぶ" className="water-opts">
         {options.map((o) => {
           const right = gapCorrect(g, o)
           const state = picked ? (right ? 'ok' : o === picked ? 'no' : '') : ''
@@ -224,8 +223,7 @@ function GapCard({
             <button
               key={o}
               type="button"
-              role="radio"
-              aria-checked={picked === o}
+              aria-pressed={picked === o}
               lang="en"
               className={`reply ${state}`}
               disabled={!!picked && o !== picked && !right}

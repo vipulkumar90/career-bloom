@@ -84,7 +84,7 @@ label {
   font-weight: 700;
 }
 .chip {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 0.9rem;
   background: #fff;
   border: 2px solid var(--cedar);
