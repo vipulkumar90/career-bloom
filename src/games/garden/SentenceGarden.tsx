@@ -263,7 +263,11 @@ function Order({ item, checks, solved, report }: ModeProps<SGOrderItem>) {
   const down = (e: RPointerEvent<HTMLButtonElement>, t: Tile, from: 'row' | 'tray') => {
     if (solved || (e.pointerType === 'mouse' && e.button !== 0)) return
     start.current = { t, from, x: e.clientX, y: e.clientY, on: false }
-    e.currentTarget.setPointerCapture(e.pointerId)
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      /* pointer no longer active; the drag then simply does not start */
+    }
   }
   const move = (e: RPointerEvent<HTMLButtonElement>) => {
     const s = start.current

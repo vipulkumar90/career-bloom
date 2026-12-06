@@ -166,8 +166,8 @@ main.home {
 .lessons button::after {
   content: '';
   position: absolute;
-  inset: -1.2cqw 0;
-} /* taller hit area */
+  inset: min(-1.2cqw, -12px) 0;
+} /* taller hit area (about 44px on a phone) */
 .lessons button:disabled {
   cursor: default;
   opacity: 1;
