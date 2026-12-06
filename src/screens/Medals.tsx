@@ -1,5 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
-import { useProgress } from '../store/progress'
+import { Link } from 'react-router-dom'
+import { BONUS_EPISODES } from '../content/bonus'
+import { useNames } from '../lib/names'
+import { isLessonComplete, useProgress } from '../store/progress'
 import { useProfile } from '../store/profile'
 import { useVocab } from '../store/vocab'
 import {
@@ -18,6 +21,8 @@ import './medals.css'
 const TIER_JA: Record<Tier, string> = { bronze: '銅', silver: '銀', gold: '金' }
 export default function Medals() {
   const log = useProgress((s) => s.log)
+  const rounds = useProgress((s) => s.rounds)
+  const { fill } = useNames()
   const cards = useVocab((v) => v.cards)
   const sessions = useVocab((v) => v.sessions)
   const companionName = useProfile((p) => p.companionName)
@@ -129,6 +134,24 @@ export default function Medals() {
           </section>
         )
       })}
+
+      <section className="medal-sec" aria-labelledby="sec-bonus">
+        <h2 id="sec-bonus">ボーナスエピソード</h2>
+        <ul className="bonus-list">
+          {BONUS_EPISODES.map((e) => {
+            const open = isLessonComplete(rounds, e.availableAfter)
+            return (
+              <li key={e.id}>
+                <Link to={`/episode/${e.id}`}>
+                  <span aria-hidden="true">{open ? '📖' : '✉'}</span>{' '}
+                  <span lang="en">{fill(e.title)}</span>
+                  <small>{open ? 'よむ' : 'ふうのされた手紙'}</small>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
 
       {open && (
         <div className="sheet-backdrop" onClick={close}>

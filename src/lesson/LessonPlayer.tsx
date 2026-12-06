@@ -1,16 +1,16 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getLesson, lessonMeta } from '../content'
-import type { DialogueLine, LessonContent } from '../content/types'
+import type { LessonContent } from '../content/types'
 import SayIt from '../games/sayit/SayIt'
 import SessionChoices from '../games/session/SessionChoices'
 import SentenceGarden from '../games/garden/SentenceGarden'
 import LeafMatch from '../games/leafmatch/LeafMatch'
 import { isLessonComplete, useProgress } from '../store/progress'
 import { RANK_TITLE } from '../content/ranks'
-import { useNames } from '../lib/names'
-import { speak, ttsSupported } from '../speech'
-import { IconArrowRight, IconSpeaker } from '../ui/icons'
+import { speak } from '../speech'
+import { Dialogue } from '../ui/Dialogue'
+import { IconArrowRight } from '../ui/icons'
 import { Leaf } from '../ui/icons'
 import type { GameResultEvent } from '../games/shared/score'
 
@@ -34,41 +34,6 @@ const WEIGHT: Record<string, number> = {
   'say-it': 0.2,
   'session-choices': 0.4,
   'sentence-garden': 0.2,
-}
-
-function Dialogue({ lines }: { lines: DialogueLine[] }) {
-  const { fill, names } = useNames()
-  const who = (w: DialogueLine['who']) =>
-    ({
-      rowan: 'ローワン',
-      companion: names.companion,
-      player: names.player,
-      client: 'お客さん',
-      narrator: '',
-    })[w]
-  return (
-    <ol className="dialogue">
-      {lines.map((l, i) => (
-        <li key={i} className={`line ${l.who}`}>
-          {who(l.who) && <span className="who">{who(l.who)}</span>}
-          <span className="en" lang="en">
-            {fill(l.en)}
-          </span>
-          {l.ja && <span className="ja">{fill(l.ja)}</span>}
-          {ttsSupported && l.who !== 'narrator' && (
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label="英語を聞く"
-              onClick={() => void speak(fill(l.en))}
-            >
-              <IconSpeaker size={18} />
-            </button>
-          )}
-        </li>
-      ))}
-    </ol>
-  )
 }
 
 function Player({ lesson }: { lesson: LessonContent }) {
@@ -171,7 +136,9 @@ function Player({ lesson }: { lesson: LessonContent }) {
         <ul className="unlocks">
           <li>温室のデスクが、ほんもののオフィスの部屋になった。</li>
           <li>次の島リバーベンドへの橋が見えてきた。</li>
-          <li>ボーナスエピソードが届いたよ（準備中、もうすぐ読めるよ）。</li>
+          <li>
+            <Link to="/episode/bonus-c1">ボーナスエピソードが届いたよ。読んでみる</Link>
+          </li>
         </ul>
         <div className="actions">
           <button

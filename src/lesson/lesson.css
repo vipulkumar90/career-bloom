@@ -948,3 +948,33 @@ input:focus-visible {
 .water-skip {
   justify-self: end;
 }
+
+.bonus-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.bonus-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--g-surface, rgba(0, 0, 0, 0.04));
+}
+.bonus-list small {
+  margin-left: auto;
+  color: var(--g-muted);
+}
+.episode .actions {
+  margin-top: 1.5rem;
+}
+.promotion .unlocks a {
+  color: inherit;
+  text-decoration: underline;
+}

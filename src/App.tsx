@@ -10,6 +10,7 @@ import Onboarding from './screens/Onboarding'
 
 const LessonPlayer = lazy(() => import('./lesson/LessonPlayer'))
 const Check = lazy(() => import('./screens/Check'))
+const Episode = lazy(() => import('./screens/Episode'))
 const Medals = lazy(() => import('./screens/Medals'))
 const Profile = lazy(() => import('./screens/Profile'))
 const Water = lazy(() => import('./screens/Water'))
@@ -46,6 +47,7 @@ function Shell() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/medals" element={<Medals />} />
+          <Route path="/episode/:id" element={<Episode />} />
           <Route path="/water" element={<Water />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/lesson/:id" element={<LessonPlayer />} />
