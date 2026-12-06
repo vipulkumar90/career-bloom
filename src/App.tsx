@@ -27,7 +27,8 @@ function Shell() {
       window.removeEventListener('offline', off)
     }
   }, [])
-  const inLesson = useLocation().pathname.startsWith('/lesson/')
+  const { pathname } = useLocation()
+  const inLesson = pathname.startsWith('/lesson/')
   const tabs = [
     ['/', 'tabs.map', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14'],
     ['/water', 'tabs.water', 'M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z'],
@@ -51,7 +52,7 @@ function Shell() {
           <Route path="/check" element={<Check />} />
         </Routes>
       </Suspense>
-      {!inLesson && <MedalToast />}
+      {!inLesson && <MedalToast key={pathname} />}
       {!inLesson && (
         <nav className="tabs" aria-label="main">
           {tabs.map(([to, label, d]) => (
