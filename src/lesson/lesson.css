@@ -600,6 +600,33 @@ input:focus-visible {
   color: var(--g-ink);
   cursor: pointer;
 }
+/* drag: only tiles capture touch, the rest of the page still scrolls */
+.row .tile,
+.tray .tile {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  min-width: 44px;
+}
+.row.drop {
+  border-color: var(--g-leaf);
+}
+.slot {
+  width: 0;
+  height: 44px;
+  position: relative;
+  margin: 0 -0.25rem;
+}
+.slot::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--g-leaf);
+}
 .tile.placed {
   border-color: var(--g-leaf);
   background: color-mix(in srgb, var(--g-leaf) 18%, white);

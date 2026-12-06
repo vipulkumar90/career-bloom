@@ -1,4 +1,10 @@
-import { useMemo, useState } from 'react'
+import {
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as RPointerEvent,
+  type ReactNode,
+} from 'react'
 import type {
   SentenceGardenContent,
   SentenceGardenItem,
@@ -15,6 +21,7 @@ import { leavesFor, type GameMistake, type GameResultEvent } from '../shared/sco
 import { speak } from '../../speech'
 import { useNames } from '../../lib/names'
 import { IconRetry } from '../../ui/icons'
+import { insertIndex, placeAt } from './reorder'
 
 interface Props {
   content: SentenceGardenContent
@@ -230,6 +237,81 @@ function Order({ item, checks, solved, report }: ModeProps<SGOrderItem>) {
     setWrongIds([])
   }
   const sentence = (r: typeof row) => r.map((t) => t.label).join(' ')
+
+  // Pointer drag (touch + mouse). Tap/keyboard stays on the button onClick.
+  type Tile = (typeof all)[number]
+  const rowEl = useRef<HTMLOListElement>(null)
+  const start = useRef<{ t: Tile; from: 'row' | 'tray'; x: number; y: number; on: boolean } | null>(
+    null,
+  )
+  const swallow = useRef(false)
+  const [drag, setDrag] = useState<{
+    id: number
+    dx: number
+    dy: number
+    at: number | null
+  } | null>(null)
+  const target = (x: number, y: number, id: number) => {
+    const els = document.elementsFromPoint(x, y)
+    const inRow = els.some((e) => e === rowEl.current)
+    const inTray = els.some((e) => e.classList.contains('tray'))
+    const boxes = [...(rowEl.current?.querySelectorAll<HTMLElement>('[data-tile]') ?? [])]
+      .filter((e) => Number(e.dataset.tile) !== id)
+      .map((e) => e.getBoundingClientRect())
+    return { inRow, inTray, at: inRow ? insertIndex(boxes, x, y) : null }
+  }
+  const down = (e: RPointerEvent<HTMLButtonElement>, t: Tile, from: 'row' | 'tray') => {
+    if (solved || (e.pointerType === 'mouse' && e.button !== 0)) return
+    start.current = { t, from, x: e.clientX, y: e.clientY, on: false }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const move = (e: RPointerEvent<HTMLButtonElement>) => {
+    const s = start.current
+    if (!s) return
+    const dx = e.clientX - s.x
+    const dy = e.clientY - s.y
+    if (!s.on) {
+      if (Math.hypot(dx, dy) < 8) return
+      s.on = true
+    }
+    setDrag({ id: s.t.id, dx, dy, at: target(e.clientX, e.clientY, s.t.id).at })
+  }
+  const up = (e: RPointerEvent<HTMLButtonElement>) => {
+    const s = start.current
+    start.current = null
+    if (!s?.on) return
+    setDrag(null)
+    swallow.current = true
+    setTimeout(() => (swallow.current = false), 0)
+    const g = target(e.clientX, e.clientY, s.t.id)
+    if (g.inRow && g.at !== null) {
+      setRow((r) => placeAt(r, s.t, g.at as number))
+      setTray((a) => a.filter((x) => x.id !== s.t.id))
+      setWrongIds([])
+    } else if (g.inTray && s.from === 'row') back(s.t)
+  }
+  const cancel = () => {
+    start.current = null
+    setDrag(null)
+  }
+  const dragProps = (t: Tile, from: 'row' | 'tray') => ({
+    'data-tile': t.id,
+    onPointerDown: (e: RPointerEvent<HTMLButtonElement>) => down(e, t, from),
+    onPointerMove: move,
+    onPointerUp: up,
+    onPointerCancel: cancel,
+    style:
+      drag?.id === t.id
+        ? {
+            transform: `translate(${drag.dx}px, ${drag.dy}px)`,
+            zIndex: 20,
+            position: 'relative' as const,
+          }
+        : undefined,
+  })
+  const click = (fn: () => void) => () => {
+    if (!swallow.current) fn()
+  }
   const check = () => {
     const ok = [item.answer, ...(item.acceptAlso ?? [])].some((a) => same(a, sentence(row)))
     if (ok) return report({ correct: true })
@@ -247,21 +329,36 @@ function Order({ item, checks, solved, report }: ModeProps<SGOrderItem>) {
     setTray((a) => [...a, ...back2])
     report({ correct: false, given: sentence(row) })
   }
+  let k = 0
+  const rowNodes: ReactNode[] = []
+  row.forEach((t, i) => {
+    const isDrag = t.id === drag?.id
+    if (!isDrag && drag?.at === k)
+      rowNodes.push(<li key="slot" className="slot" aria-hidden="true" />)
+    if (!isDrag) k++
+    rowNodes.push(
+      <li key={t.id}>
+        <button
+          type="button"
+          className="tile placed"
+          {...dragProps(t, 'row')}
+          onClick={click(() => back(t))}
+          aria-label={`${i + 1}番目: ${t.label}。タップで戻す`}
+        >
+          {i === 0 ? t.label.replace(/^./, (c) => c.toUpperCase()) : t.label}
+        </button>
+      </li>,
+    )
+  })
+  if (drag?.at === k) rowNodes.push(<li key="slot" className="slot" aria-hidden="true" />)
   return (
     <>
-      <ol className="row" aria-label="文の並び">
-        {row.map((t, i) => (
-          <li key={t.id}>
-            <button
-              type="button"
-              className="tile placed"
-              onClick={() => back(t)}
-              aria-label={`${i + 1}番目: ${t.label}。タップで戻す`}
-            >
-              {i === 0 ? t.label.replace(/^./, (c) => c.toUpperCase()) : t.label}
-            </button>
-          </li>
-        ))}
+      <ol
+        ref={rowEl}
+        className={`row ${drag && drag.at !== null ? 'drop' : ''}`}
+        aria-label="文の並び"
+      >
+        {rowNodes}
         {row.length > 0 && (
           <li className="punct" aria-hidden="true">
             {punct}
@@ -274,7 +371,8 @@ function Order({ item, checks, solved, report }: ModeProps<SGOrderItem>) {
             <button
               type="button"
               className={`tile ${wrongIds.includes(t.id) ? 'again' : ''}`}
-              onClick={() => place(t)}
+              {...dragProps(t, 'tray')}
+              onClick={click(() => place(t))}
               aria-label={`単語: ${t.label}。タップで並べる`}
             >
               {t.label}
