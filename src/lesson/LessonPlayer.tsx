@@ -192,8 +192,8 @@ function Player({ lesson }: { lesson: LessonContent }) {
       {finale && (
         <p className="results-line">
           セッションスコア {sessionScore} / 100
-          <br />
-          <span className="ja">アシスタントコンサルタントに昇進したよ！</span>
+          {firstClear && <br />}
+          {firstClear && <span className="ja">アシスタントコンサルタントに昇進したよ！</span>}
         </p>
       )}
       <p className="leaves" role="img" aria-label={`葉っぱ ${total}枚`}>
