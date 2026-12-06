@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useT } from '../i18n'
-import { supabase } from '../supabase'
+import { getSupabase } from '../supabase'
 import { DEFAULT_NAMES, useProfile } from '../store/profile'
 import { useProgress } from '../store/progress'
 import { useVocab } from '../store/vocab'
@@ -102,7 +102,7 @@ export default function Profile() {
         <span role="status"> {saved && t('profile.saved')}</span>
       </form>
       <p>
-        <button type="button" className="ghost" onClick={() => void supabase?.auth.signOut()}>
+        <button type="button" className="ghost" onClick={() => void getSupabase().then((s) => s?.auth.signOut())}>
           {t('profile.signOut')}
         </button>
       </p>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { supabase } from '../supabase'
+import { getSupabase } from '../supabase'
 import { useT } from '../i18n'
 
 export default function Login() {
@@ -9,12 +9,17 @@ export default function Login() {
 
   async function send(e: React.FormEvent) {
     e.preventDefault()
-    if (!supabase) return setMsg(t('login.error'))
-    const { error } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
-      options: { emailRedirectTo: window.location.origin },
-    })
-    setMsg(error ? t('login.error') : t('login.sent'))
+    try {
+      const supabase = await getSupabase()
+      if (!supabase) return setMsg(t('login.error'))
+      const { error } = await supabase.auth.signInWithOtp({
+        email: email.trim(),
+        options: { emailRedirectTo: window.location.origin },
+      })
+      setMsg(error ? t('login.error') : t('login.sent'))
+    } catch {
+      setMsg(t('login.error'))
+    }
   }
 
   return (

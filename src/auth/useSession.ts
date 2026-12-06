@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { supabase } from '../supabase'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { getSupabase, supabaseConfigured } from '../supabase'
 import { useProfile } from '../store/profile'
 import { enqueue, flush } from '../sync/outbox'
 import { useVocab } from '../store/vocab'
 import { logToRow, useProgress, type LoggedResult, type RoundBest } from '../store/progress'
 
-async function pullProfile(uid: string) {
-  if (!supabase) return
+async function pullProfile(supabase: SupabaseClient, uid: string) {
   const { data } = await supabase.from('profiles').select('*').eq('user_id', uid).maybeSingle()
   const local = useProfile.getState()
   if (data && data.display_name && !local.onboarded) {
@@ -22,8 +22,7 @@ async function pullProfile(uid: string) {
   }
 }
 
-async function pullVocab(uid: string) {
-  if (!supabase) return
+async function pullVocab(supabase: SupabaseClient, uid: string) {
   const { data } = await supabase.from('vocab_mastery').select('*').eq('user_id', uid)
   if (!data) return
   useVocab.getState().adoptRemote(
@@ -43,8 +42,7 @@ async function pullVocab(uid: string) {
   )
 }
 
-async function pullResults(uid: string) {
-  if (!supabase) return
+async function pullResults(supabase: SupabaseClient, uid: string) {
   const { data, error } = await supabase
     .from('game_results')
     .select('*')
@@ -72,8 +70,7 @@ async function pullResults(uid: string) {
     if (!remote.has(l.id)) void enqueue({ table: 'game_results', row: logToRow(l) })
 }
 
-async function pullProgress(uid: string) {
-  if (!supabase) return
+async function pullProgress(supabase: SupabaseClient, uid: string) {
   const { data } = await supabase.from('progress').select('*').eq('user_id', uid)
   if (!data) return
   useProgress.getState().adoptRemote(
@@ -92,34 +89,40 @@ async function pullProgress(uid: string) {
   )
 }
 
+const pullAll = (sb: SupabaseClient, uid: string) =>
+  Promise.all([
+    pullProfile(sb, uid),
+    pullProgress(sb, uid),
+    pullResults(sb, uid),
+    pullVocab(sb, uid),
+  ]).then(flush)
+
 export function useSession() {
   const [session, setSession] = useState<Session | null>(null)
-  const [ready, setReady] = useState(!supabase)
+  const [ready, setReady] = useState(!supabaseConfigured)
 
   useEffect(() => {
-    if (!supabase) return
-    void supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session)
-      setReady(true)
-      if (data.session)
-        void Promise.all([
-          pullProfile(data.session.user.id),
-          pullProgress(data.session.user.id),
-          pullResults(data.session.user.id),
-          pullVocab(data.session.user.id),
-        ]).then(flush)
-    })
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
-      setSession(s)
-      if (s)
-        void Promise.all([
-          pullProfile(s.user.id),
-          pullProgress(s.user.id),
-          pullResults(s.user.id),
-          pullVocab(s.user.id),
-        ]).then(flush)
-    })
-    return () => sub.subscription.unsubscribe()
+    let unsub: (() => void) | undefined
+    let cancelled = false
+    void getSupabase()
+      .then(async (sb) => {
+        if (!sb || cancelled) return
+        const { data: sub } = sb.auth.onAuthStateChange((_e, s) => {
+          setSession(s)
+          if (s) void pullAll(sb, s.user.id)
+        })
+        unsub = () => sub.subscription.unsubscribe()
+        const { data } = await sb.auth.getSession()
+        if (cancelled) return
+        setSession(data.session)
+        setReady(true)
+        if (data.session) void pullAll(sb, data.session.user.id)
+      })
+      .catch(() => setReady(true)) // SDK failed to load (offline first visit): stay signed out
+    return () => {
+      cancelled = true
+      unsub?.()
+    }
   }, [])
 
   return { session, ready }

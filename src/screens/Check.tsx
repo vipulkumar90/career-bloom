@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { supabase } from '../supabase'
+import { getSupabase } from '../supabase'
 import { RecognitionCtor, listen, speak, ttsSupported } from '../speech'
 
 const PHRASE = 'Tell me more about that.'
@@ -24,6 +24,7 @@ export default function Check() {
   }
 
   async function sendLink() {
+    const supabase = await getSupabase()
     if (!supabase) return setAuthMsg('Supabase の設定がないよ')
     const { error } = await supabase.auth.signInWithOtp({
       email,

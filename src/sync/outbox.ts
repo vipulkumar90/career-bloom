@@ -1,5 +1,5 @@
 import { idbGet, idbSet, key } from '../lib/idb'
-import { supabase } from '../supabase'
+import { getSupabase, supabaseConfigured } from '../supabase'
 
 // Offline-first write queue. Profile rows are keyed by user_id, so a repeat upsert is safe
 // (last write wins). Append-only tables (xp_events) carry a client-made uuid, so retries dedupe.
@@ -37,6 +37,7 @@ const exclusive = <T>(fn: () => Promise<T>): Promise<T> => {
 const read = async (): Promise<Op[]> => (await idbGet<Op[]>(K)) ?? []
 
 export async function enqueue(op: Op) {
+  const supabase = await getSupabase()
   const uid = (await supabase?.auth.getSession())?.data.session?.user.id
   const stamped: Op = { ...op, opId: crypto.randomUUID(), ...(uid && { uid }) }
   await exclusive(async () => {
@@ -61,12 +62,14 @@ const remove = (opId: string | undefined, op: Op) =>
   })
 
 export async function flush() {
-  if (!supabase || flushing || !navigator.onLine) return
-  const { data } = await supabase.auth.getSession()
-  const uid = data.session?.user.id
-  if (!uid) return
+  if (flushing || !navigator.onLine || !supabaseConfigured) return
   flushing = true
   try {
+    const supabase = await getSupabase()
+    if (!supabase) return
+    const { data } = await supabase.auth.getSession()
+    const uid = data.session?.user.id
+    if (!uid) return
     if (!replayed) {
       // Rows parked as unsendable (e.g. before a migration existed) get one more try per app load.
       replayed = true
