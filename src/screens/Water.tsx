@@ -1,9 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useVocab } from '../store/vocab'
 import { VOCAB } from '../content'
 import { dueQueue } from '../lib/leitner'
-import { speak } from '../speech'
+import {
+  SAY_PASS,
+  WARMUP_LIMIT,
+  buildCards,
+  gapCorrect,
+  warmupLesson,
+  type WaterCard,
+} from '../lib/waterCards'
+import { WATER_CONTENT } from '../lib/waterContent'
+import { bestMatch } from '../games/sayit/match'
+import { listen, speak, speechSupported } from '../speech'
 import { Leaf, Plant } from '../ui/icons'
 
 const LIMIT = 20
@@ -16,7 +26,11 @@ const shuffle = <T,>(a: T[]) => {
   return r
 }
 
-/** Watering: review due words. English word -> pick the Japanese meaning. Right = up a box, miss = down a box. */
+/**
+ * Watering: review due words (progression.md section 5). Card formats: meaning, gap sentence, say-it.
+ * `/water?warmup=<lessonId>` is the short skippable warm-up (max 8 cards) before that lesson.
+ * Right = up a box, miss = down a box.
+ */
 export default function Water() {
   // The queue is built once from stored cards, so wait until they are loaded from IndexedDB.
   const [ready, setReady] = useState(useVocab.persist.hasHydrated())
@@ -26,35 +40,41 @@ export default function Water() {
 
 function WaterSession() {
   const nav = useNavigate()
+  const [params] = useSearchParams()
+  const warm = warmupLesson(params.get('warmup'))
+  const toLesson = () => nav(`/lesson/${warm}`, { replace: true })
   const cards = useVocab((s) => s.cards)
   const reviewCard = useVocab((s) => s.reviewCard)
   const endSession = useVocab((s) => s.endSession)
-  const [queue] = useState(() => dueQueue(cards, Date.now(), LIMIT).filter((id) => VOCAB[id]))
+  const [queue] = useState<WaterCard[]>(() => {
+    const ids = dueQueue(cards, Date.now(), warm ? WARMUP_LIMIT : LIMIT).filter((id) => VOCAB[id])
+    return buildCards(ids, cards, VOCAB, WATER_CONTENT, speechSupported)
+  })
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<string | null>(null)
   const [right, setRight] = useState(0)
   const [done, setDone] = useState(false)
-  const id = queue[i]
-  const options = useMemo(() => {
-    if (!id) return []
-    const others = shuffle(
-      Object.keys(VOCAB).filter((k) => k !== id && VOCAB[k].ja !== VOCAB[id].ja),
-    ).slice(0, 2)
-    return shuffle([id, ...others])
-  }, [id])
+  const card = queue[i]
+  // Nothing due: a warm-up has nothing to say, so go straight on to the lesson.
+  useEffect(() => {
+    if (warm && queue.length === 0) nav(`/lesson/${warm}`, { replace: true })
+  }, [warm, queue.length, nav])
 
   const finish = (r: number) => {
     if (queue.length >= 5)
       endSession({ at: new Date().toISOString(), cards: queue.length, correct: r })
     setDone(true)
   }
-  const choose = (opt: string) => {
-    if (picked) return
-    const ok = opt === id
-    setPicked(opt)
+  /** Record one card result (right = up a box, miss = down a box). */
+  const answer = (ok: boolean) => {
     if (ok) setRight((r) => r + 1)
-    reviewCard(id, ok, new Date().toISOString())
-    void speak(VOCAB[id].en)
+    reviewCard(card.id, ok, new Date().toISOString())
+    void speak(VOCAB[card.id].en)
+  }
+  const choose = (opt: string, ok: boolean) => {
+    if (picked) return
+    setPicked(opt)
+    answer(ok)
   }
   const next = () => {
     if (i + 1 >= queue.length) return finish(right)
@@ -88,8 +108,13 @@ function WaterSession() {
           {queue.length}語中 {right}語 おぼえていたよ
         </p>
         <div className="actions">
-          <button type="button" className="primary" onClick={() => nav('/')} autoFocus>
-            マップにもどる
+          <button
+            type="button"
+            className="primary"
+            onClick={() => (warm ? toLesson() : nav('/'))}
+            autoFocus
+          >
+            {warm ? 'レッスンへ' : 'マップにもどる'}
           </button>
         </div>
       </main>
@@ -97,8 +122,51 @@ function WaterSession() {
   return (
     <main className="lesson-page water">
       <p className="counter" aria-live="polite">
+        {warm && 'ウォームアップ '}
         {i + 1}/{queue.length}
       </p>
+      {warm && (
+        <button type="button" className="chip water-skip" onClick={toLesson}>
+          スキップしてレッスンへ
+        </button>
+      )}
+      {card.kind === 'meaning' && (
+        <MeaningCard key={i} id={card.id} picked={picked} choose={choose} />
+      )}
+      {card.kind === 'gap' && <GapCard key={i} card={card} picked={picked} choose={choose} />}
+      {card.kind === 'say' && <SayCard key={i} card={card} done={!!picked} onResult={choose} />}
+      {picked && (
+        <div className="actions">
+          <button type="button" className="primary" onClick={next} autoFocus>
+            {i + 1 >= queue.length ? 'おわり' : 'つぎへ'}
+          </button>
+        </div>
+      )}
+    </main>
+  )
+}
+
+type Choose = (opt: string, ok: boolean) => void
+const mark = (state: string) => (state === 'ok' ? ' ✓' : state === 'no' ? ' ↺' : '')
+
+/** English word -> pick the Japanese meaning. */
+function MeaningCard({
+  id,
+  picked,
+  choose,
+}: {
+  id: string
+  picked: string | null
+  choose: Choose
+}) {
+  const options = useMemo(() => {
+    const others = shuffle(
+      Object.keys(VOCAB).filter((k) => k !== id && VOCAB[k].ja !== VOCAB[id].ja),
+    ).slice(0, 2)
+    return shuffle([id, ...others])
+  }, [id])
+  return (
+    <>
       <h1 lang="en">{VOCAB[id].en}</h1>
       <p className="sub">どの意味かな？</p>
       <button type="button" className="chip" onClick={() => void speak(VOCAB[id].en)}>
@@ -115,21 +183,126 @@ function WaterSession() {
               aria-checked={picked === o}
               className={`reply ${state}`}
               disabled={!!picked && o !== picked && o !== id}
-              onClick={() => choose(o)}
+              onClick={() => choose(o, o === id)}
             >
               {VOCAB[o].ja}
-              {state === 'ok' ? ' ✓' : state === 'no' ? ' ↺' : ''}
+              {mark(state)}
             </button>
           )
         })}
       </div>
-      {picked && (
-        <div className="actions">
-          <button type="button" className="primary" onClick={next} autoFocus>
-            {i + 1 >= queue.length ? 'おわり' : 'つぎへ'}
+    </>
+  )
+}
+
+/** Fill the gap in a lesson sentence. */
+function GapCard({
+  card,
+  picked,
+  choose,
+}: {
+  card: Extract<WaterCard, { kind: 'gap' }>
+  picked: string | null
+  choose: Choose
+}) {
+  const g = card.gap
+  const options = useMemo(() => shuffle(g.options), [g])
+  return (
+    <>
+      <p className="sub">{g.ja}</p>
+      <h1 lang="en" className="water-sentence">
+        {g.before}
+        <span className="water-blank">{picked ? g.answer : '____'}</span>
+        {g.after}
+      </h1>
+      <p className="sub">あてはまることばは？</p>
+      <div role="radiogroup" aria-label="ことばをえらぶ" className="water-opts">
+        {options.map((o) => {
+          const right = gapCorrect(g, o)
+          const state = picked ? (right ? 'ok' : o === picked ? 'no' : '') : ''
+          return (
+            <button
+              key={o}
+              type="button"
+              role="radio"
+              aria-checked={picked === o}
+              lang="en"
+              className={`reply ${state}`}
+              disabled={!!picked && o !== picked && !right}
+              onClick={() => choose(o, right)}
+            >
+              {o}
+              {mark(state)}
+            </button>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
+/** Say the phrase. Mic result >= 70 is right; without a working mic the player rates herself. */
+function SayCard({
+  card,
+  done,
+  onResult,
+}: {
+  card: Extract<WaterCard, { kind: 'say' }>
+  done: boolean
+  onResult: Choose
+}) {
+  const s = card.say
+  const [state, setState] = useState<'idle' | 'listening' | 'fallback'>('idle')
+  const [msg, setMsg] = useState('')
+  const go = async () => {
+    setState('listening')
+    setMsg('')
+    try {
+      const heard = await listen()
+      const m = bestMatch([s.text, ...(s.accept ?? [])], heard)
+      const ok = !!m && m.score >= SAY_PASS
+      setMsg(ok ? 'いいね！' : 'おしい！もう一度聞いてみよう')
+      setState('idle')
+      onResult(ok ? 'said' : 'missed', ok)
+    } catch {
+      setState('fallback')
+    }
+  }
+  return (
+    <>
+      <p className="sub">{s.ja}</p>
+      <h1 lang="en" className="water-sentence">
+        {s.text}
+      </h1>
+      <button type="button" className="chip" onClick={() => void speak(s.text)}>
+        聞く
+      </button>
+      {!done && state !== 'fallback' && (
+        <button
+          type="button"
+          className="primary"
+          onClick={() => void go()}
+          disabled={state === 'listening'}
+        >
+          {state === 'listening' ? '聞いているよ…' : '言ってみる'}
+        </button>
+      )}
+      {!done && state === 'fallback' && (
+        <div className="water-opts" role="group" aria-label="自分でえらぶ">
+          <p className="sub">マイクが使えないよ。自分で言ってみて、えらんでね。</p>
+          <button type="button" className="reply" onClick={() => onResult('said', true)}>
+            言えた
+          </button>
+          <button type="button" className="reply" onClick={() => onResult('missed', false)}>
+            まだむずかしい
           </button>
         </div>
       )}
-    </main>
+      {msg && (
+        <p className="sub" aria-live="polite">
+          {msg}
+        </p>
+      )}
+    </>
   )
 }

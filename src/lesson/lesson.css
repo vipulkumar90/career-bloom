@@ -933,3 +933,18 @@ input:focus-visible {
     animation: none;
   }
 }
+
+/* watering: gap + say-it cards, warm-up skip */
+.water-sentence {
+  font-size: 1.6rem;
+  line-height: 1.4;
+}
+.water-blank {
+  display: inline-block;
+  min-width: 4ch;
+  border-bottom: 3px solid var(--g-blue);
+  color: var(--g-blue);
+}
+.water-skip {
+  justify-self: end;
+}
