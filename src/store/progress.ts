@@ -30,6 +30,7 @@ type State = {
   log: LoggedResult[] // append-only; D4 derives XP, mastery and achievements from it
   record: (e: GameResultEvent, roundIndex: number) => void
   adoptRemote: (rows: RoundBest[]) => void
+  adoptLog: (rows: LoggedResult[]) => void
 }
 
 const key = (lessonId: string, i: number) => `${lessonId}#${i}`
@@ -79,6 +80,19 @@ const toRow = (r: RoundBest) => ({
   last_played_at: r.lastPlayedAt,
 })
 
+export const logToRow = (r: LoggedResult) => ({
+  id: r.id,
+  lesson_id: r.lessonId,
+  round_index: r.roundIndex,
+  game_id: r.gameId,
+  score: r.score,
+  leaves: r.leaves,
+  duration_ms: Math.round(r.durationMs),
+  mistakes: r.mistakes,
+  meta: r.meta ?? null,
+  played_at: r.at,
+})
+
 export const useProgress = create<State>()(
   persist(
     (set, get) => ({
@@ -88,13 +102,23 @@ export const useProgress = create<State>()(
         const now = new Date().toISOString()
         const k = key(e.lessonId, roundIndex)
         const merged = mergeRound(get().rounds[k], e, roundIndex, now)
+        const entry: LoggedResult = { ...e, id: crypto.randomUUID(), roundIndex, at: now }
         set((s) => ({
           rounds: { ...s.rounds, [k]: merged },
-          log: [...s.log, { ...e, id: crypto.randomUUID(), roundIndex, at: now }],
+          log: [...s.log, entry],
         }))
+        void enqueue({ table: 'game_results', row: logToRow(entry) })
         void enqueue({ table: 'progress', row: toRow(merged) })
         useVocab.getState().fromRound(e, roundVocabIds(e.lessonId, roundIndex), now)
       },
+      adoptLog: (rows) =>
+        set((s) => {
+          const have = new Set(s.log.map((l) => l.id))
+          const add = rows.filter((r) => !have.has(r.id))
+          return add.length
+            ? { log: [...s.log, ...add].sort((a, b) => a.at.localeCompare(b.at)) }
+            : s
+        }),
       adoptRemote: (rows) =>
         set((s) => {
           const next = { ...s.rounds }

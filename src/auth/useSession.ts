@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../supabase'
 import { useProfile } from '../store/profile'
-import { flush } from '../sync/outbox'
+import { enqueue, flush } from '../sync/outbox'
 import { useVocab } from '../store/vocab'
-import { useProgress, type RoundBest } from '../store/progress'
+import { logToRow, useProgress, type LoggedResult, type RoundBest } from '../store/progress'
 
 async function pullProfile(uid: string) {
   if (!supabase) return
@@ -43,6 +43,35 @@ async function pullVocab(uid: string) {
   )
 }
 
+async function pullResults(uid: string) {
+  if (!supabase) return
+  const { data, error } = await supabase
+    .from('game_results')
+    .select('*')
+    .eq('user_id', uid)
+    .order('played_at')
+    .limit(5000)
+  if (error || !data) return // table missing or offline: keep local log, no backfill
+  const rows: LoggedResult[] = data.map((r) => ({
+    id: r.id,
+    lessonId: r.lesson_id,
+    roundIndex: r.round_index,
+    gameId: r.game_id,
+    score: r.score,
+    leaves: r.leaves,
+    durationMs: r.duration_ms,
+    mistakes: r.mistakes ?? [],
+    meta: r.meta ?? undefined,
+    at: r.played_at,
+  }))
+  const store = useProgress.getState()
+  store.adoptLog(rows)
+  // Results made before this table existed (or while offline) go up once.
+  const remote = new Set(rows.map((r) => r.id))
+  for (const l of useProgress.getState().log)
+    if (!remote.has(l.id)) void enqueue({ table: 'game_results', row: logToRow(l) })
+}
+
 async function pullProgress(uid: string) {
   if (!supabase) return
   const { data } = await supabase.from('progress').select('*').eq('user_id', uid)
@@ -76,6 +105,7 @@ export function useSession() {
         void Promise.all([
           pullProfile(data.session.user.id),
           pullProgress(data.session.user.id),
+          pullResults(data.session.user.id),
           pullVocab(data.session.user.id),
         ]).then(flush)
     })
@@ -85,6 +115,7 @@ export function useSession() {
         void Promise.all([
           pullProfile(s.user.id),
           pullProgress(s.user.id),
+          pullResults(s.user.id),
           pullVocab(s.user.id),
         ]).then(flush)
     })

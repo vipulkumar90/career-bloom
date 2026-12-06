@@ -4,7 +4,13 @@ import { supabase } from '../supabase'
 // Offline-first write queue. Profile rows are keyed by user_id, so a repeat upsert is safe
 // (last write wins). Append-only tables (xp_events) carry a client-made uuid, so retries dedupe.
 export type Op = {
-  table: 'profiles' | 'progress' | 'vocab_mastery' | 'achievements_unlocked' | 'xp_events'
+  table:
+    | 'profiles'
+    | 'progress'
+    | 'vocab_mastery'
+    | 'achievements_unlocked'
+    | 'xp_events'
+    | 'game_results'
   row: Record<string, unknown>
 }
 
@@ -40,7 +46,10 @@ export async function flush() {
       const [op, ...rest] = q
       const { error, status } = await supabase
         .from(op.table)
-        .upsert({ ...op.row, user_id: uid }, { ignoreDuplicates: op.table === 'xp_events' })
+        .upsert(
+          { ...op.row, user_id: uid },
+          { ignoreDuplicates: op.table === 'xp_events' || op.table === 'game_results' },
+        )
       if (error) {
         // A rejected row (constraint or policy, 4xx) can never succeed: park it so it cannot block
         // every later write. Network and server errors keep the op for the next flush.
