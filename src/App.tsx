@@ -1,17 +1,18 @@
 import { BrowserRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import LessonPlayer from './lesson/LessonPlayer'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useSession } from './auth/useSession'
 import { useT } from './i18n'
 import { useProfile } from './store/profile'
 import MedalToast from './screens/MedalToast'
-import Check from './screens/Check'
 import Home from './screens/Home'
 import Login from './screens/Login'
-import Medals from './screens/Medals'
 import Onboarding from './screens/Onboarding'
-import Profile from './screens/Profile'
-import Water from './screens/Water'
+
+const LessonPlayer = lazy(() => import('./lesson/LessonPlayer'))
+const Check = lazy(() => import('./screens/Check'))
+const Medals = lazy(() => import('./screens/Medals'))
+const Profile = lazy(() => import('./screens/Profile'))
+const Water = lazy(() => import('./screens/Water'))
 
 function Shell() {
   const t = useT()
@@ -40,14 +41,16 @@ function Shell() {
           {t('offline')}
         </p>
       )}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/medals" element={<Medals />} />
-        <Route path="/water" element={<Water />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/lesson/:id" element={<LessonPlayer />} />
-        <Route path="/check" element={<Check />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/medals" element={<Medals />} />
+          <Route path="/water" element={<Water />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/lesson/:id" element={<LessonPlayer />} />
+          <Route path="/check" element={<Check />} />
+        </Routes>
+      </Suspense>
       {!inLesson && <MedalToast />}
       {!inLesson && (
         <nav className="tabs" aria-label="main">

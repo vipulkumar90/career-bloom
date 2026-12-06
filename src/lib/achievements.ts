@@ -5,7 +5,7 @@
 import type { LoggedResult } from '../store/progress'
 import { LESSONS } from '../content/lessons'
 import { getLesson } from '../content'
-import { computeXp, studyDay, studyWeek } from './xp'
+import { computeXp, jstHour, studyDay, studyWeek } from './xp'
 import { computeStreak } from './streak'
 
 export type Tier = 'bronze' | 'silver' | 'gold'
@@ -546,7 +546,7 @@ export function evaluate(ctx: Ctx): Record<string, Status> {
   set('rowan-memory', !!finishedAt && again.size >= roundCount('c1-l3'))
 
   set('name-giver', ctx.companionName.trim() !== '' && ctx.companionName !== 'Sprout')
-  // Night owl: a lesson-completing event between 22:00 and 03:59 local time.
+  // Night owl: a lesson-completing event between 22:00 and 03:59 JST.
   const done = new Set<string>()
   const doneRounds: Record<string, Set<number>> = {}
   let owl = false
@@ -555,7 +555,7 @@ export function evaluate(ctx: Ctx): Record<string, Status> {
     s.add(e.roundIndex)
     if (!done.has(e.lessonId) && s.size >= roundCount(e.lessonId)) {
       done.add(e.lessonId)
-      const h = new Date(e.at).getHours()
+      const h = jstHour(Date.parse(e.at))
       if (h >= 22 || h < 4) owl = true
     }
   }

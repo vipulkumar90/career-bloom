@@ -108,3 +108,18 @@ describe('achievements', () => {
     expect(evaluate({ ...ctx(log), now: Date.parse(wk(3, 0)) })['streak-3'].earned).toBe(true)
   })
 })
+
+describe('night-owl uses JST, not device time', () => {
+  const lesson1 = (at: string) => [
+    ev({ lessonId: 'c1-l1', roundIndex: 0, gameId: 'say-it', at }),
+    ev({ lessonId: 'c1-l1', roundIndex: 1, gameId: 'leaf-match', at }),
+  ]
+  it('22:00 JST (13:00 UTC) counts', () =>
+    expect(evaluate(ctx(lesson1('2026-12-06T13:00:00Z')))['night-owl'].earned).toBe(true))
+  it('03:59 JST (18:59 UTC) counts, 04:00 JST does not', () => {
+    expect(evaluate(ctx(lesson1('2026-12-06T18:59:00Z')))['night-owl'].earned).toBe(true)
+    expect(evaluate(ctx(lesson1('2026-12-06T19:00:00Z')))['night-owl'].earned).toBe(false)
+  })
+  it('21:59 JST does not count', () =>
+    expect(evaluate(ctx(lesson1('2026-12-06T12:59:00Z')))['night-owl'].earned).toBe(false))
+})

@@ -16,6 +16,11 @@ export const studyWeek = (ms: number) => {
   return d - dow
 }
 
+/** Start (epoch ms) of study day number `d`: 04:00 JST. */
+export const studyDayStart = (d: number) => d * DAY - JST + FOUR_H
+/** Clock hour (0-23) in JST. */
+export const jstHour = (ms: number) => Math.floor(((((ms + JST) % DAY) + DAY) % DAY) / 3600_000)
+
 const ceil5 = (n: number) => Math.ceil(n / 5) * 5
 
 export interface XpSummary {

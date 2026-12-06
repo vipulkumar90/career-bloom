@@ -29,3 +29,18 @@ describe('computeStreak (goal 3)', () => {
   it('no activity means no streak', () =>
     expect(computeStreak([], 3, NOW(3))).toMatchObject({ streakWeeks: 0 }))
 })
+
+describe('week boundary (Monday 04:00 JST = Sunday 19:00 UTC)', () => {
+  it('splits weeks exactly at Monday 04:00 JST', () => {
+    const before = '2026-11-01T18:59:00Z' // Monday 03:59 JST: still last week
+    const after = '2026-11-01T19:00:00Z' // Monday 04:00 JST: new week
+    expect(computeStreak([before, after], 1, Date.parse('2026-11-09T00:00:00Z')).streakWeeks).toBe(
+      2,
+    )
+    expect(computeStreak([before], 1, Date.parse('2026-11-01T19:30:00Z')).streakWeeks).toBe(1)
+  })
+  it('reports the rest leaf at the end of the missed week (Monday 04:00 JST)', () => {
+    const s = computeStreak(['2026-10-28T03:00:00Z'], 1, Date.parse('2026-11-20T00:00:00Z'))
+    expect(s.firstRestUsedAt).toBe('2026-11-08T19:00:00.000Z')
+  })
+})

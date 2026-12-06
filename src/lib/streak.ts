@@ -1,5 +1,5 @@
 // progression.md section 4: weekly-goal streak with rest leaves. Pure; derived from activity timestamps.
-import { studyDay, studyWeek } from './xp'
+import { studyDay, studyDayStart, studyWeek } from './xp'
 
 export interface StreakSummary {
   streakWeeks: number
@@ -32,7 +32,7 @@ export function computeStreak(activityTimes: string[], goal: number, now: number
     } else if (out.restLeaves > 0 && out.streakWeeks > 0) {
       out.restLeaves-- // a rest leaf keeps the count but it does not grow
       run = 0
-      out.firstRestUsedAt ??= new Date(studyDay0(w + 7)).toISOString()
+      out.firstRestUsedAt ??= new Date(studyDayStart(w + 7)).toISOString()
     } else {
       out.streakWeeks = 0
       run = 0
@@ -42,6 +42,4 @@ export function computeStreak(activityTimes: string[], goal: number, now: number
   return out
 }
 
-// Start (ms) of a study day number, in UTC terms: day d begins at d*86400000 - 9h + 4h.
-const studyDay0 = (d: number) => d * 86_400_000 - 9 * 3_600_000 + 4 * 3_600_000
 export const WEEK = WEEK_MS
