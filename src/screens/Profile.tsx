@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { useT } from '../i18n'
 import { supabase } from '../supabase'
 import { DEFAULT_NAMES, useProfile } from '../store/profile'
+import { useProgress } from '../store/progress'
+import { useVocab } from '../store/vocab'
+import { computeXp } from '../lib/xp'
+import { computeStreak } from '../lib/streak'
 
 export default function Profile() {
   const t = useT()
@@ -13,6 +17,15 @@ export default function Profile() {
     officeName: p.officeName,
   })
   const [saved, setSaved] = useState(false)
+  const [now] = useState(() => Date.now())
+  const log = useProgress((st) => st.log)
+  const sessions = useVocab((st) => st.sessions)
+  const { xp, level } = computeXp(log, sessions)
+  const streak = computeStreak(
+    [...log.map((e) => e.at), ...sessions.filter((x) => x.cards >= 5).map((x) => x.at)],
+    p.weeklyGoal,
+    now,
+  )
   const rows: [keyof typeof v, string, string | null][] = [
     ['displayName', 'onboarding.you', null],
     ['companionName', 'onboarding.companion', DEFAULT_NAMES.companion],
@@ -23,6 +36,41 @@ export default function Profile() {
   return (
     <main>
       <h1>{t('profile.title')}</h1>
+      <h2>{t('profile.stats')}</h2>
+      <dl className="stats">
+        <div>
+          <dt>{t('profile.level')}</dt>
+          <dd>{level}</dd>
+        </div>
+        <div>
+          <dt>{t('profile.xp')}</dt>
+          <dd>{xp}</dd>
+        </div>
+        <div>
+          <dt>{t('profile.streak')}</dt>
+          <dd>{streak.streakWeeks}</dd>
+        </div>
+        <div>
+          <dt>{t('profile.rest')}</dt>
+          <dd>{streak.restLeaves}</dd>
+        </div>
+      </dl>
+      <p className="note">{t('profile.restNote')}</p>
+      <fieldset className="goal">
+        <legend>{t('profile.goal')}</legend>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <label key={n} className={p.weeklyGoal === n ? 'on' : ''}>
+            <input
+              type="radio"
+              name="goal"
+              checked={p.weeklyGoal === n}
+              onChange={() => p.save({ weeklyGoal: n })}
+            />
+            {t('profile.days', { n: String(n) })}
+          </label>
+        ))}
+      </fieldset>
+      <p className="note">{t('profile.goalNote')}</p>
       <h2>{t('profile.names')}</h2>
       <form
         onSubmit={(e) => {
