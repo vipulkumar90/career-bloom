@@ -7,6 +7,20 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 export default defineConfig({
   plugins: [react(), VitePWA({
     registerType: 'autoUpdate',
+    injectRegister: 'script-defer',
+    workbox: {
+      // Fonts and art are cached the first time they load, so lessons look right offline afterwards.
+      runtimeCaching: [
+        {
+          urlPattern: ({ url }: { url: URL }) => /\.(woff2?|webp|png|svg)$/.test(url.pathname),
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'cb-assets',
+            expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 90 },
+          },
+        },
+      ],
+    },
     manifest: {
       name: 'Career Bloom',
       short_name: 'Career Bloom',
