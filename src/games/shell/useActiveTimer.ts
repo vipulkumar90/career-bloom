@@ -11,9 +11,15 @@ export function useActiveTimer(paused: boolean) {
       since.current = null
     }
   }, [paused])
-  return useCallback(
+  const elapsed = useCallback(
     () =>
       Math.round(total.current + (since.current !== null ? performance.now() - since.current : 0)),
     [],
   )
+  /** Start counting from zero again (restart / retry). */
+  const reset = useCallback(() => {
+    total.current = 0
+    if (since.current !== null) since.current = performance.now()
+  }, [])
+  return [elapsed, reset] as const
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { LeafMatchContent, LeafMatchPair } from '../../content/types'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
+import { keepMissed } from '../shared/practice'
 import { useActiveTimer } from '../shell/useActiveTimer'
 import { leafMatchScore, leavesFor, type GameMistake, type GameResultEvent } from '../shared/score'
 import { speak, ttsSupported } from '../../speech'
@@ -12,6 +13,10 @@ interface Props {
   content: LeafMatchContent
   onDone: (e: GameResultEvent) => void
   onExit: () => void
+  /** Called with the finished attempt when the player retries, so it is not lost. */
+  onAttempt?: (e: GameResultEvent) => void
+  /** Practice-mistakes replay: unscored, emits no event. */
+  practice?: boolean
 }
 
 type Sel = { side: 'en' | 'ja'; id: string } | null
@@ -26,7 +31,7 @@ function shuffle<T>(a: T[]): T[] {
   return r
 }
 
-export default function LeafMatch({ content, onDone, onExit }: Props) {
+export default function LeafMatch({ content, onDone, onExit, onAttempt, practice }: Props) {
   const { names } = useNames()
   const [key, setKey] = useState(0)
   const pairs = content.pairs
@@ -44,11 +49,13 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
   const [line, setLine] = useState<string | undefined>()
   const [streak, setStreak] = useState(0)
   const [done, setDone] = useState<GameResultEvent | null>(null)
-  const elapsed = useActiveTimer(paused || !!done)
+  const [elapsed, resetTimer] = useActiveTimer(paused || !!done)
+  const [replay, setReplay] = useState<LeafMatchContent | null>(null)
   const audio = content.mode === 'audio-word' && ttsSupported // sound-to-spelling: the right branch is sounds only
   const byId = (id: string) => pairs.find((p) => p.id === id) as LeafMatchPair
 
   const restart = () => {
+    resetTimer()
     setMatched([])
     setSel(null)
     setWrong(null)
@@ -120,6 +127,9 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
     }
   }
 
+  if (replay)
+    return <LeafMatch content={replay} practice onDone={() => setReplay(null)} onExit={onExit} />
+
   if (done)
     return (
       <div className="game">
@@ -128,7 +138,15 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
           mistakes={done.mistakes}
           companionName={names.companion}
           onContinue={() => onDone(done)}
-          onRetry={restart}
+          onRetry={() => {
+            if (!practice) onAttempt?.(done)
+            restart()
+          }}
+          onPractice={
+            practice
+              ? undefined
+              : () => setReplay({ ...content, pairs: keepMissed(content.pairs, done.mistakes) })
+          }
           explain={(m) => `${m.expected} が正解だよ。`}
         />
       </div>

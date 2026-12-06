@@ -1,5 +1,6 @@
 import { Leaf, Plant, IconRetry, IconArrowRight } from '../../ui/icons'
 import { leavesFor, type GameMistake } from '../shared/score'
+import { showGiven } from '../shared/practice'
 import { speak } from '../../speech'
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
   companionName: string
   onContinue: () => void
   onRetry: () => void
+  onPractice?: () => void
   explain?: (m: GameMistake) => string
   extra?: React.ReactNode
 }
@@ -24,6 +26,7 @@ export default function Results({
   companionName,
   onContinue,
   onRetry,
+  onPractice,
   explain,
   extra,
 }: Props) {
@@ -58,7 +61,7 @@ export default function Results({
                 <span lang="en" className="expected">
                   {m.expected}
                 </span>
-                {m.given && (
+                {showGiven(m) && (
                   <span lang="en" className="given">
                     {m.given}
                   </span>
@@ -84,6 +87,11 @@ export default function Results({
         <button type="button" className="primary" onClick={onContinue} autoFocus>
           つぎへ <IconArrowRight size={20} />
         </button>
+        {onPractice && mistakes.length > 0 && (
+          <button type="button" className="secondary" onClick={onPractice}>
+            まちがいを練習
+          </button>
+        )}
         <button type="button" className="secondary" onClick={onRetry}>
           <IconRetry size={20} /> もう一度
         </button>

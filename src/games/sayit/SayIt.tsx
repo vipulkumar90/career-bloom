@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import type { SayItContent } from '../../content/types'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
+import { keepMissed } from '../shared/practice'
 import { useActiveTimer } from '../shell/useActiveTimer'
 import { bestMatch, type MatchResult } from './match'
 import { leavesFor, type GameMistake, type GameResultEvent } from '../shared/score'
@@ -33,9 +34,13 @@ interface Props {
   content: SayItContent
   onDone: (e: GameResultEvent) => void
   onExit: () => void
+  /** Called with the finished attempt when the player retries, so it is not lost. */
+  onAttempt?: (e: GameResultEvent) => void
+  /** Practice-mistakes replay: unscored, emits no event. */
+  practice?: boolean
 }
 
-export default function SayIt({ content, onDone, onExit }: Props) {
+export default function SayIt({ content, onDone, onExit, onAttempt, practice }: Props) {
   const { fill, names } = useNames()
   const [idx, setIdx] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -55,7 +60,8 @@ export default function SayIt({ content, onDone, onExit }: Props) {
   const [hints, setHints] = useState(0)
   const [done, setDone] = useState<GameResultEvent | null>(null)
   const nulls = useRef(0)
-  const elapsed = useActiveTimer(paused || !!done)
+  const [elapsed, resetTimer] = useActiveTimer(paused || !!done)
+  const [replay, setReplay] = useState<SayItContent | null>(null)
 
   const items = content.items
   const item = items[idx]
@@ -67,6 +73,7 @@ export default function SayIt({ content, onDone, onExit }: Props) {
   const finishedItem = best.length > idx
 
   const restart = () => {
+    resetTimer()
     abortListening()
     setIdx(0)
     setBest([])
@@ -188,6 +195,9 @@ export default function SayIt({ content, onDone, onExit }: Props) {
     })
   }
 
+  if (replay)
+    return <SayIt content={replay} practice onDone={() => setReplay(null)} onExit={onExit} />
+
   if (done)
     return (
       <div className="game">
@@ -196,7 +206,15 @@ export default function SayIt({ content, onDone, onExit }: Props) {
           mistakes={done.mistakes}
           companionName={names.companion}
           onContinue={() => onDone(done)}
-          onRetry={restart}
+          onRetry={() => {
+            if (!practice) onAttempt?.(done)
+            restart()
+          }}
+          onPractice={
+            practice
+              ? undefined
+              : () => setReplay({ ...content, items: keepMissed(content.items, done.mistakes) })
+          }
           explain={() => '声に出してもう一度言ってみよう。'}
         />
       </div>

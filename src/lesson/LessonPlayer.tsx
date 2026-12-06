@@ -13,6 +13,7 @@ import { Dialogue } from '../ui/Dialogue'
 import { IconArrowRight } from '../ui/icons'
 import { Leaf } from '../ui/icons'
 import type { GameResultEvent } from '../games/shared/score'
+import { bestPerRound, type PlayedResult } from '../games/shared/best'
 
 type Step =
   | { kind: 'story' }
@@ -40,7 +41,7 @@ function Player({ lesson }: { lesson: LessonContent }) {
   const nav = useNavigate()
   const record = useProgress((s) => s.record)
   const [step, setStep] = useState<Step>({ kind: 'story' })
-  const [results, setResults] = useState<GameResultEvent[]>([])
+  const [results, setResults] = useState<PlayedResult[]>([])
   const exit = () => nav('/')
   const finale = lesson.id === 'c1-l8'
   // The ceremony plays once: only if the finale was not already complete when this run began.
@@ -154,12 +155,18 @@ function Player({ lesson }: { lesson: LessonContent }) {
     )
   if (step.kind === 'round') {
     const round = lesson.rounds[step.i]
-    const done = (e: GameResultEvent) => {
-      const ev = finale
-        ? { ...e, meta: { ...e.meta, finaleSegment: (step.i + 1) as 1 | 2 | 3 | 4 } }
-        : e
+    const tag = (e: GameResultEvent) =>
+      finale ? { ...e, meta: { ...e.meta, finaleSegment: (step.i + 1) as 1 | 2 | 3 | 4 } } : e
+    // A retry from the results screen logs its own event so the earlier attempt is not lost.
+    const attempt = (e: GameResultEvent) => {
+      const ev = tag(e)
       record(ev, step.i)
-      setResults((r) => [...r, ev])
+      setResults((r) => [...r, { ...ev, roundIndex: step.i }])
+    }
+    const done = (e: GameResultEvent) => {
+      const ev = tag(e)
+      record(ev, step.i)
+      setResults((r) => [...r, { ...ev, roundIndex: step.i }])
       const more = step.i + 1 < lesson.rounds.length
       setStep(
         !more
@@ -173,19 +180,38 @@ function Player({ lesson }: { lesson: LessonContent }) {
     }
     switch (round.gameId) {
       case 'say-it':
-        return <SayIt key={step.i} content={round} onDone={done} onExit={exit} />
+        return (
+          <SayIt key={step.i} content={round} onDone={done} onAttempt={attempt} onExit={exit} />
+        )
       case 'leaf-match':
-        return <LeafMatch key={step.i} content={round} onDone={done} onExit={exit} />
+        return (
+          <LeafMatch key={step.i} content={round} onDone={done} onAttempt={attempt} onExit={exit} />
+        )
       case 'sentence-garden':
-        return <SentenceGarden key={step.i} content={round} onDone={done} onExit={exit} />
+        return (
+          <SentenceGarden
+            key={step.i}
+            content={round}
+            onDone={done}
+            onAttempt={attempt}
+            onExit={exit}
+          />
+        )
       case 'session-choices':
-        return <SessionChoices key={step.i} content={round} onDone={done} onExit={exit} />
+        return (
+          <SessionChoices
+            key={step.i}
+            content={round}
+            onDone={done}
+            onAttempt={attempt}
+            onExit={exit}
+          />
+        )
     }
   }
-  const total = results.reduce((s, r) => s + r.leaves, 0)
-  const sessionScore = Math.round(
-    results.reduce((s, r) => s + (WEIGHT[r.gameId] ?? 0) * r.score, 0),
-  )
+  const bests = bestPerRound(results)
+  const total = bests.reduce((s, r) => s + r.leaves, 0)
+  const sessionScore = Math.round(bests.reduce((s, r) => s + (WEIGHT[r.gameId] ?? 0) * r.score, 0))
   return (
     <main className="lesson-page end">
       <h1>{finale ? 'セッションデー完了！' : 'レッスン完了！'}</h1>

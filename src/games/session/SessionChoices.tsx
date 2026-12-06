@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { SessionChoice, SessionChoicesContent, SkillTag } from '../../content/types'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
+import { keepMissed } from '../shared/practice'
 import { useActiveTimer } from '../shell/useActiveTimer'
 import { leavesFor, type GameMistake, type GameResultEvent } from '../shared/score'
 import { speak, ttsSupported } from '../../speech'
@@ -12,6 +13,10 @@ interface Props {
   content: SessionChoicesContent
   onDone: (e: GameResultEvent) => void
   onExit: () => void
+  /** Called with the finished attempt when the player retries, so it is not lost. */
+  onAttempt?: (e: GameResultEvent) => void
+  /** Practice-mistakes replay: unscored, emits no event. */
+  practice?: boolean
 }
 const SKILL_JA: Record<SkillTag, string> = {
   rapport: '信頼づくり',
@@ -42,7 +47,7 @@ interface TurnRecord {
   hintReveal: boolean
 }
 
-export default function SessionChoices({ content, onDone, onExit }: Props) {
+export default function SessionChoices({ content, onDone, onExit, onAttempt, practice }: Props) {
   const { fill, names } = useNames()
   const turns = content.turns
   const [idx, setIdx] = useState(0)
@@ -57,13 +62,15 @@ export default function SessionChoices({ content, onDone, onExit }: Props) {
   const [line, setLine] = useState<string | undefined>()
   const [hints, setHints] = useState(0)
   const [done, setDone] = useState<GameResultEvent | null>(null)
-  const elapsed = useActiveTimer(paused || !!done)
+  const [elapsed, resetTimer] = useActiveTimer(paused || !!done)
+  const [replay, setReplay] = useState<SessionChoicesContent | null>(null)
   const turn = turns[idx]
   const order = useMemo(() => shuffle(turn.choices), [turn])
   const best = turn.choices.find((c) => c.quality === 'best') as SessionChoice
   const firstDone = records.length > idx
 
   const restart = () => {
+    resetTimer()
     setIdx(0)
     setKey((k) => k + 1)
     setPaused(false)
@@ -171,6 +178,11 @@ export default function SessionChoices({ content, onDone, onExit }: Props) {
     if (lv === 3) setLine('葉っぱがついたカードが、ベストだよ。')
   }
 
+  if (replay)
+    return (
+      <SessionChoices content={replay} practice onDone={() => setReplay(null)} onExit={onExit} />
+    )
+
   if (done) {
     const sk = done.meta?.skillScores ?? {}
     return (
@@ -180,15 +192,23 @@ export default function SessionChoices({ content, onDone, onExit }: Props) {
           mistakes={done.mistakes}
           companionName={names.companion}
           onContinue={() => onDone(done)}
-          onRetry={restart}
+          onRetry={() => {
+            if (!practice) onAttempt?.(done)
+            restart()
+          }}
+          onPractice={
+            practice
+              ? undefined
+              : () => setReplay({ ...content, turns: keepMissed(content.turns, done.mistakes) })
+          }
           explain={(m) => `ベストは「${m.expected}」だったよ。`}
           extra={
-            Object.keys(sk).length > 0 && (
+            content.scoredSkills.length > 0 && (
               <ul className="skills" aria-label="スキル別">
-                {Object.entries(sk).map(([k, v]) => (
+                {content.scoredSkills.map((k) => (
                   <li key={k}>
-                    <span>{SKILL_JA[k as SkillTag]}</span>
-                    <b>{v}</b>
+                    <span>{SKILL_JA[k]}</span>
+                    <b>{sk[k] ?? '–'}</b>
                   </li>
                 ))}
               </ul>

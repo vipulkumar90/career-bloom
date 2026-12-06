@@ -60,6 +60,15 @@ describe('computeXp (progression.md section 1)', () => {
     ]).xp
     expect(again - base).toBe(15) // (20+10)*0.5 = 15
   })
+  it('a retry of the same round within one run earns the replay rate, not the first-play rate', () => {
+    const t = '2026-12-06T01:00:00Z'
+    const first = computeXp([ev('c1-l1', 0, 1, 2, t)]).xp // 20 + 15 daily
+    const withRetry = computeXp([
+      ev('c1-l1', 0, 1, 2, t),
+      ev('c1-l1', 0, 3, 0, '2026-12-06T01:05:00Z'),
+    ])
+    expect(withRetry.xp - first).toBe(15) // (20+10)*0.5, no clean-round bonus
+  })
   it('a second study day adds the daily bonus once', () => {
     const one = computeXp([ev('c1-l1', 0, 1, 1, '2026-12-06T01:00:00Z')]).xp
     const two = computeXp([

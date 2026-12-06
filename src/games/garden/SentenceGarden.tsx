@@ -15,6 +15,7 @@ import type {
 import { explainFor } from '../../content/grammar'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
+import { keepMissed } from '../shared/practice'
 import { useActiveTimer } from '../shell/useActiveTimer'
 import { normalize } from '../sayit/match'
 import { leavesFor, type GameMistake, type GameResultEvent } from '../shared/score'
@@ -27,6 +28,10 @@ interface Props {
   content: SentenceGardenContent
   onDone: (e: GameResultEvent) => void
   onExit: () => void
+  /** Called with the finished attempt when the player retries, so it is not lost. */
+  onAttempt?: (e: GameResultEvent) => void
+  /** Practice-mistakes replay: unscored, emits no event. */
+  practice?: boolean
 }
 interface ItemResult {
   score: number
@@ -59,7 +64,7 @@ const fixedSentence = (it: SGFixItem) =>
 
 type Report = (r: { correct: boolean; given?: string; revealed?: boolean }) => void
 
-export default function SentenceGarden({ content, onDone, onExit }: Props) {
+export default function SentenceGarden({ content, onDone, onExit, onAttempt, practice }: Props) {
   const { names } = useNames()
   const items = content.items
   const [idx, setIdx] = useState(0)
@@ -74,10 +79,12 @@ export default function SentenceGarden({ content, onDone, onExit }: Props) {
   const [hints, setHints] = useState(0)
   const [itemHints, setItemHints] = useState(0) // hints asked on this item: the first is free (H1)
   const [done, setDone] = useState<GameResultEvent | null>(null)
-  const elapsed = useActiveTimer(paused || !!done)
+  const [elapsed, resetTimer] = useActiveTimer(paused || !!done)
+  const [replay, setReplay] = useState<SentenceGardenContent | null>(null)
   const item = items[idx]
 
   const restart = () => {
+    resetTimer()
     setIdx(0)
     setKey((k) => k + 1)
     setPaused(false)
@@ -160,6 +167,11 @@ export default function SentenceGarden({ content, onDone, onExit }: Props) {
     })
   }
 
+  if (replay)
+    return (
+      <SentenceGarden content={replay} practice onDone={() => setReplay(null)} onExit={onExit} />
+    )
+
   if (done)
     return (
       <div className="game">
@@ -168,7 +180,15 @@ export default function SentenceGarden({ content, onDone, onExit }: Props) {
           mistakes={done.mistakes}
           companionName={names.companion}
           onContinue={() => onDone(done)}
-          onRetry={restart}
+          onRetry={() => {
+            if (!practice) onAttempt?.(done)
+            restart()
+          }}
+          onPractice={
+            practice
+              ? undefined
+              : () => setReplay({ ...content, items: keepMissed(content.items, done.mistakes) })
+          }
           explain={(m) => explainFor(m.grammarTag ?? '')}
         />
       </div>
