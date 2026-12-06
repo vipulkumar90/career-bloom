@@ -143,7 +143,6 @@ export default function Medals() {
             return (
               <li key={e.id}>
                 <Link to={`/episode/${e.id}`}>
-                  <span aria-hidden="true">{open ? '📖' : '✉'}</span>{' '}
                   <span lang="en">{fill(e.title)}</span>
                   <small>{open ? 'よむ' : 'ふうのされた手紙'}</small>
                 </Link>
