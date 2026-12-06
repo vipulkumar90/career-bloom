@@ -793,16 +793,16 @@ Donald E. Super, life-span, life-space theory; the rainbow diagram is from 1980.
 
 Edgar H. Schein: a career anchor is the thing (ability, motive, value) you would **not give up** when making a career choice. **Eight anchors**; most people have one main anchor.
 
-| Anchor | Easy English | 日本語 (common translation) |
+| Anchor | Easy English | 日本語 (MHLW ジョブ・カード講習テキスト H30.10 wording, via a secondary page) |
 |---|---|---|
-| Technical / Functional competence | I want to be an expert in my field. | 専門・職能別コンピタンス |
+| Technical / Functional competence | I want to be an expert in my field. | 専門・職能的コンピタンス |
 | General managerial competence | I want to lead people and be responsible for results. | 全般管理コンピタンス |
 | Autonomy / Independence | I want to work my own way, with freedom. | 自律・独立 |
 | Security / Stability | I want a safe, stable job. | 保障・安定 |
 | Entrepreneurial creativity | I want to make my own new business or product. | 起業家的創造性 |
 | Service / Dedication to a cause | I want to help people and society. | 奉仕・社会貢献 |
 | Pure challenge | I want to beat very hard problems. | 純粋な挑戦 |
-| Lifestyle | I want work that fits my whole life and family. | 生活様式（ライフスタイル） |
+| Lifestyle | I want work that fits my whole life and family. | ライフスタイル |
 
 - History (verified, Wikipedia "Edgar Schein", Career anchors section): Schein's original mid-1970s research found five anchors (autonomy/independence, security/stability, technical-functional competence, general managerial competence, entrepreneurial creativity). Follow-up studies in the 1980s added three (service or dedication to a cause, pure challenge, lifestyle), giving **eight**. Key book: *Career Anchors: Discovering Your Real Values* (1990). A 2008 study split entrepreneurship and creativity (nine constructs); this course uses the standard 8.
 
@@ -852,8 +852,8 @@ Mitchell, Levin & Krumboltz (1999), "Planned Happenstance: Constructing Unexpect
 
 ### To verify
 
-- Super: **nine roles + four theatres now verified** (CERIC article read in full; the 1980 paper's "nine major roles and four principal theaters" line seen in search snippets of the paper). Still open: exactly which roles the original 1980 rainbow *figure* draws (the "six" figure is from secondary memory). Keep any six-band drawing labelled as a simplified example.
-- Schein: **8 anchors now verified** from one page read in full (Wikipedia, Edgar Schein), matching Edinburgh and Japanese sources. Japanese translations of anchor names vary by text; the MHLW ジョブ・カード講習テキスト wording should be checked before final JA copy.
+- Super: **nine roles verified** (CERIC article, read in full: child, student, leisurite, citizen, worker, spouse, homemaker, parent, pensioner) + four theatres (from the 1980 paper's snippet). Still open after a second search: exactly which roles the original rainbow *figure* draws. Sources disagree (6, 7, 8 or 9 bands in secondary drawings), so the app keeps teaching 'nine roles (Super, 1980)' and labels any drawing a simplified example. Life stages and their age ranges are also still from secondary memory; the CERIC page gives none.
+- Schein: **8 anchors verified**. JA names now follow the MHLW ジョブ・カード講習テキスト (平成30年10月版) as quoted by asuene.com (2026): 専門・職能的コンピタンス, 全般管理コンピタンス, 自律・独立, 保障・安定, 起業家的創造性, 奉仕・社会貢献, 純粋な挑戦, ライフスタイル. NOT read from the MHLW PDF itself (the full text PDF is over the 10 MB fetch limit; the two smaller MHLW PDFs did not contain it). Other sites differ (kaonavi: 管理能力, ワークライフバランス, チャレンジ), so the names vary by text. Ch5 is not built yet; re-check against the PDF before writing Ch5 JA copy.
 - Short descriptions of each official process step (the parenthetical English above) are my plain-English glosses of the step names, not quotations.
 - Ivey hierarchy order (exact tiers) was not read from the figure; only the basic tiers named above are used.
 
