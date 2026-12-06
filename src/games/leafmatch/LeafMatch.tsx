@@ -38,6 +38,8 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
   const [mismatches, setMismatches] = useState(0)
   const [missed, setMissed] = useState<Record<string, GameMistake>>({})
   const [hints, setHints] = useState(0)
+  const [hintsH2, setHintsH2] = useState(0) // repeat hints with no pick in between: H2+ costs 0.5 (games.md 4.5)
+  const [hintRun, setHintRun] = useState(0)
   const [paused, setPaused] = useState(false)
   const [line, setLine] = useState<string | undefined>()
   const [streak, setStreak] = useState(0)
@@ -53,6 +55,8 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
     setMismatches(0)
     setMissed({})
     setHints(0)
+    setHintsH2(0)
+    setHintRun(0)
     setLine(undefined)
     setStreak(0)
     setDone(null)
@@ -61,7 +65,7 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
   }
 
   const finish = (mm: number, miss: Record<string, GameMistake>) => {
-    const score = leafMatchScore(pairs.length, mm, hints)
+    const score = leafMatchScore(pairs.length, mm, hintsH2)
     setDone({
       gameId: 'leaf-match',
       lessonId: content.lessonId,
@@ -75,6 +79,7 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
 
   const pick = (side: 'en' | 'ja', id: string) => {
     if (matched.includes(id) || wrong) return
+    setHintRun(0)
     if (side === (audio ? 'ja' : 'en')) void speak(byId(id).en)
     if (!sel || sel.side === side) {
       setSel(sel && sel.side === side && sel.id === id ? null : { side, id })
@@ -133,7 +138,13 @@ export default function LeafMatch({ content, onDone, onExit }: Props) {
     const open = pairs.filter((p) => !matched.includes(p.id))
     const target = sel ? byId(sel.id) : open[0]
     setHints((h) => h + 1)
-    if (target) {
+    setHintRun((n) => n + 1)
+    if (target && hintRun >= 1) {
+      // H2: asking again without picking gives the partner, at a 0.5 penalty.
+      setHintsH2((n) => n + 1)
+      setLine(`相手は「${sel?.side === 'ja' ? target.en : target.ja}」だよ。`)
+      void speak(target.en)
+    } else if (target) {
       setLine(
         sel ? `「${target.en.slice(0, 1)}」ではじまる言葉だよ。` : 'わかる言葉からはじめてみよう！',
       )

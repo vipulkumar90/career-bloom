@@ -22,3 +22,17 @@ export function placeAt<T extends { id: number }>(list: T[], item: T, index: num
   const i = Math.max(0, Math.min(index, rest.length))
   return [...rest.slice(0, i), item, ...rest.slice(i)]
 }
+
+/**
+ * How many leading tiles are planted: the longest prefix where each tile already matches the answer.
+ * Tiles after the first wrong one go back to the tray, so planted seeds always sit in their true slots.
+ */
+export function plantedPrefix(
+  row: string[],
+  target: string[],
+  eq: (a: string, b: string) => boolean,
+): number {
+  let n = 0
+  while (n < row.length && n < target.length && eq(row[n], target[n])) n++
+  return n
+}

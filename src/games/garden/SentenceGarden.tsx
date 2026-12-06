@@ -21,7 +21,7 @@ import { leavesFor, type GameMistake, type GameResultEvent } from '../shared/sco
 import { speak } from '../../speech'
 import { useNames } from '../../lib/names'
 import { IconRetry } from '../../ui/icons'
-import { insertIndex, placeAt } from './reorder'
+import { insertIndex, placeAt, plantedPrefix } from './reorder'
 
 interface Props {
   content: SentenceGardenContent
@@ -72,6 +72,7 @@ export default function SentenceGarden({ content, onDone, onExit }: Props) {
   const [line, setLine] = useState<string | undefined>()
   const [solved, setSolved] = useState(false)
   const [hints, setHints] = useState(0)
+  const [itemHints, setItemHints] = useState(0) // hints asked on this item: the first is free (H1)
   const [done, setDone] = useState<GameResultEvent | null>(null)
   const elapsed = useActiveTimer(paused || !!done)
   const item = items[idx]
@@ -87,6 +88,7 @@ export default function SentenceGarden({ content, onDone, onExit }: Props) {
     setLine(undefined)
     setSolved(false)
     setHints(0)
+    setItemHints(0)
     setDone(null)
   }
 
@@ -120,6 +122,7 @@ export default function SentenceGarden({ content, onDone, onExit }: Props) {
       setIdx(idx + 1)
       setChecks(0)
       setCapped(false)
+      setItemHints(0)
       setFirstWrong(undefined)
       setLine(undefined)
       setSolved(false)
@@ -187,7 +190,8 @@ export default function SentenceGarden({ content, onDone, onExit }: Props) {
       companionLine={line}
       onHint={() => {
         setHints((h) => h + 1)
-        setCapped(true)
+        setItemHints((n) => n + 1)
+        if (itemHints >= 1) setCapped(true) // games.md 6.5: H1 is free, a repeat request (H2+) caps at 70
         setLine(explainFor(item.grammarTag))
       }}
     >
@@ -197,7 +201,15 @@ export default function SentenceGarden({ content, onDone, onExit }: Props) {
           <Order item={item} checks={checks} solved={solved} report={report} />
         )}
         {item.mode === 'gap' && <Gap item={item} checks={checks} solved={solved} report={report} />}
-        {item.mode === 'fix' && <Fix item={item} checks={checks} solved={solved} report={report} />}
+        {item.mode === 'fix' && (
+          <Fix
+            item={item}
+            checks={checks}
+            solved={solved}
+            report={report}
+            assist={() => setCapped(true)}
+          />
+        )}
         {solved && (
           <div className="actions">
             <button type="button" className="primary" onClick={next} autoFocus>
@@ -215,6 +227,7 @@ interface ModeProps<T extends SentenceGardenItem> {
   checks: number
   solved: boolean
   report: Report
+  assist?: () => void // an automatic H2: the item is capped at 70
 }
 
 function Order({ item, checks, solved, report }: ModeProps<SGOrderItem>) {
@@ -326,8 +339,14 @@ function Order({ item, checks, solved, report }: ModeProps<SGOrderItem>) {
       return report({ correct: false, revealed: true, given: sentence(row) })
     }
     // Seeds in the right place stay planted; the others hop back to the tray.
-    const keep = row.filter((t, i) => same(t.label, target[i]))
-    const back2 = row.filter((t, i) => !same(t.label, target[i]))
+    // Only the correct leading tiles stay, so every planted seed is really in its slot.
+    const n = plantedPrefix(
+      row.map((t) => t.label),
+      target,
+      same,
+    )
+    const keep = row.slice(0, n)
+    const back2 = row.slice(n)
     setWrongIds(back2.map((t) => t.id))
     setRow(keep)
     setTray((a) => [...a, ...back2])
@@ -454,7 +473,7 @@ function Gap({ item, checks, solved, report }: ModeProps<SGGapItem>) {
   )
 }
 
-function Fix({ item, checks, solved, report }: ModeProps<SGFixItem>) {
+function Fix({ item, checks, solved, report, assist }: ModeProps<SGFixItem>) {
   const words = item.sentence.split(' ')
   const [found, setFound] = useState(false)
   const [taps, setTaps] = useState<number[]>([])
@@ -463,7 +482,9 @@ function Fix({ item, checks, solved, report }: ModeProps<SGFixItem>) {
   const tap = (i: number) => {
     if (found || solved) return
     if (i === item.errorIndex) return setFound(true)
-    setTaps((t) => (t.includes(i) ? t : [...t, i]))
+    if (taps.includes(i)) return
+    if (taps.length === 2) assist?.()
+    setTaps([...taps, i])
   }
   const check = () => {
     if (!pick) return

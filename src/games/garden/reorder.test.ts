@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { insertIndex, placeAt } from './reorder'
+import { insertIndex, placeAt, plantedPrefix } from './reorder'
 
 const b = (left: number, top = 0) => ({ left, right: left + 40, top, bottom: top + 40 })
 
@@ -34,4 +34,18 @@ describe('insertIndex', () => {
     expect(insertIndex(w, 500, 200)).toBe(3)
   })
   it('empty row', () => expect(insertIndex([], 5, 5)).toBe(0))
+})
+
+describe('plantedPrefix', () => {
+  const eq = (a: string, b: string) => a === b
+  const t = ['what', 'do', 'you', 'usually', 'do']
+  it('keeps only the correct leading tiles', () => {
+    expect(plantedPrefix(['what', 'do', 'on', 'usually', 'do'], t, eq)).toBe(2)
+    expect(plantedPrefix(['usually', 'what'], t, eq)).toBe(0)
+  })
+  it('handles empty and complete rows', () => {
+    expect(plantedPrefix([], t, eq)).toBe(0)
+    expect(plantedPrefix(t, t, eq)).toBe(5)
+    expect(plantedPrefix([...t, 'x'], t, eq)).toBe(5)
+  })
 })

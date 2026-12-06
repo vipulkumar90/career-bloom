@@ -75,6 +75,7 @@ export default function SayIt({ content, onDone, onExit }: Props) {
     setMsg('')
     setTyped('')
     setHints(0)
+    nulls.current = 0
     setInputModes(new Set())
     setDone(null)
     setPaused(false)
@@ -90,7 +91,9 @@ export default function SayIt({ content, onDone, onExit }: Props) {
       setMsg(
         nulls.current >= 3
           ? '何回か聞こえなかったね。書いて答えるか、自分で評価もできるよ。'
-          : ERR_JA['no-speech']!,
+          : via === 'typed'
+            ? '英語の単語で書いてね。'
+            : ERR_JA['no-speech']!,
       )
       return
     }
