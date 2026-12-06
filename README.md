@@ -10,7 +10,10 @@ A cozy, game-like English-learning PWA. You run a tiny consulting office on a ga
 - 8 story lessons on a journey map: greetings, describing the office, welcoming a first client, active listening, open questions, feelings, work talk, and a finale session.
 - 4 mini-games: **Grow It by Saying It** (speaking, plant grows with your accuracy), **Leaf Match** (vocabulary), **Session Choices** (pick the best consultant reply), **Sentence Garden** (order, fill the gap, fix the mistake).
 - Japanese UI with English content. A renamable companion, town and office.
-- Offline-first progress that syncs across devices (Supabase magic-link login).
+- XP, levels and ranks, a weekly study-day goal with rest leaves, and a medal board (33 medals, hidden ones included) with an unlock celebration.
+- **Watering**: spaced-repetition review of learned words (Leitner boxes), with meaning, fill-the-gap and say-it cards and a short warm-up before lessons.
+- Session Day finale with a promotion ceremony, plus bonus story episodes.
+- Offline-first progress, XP and medals that sync across devices (Supabase magic-link login).
 - Speaking uses the browser's Web Speech API. Every speaking task also works by typing or self-rating.
 
 ## Run locally
@@ -28,5 +31,8 @@ The app stores no audio. When you use the microphone, Chrome's speech recognitio
 
 ## Tech
 Vite · React · TypeScript (strict) · Zustand + IndexedDB · Supabase (Postgres with row-level security) · Web Speech API · vite-plugin-pwa · Vitest · Cloudflare Workers (static assets)
+
+## Status
+Chapter 1 is complete and playable. Chapters 2 to 6 (Riverbend to Lantern Bay) are planned in `storyline.md` and `lessons.md` but not built.
 
 Original characters and art only.
