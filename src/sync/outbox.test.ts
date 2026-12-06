@@ -15,6 +15,17 @@ describe('outbox', () => {
 })
 
 import { isRetryable } from './outbox'
+
+describe('outbox concurrency', () => {
+  it('keeps every write when many enqueues overlap', async () => {
+    await Promise.all(
+      Array.from({ length: 20 }, (_, i) => enqueue({ table: 'xp_events', row: { id: `c${i}` } })),
+    )
+    const q = (await idbGet<Op[]>(key('outbox'))) ?? []
+    const ids = new Set(q.map((o) => o.row.id))
+    for (let i = 0; i < 20; i++) expect(ids.has(`c${i}`)).toBe(true)
+  })
+})
 describe('isRetryable', () => {
   it('retries offline, server, auth-expired and rate-limit errors; parks other 4xx', () => {
     expect([0, 500, 503, 401, 408, 429].every(isRetryable)).toBe(true)

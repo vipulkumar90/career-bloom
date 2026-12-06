@@ -55,6 +55,8 @@ export default function Home() {
   const allDone = currentLessonIndex(rounds) >= LESSONS.length
   const current = LESSONS[DONE]
   const rank = allDone ? 'Junior' : 'Trainee'
+  // From lesson 2 on, a short warm-up watering comes first (skippable; goes straight on when nothing is due).
+  const go = (id: string) => nav(id === 'c1-l1' ? `/lesson/${id}` : `/water?warmup=${id}`)
   const lessonRegion = (i: number) => `r-lesson-${i + 1}`
 
   return (
@@ -105,7 +107,7 @@ export default function Home() {
                   type="button"
                   disabled={state === 'locked'}
                   aria-current={state === 'current' ? 'step' : undefined}
-                  onClick={() => nav(`/lesson/${l.id}`)}
+                  onClick={() => go(l.id)}
                 >
                   <span className="num">{i + 1}</span>
                   <span className="ttl">{l.titleEn}</span>
@@ -126,11 +128,7 @@ export default function Home() {
         </span>
         <h2 className="today-title r-today-title">{current.titleEn}</h2>
         <p className="today-sub r-today-sub">{current.topicJa}</p>
-        <button
-          type="button"
-          className="go r-today-go"
-          onClick={() => nav(`/lesson/${current.id}`)}
-        >
+        <button type="button" className="go r-today-go" onClick={() => go(current.id)}>
           {t('home.start')} <span aria-hidden="true">▶</span>
         </button>
       </div>

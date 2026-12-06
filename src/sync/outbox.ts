@@ -12,6 +12,9 @@ export type Op = {
     | 'xp_events'
     | 'game_results'
   row: Record<string, unknown>
+  /** Account that made the write; a flush only sends ops of the signed-in account. */
+  uid?: string
+  opId?: string
 }
 
 const K = key('outbox')
@@ -21,18 +24,41 @@ const DEAD = key('outbox-dead')
 export const isRetryable = (status: number) =>
   status === 0 || status >= 500 || [401, 408, 429].includes(status)
 let flushing = false
+let replayed = false
 
-async function read(): Promise<Op[]> {
-  return (await idbGet<Op[]>(K)) ?? []
+// Every read-modify-write of the queue runs one at a time, so an enqueue during a flush is never lost.
+let chain: Promise<unknown> = Promise.resolve()
+const exclusive = <T>(fn: () => Promise<T>): Promise<T> => {
+  const run = chain.then(fn, fn)
+  chain = run.catch(() => undefined)
+  return run
 }
+
+const read = async (): Promise<Op[]> => (await idbGet<Op[]>(K)) ?? []
 
 export async function enqueue(op: Op) {
-  const q = await read()
-  // profiles collapses to the latest write
-  const next = op.table === 'profiles' ? q.filter((o) => o.table !== 'profiles') : q
-  await idbSet(K, [...next, op])
+  const uid = (await supabase?.auth.getSession())?.data.session?.user.id
+  const stamped: Op = { ...op, opId: crypto.randomUUID(), ...(uid && { uid }) }
+  await exclusive(async () => {
+    const q = await read()
+    // profiles collapses to the latest write (of the same account)
+    const next =
+      op.table === 'profiles' ? q.filter((o) => o.table !== 'profiles' || o.uid !== uid) : q
+    await idbSet(K, [...next, stamped])
+  })
   void flush()
 }
+
+const remove = (opId: string | undefined, op: Op) =>
+  exclusive(async () => {
+    const q = await read()
+    const i = q.findIndex((o) => (opId ? o.opId === opId : o === op))
+    if (i >= 0)
+      await idbSet(
+        K,
+        q.filter((_o, j) => j !== i),
+      )
+  })
 
 export async function flush() {
   if (!supabase || flushing || !navigator.onLine) return
@@ -41,9 +67,18 @@ export async function flush() {
   if (!uid) return
   flushing = true
   try {
-    let q = await read()
-    while (q.length) {
-      const [op, ...rest] = q
+    if (!replayed) {
+      // Rows parked as unsendable (e.g. before a migration existed) get one more try per app load.
+      replayed = true
+      const dead = (await idbGet<Op[]>(DEAD)) ?? []
+      if (dead.length) {
+        await idbSet(DEAD, [])
+        await exclusive(async () => idbSet(K, [...(await read()), ...dead]))
+      }
+    }
+    for (;;) {
+      const op = (await read()).find((o) => !o.uid || o.uid === uid)
+      if (!op) break
       const { error, status } = await supabase
         .from(op.table)
         .upsert(
@@ -53,16 +88,10 @@ export async function flush() {
       if (error) {
         // A rejected row (constraint or policy, 4xx) can never succeed: park it so it cannot block
         // every later write. Network and server errors keep the op for the next flush.
-        if (!isRetryable(status)) {
-          await idbSet(DEAD, [...((await idbGet<Op[]>(DEAD)) ?? []), op])
-          q = rest
-          await idbSet(K, q)
-          continue
-        }
-        break
+        if (isRetryable(status)) break
+        await idbSet(DEAD, [...((await idbGet<Op[]>(DEAD)) ?? []), op])
       }
-      q = rest
-      await idbSet(K, q)
+      await remove(op.opId, op)
     }
   } finally {
     flushing = false
