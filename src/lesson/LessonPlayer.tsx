@@ -6,7 +6,8 @@ import SayIt from '../games/sayit/SayIt'
 import SessionChoices from '../games/session/SessionChoices'
 import SentenceGarden from '../games/garden/SentenceGarden'
 import LeafMatch from '../games/leafmatch/LeafMatch'
-import { useProgress } from '../store/progress'
+import { isLessonComplete, useProgress } from '../store/progress'
+import { RANK_TITLE } from '../content/ranks'
 import { useNames } from '../lib/names'
 import { speak, ttsSupported } from '../speech'
 import { IconArrowRight, IconSpeaker } from '../ui/icons'
@@ -18,6 +19,7 @@ type Step =
   | { kind: 'vocab' }
   | { kind: 'segment'; i: number }
   | { kind: 'round'; i: number }
+  | { kind: 'promotion' }
   | { kind: 'end' }
 
 // Session Day (games.md section 7): four parts of one session.
@@ -76,6 +78,8 @@ function Player({ lesson }: { lesson: LessonContent }) {
   const [results, setResults] = useState<GameResultEvent[]>([])
   const exit = () => nav('/')
   const finale = lesson.id === 'c1-l8'
+  // The ceremony plays once: only if the finale was not already complete when this run began.
+  const [firstClear] = useState(() => !isLessonComplete(useProgress.getState().rounds, lesson.id))
 
   if (step.kind === 'story')
     return (
@@ -158,6 +162,29 @@ function Player({ lesson }: { lesson: LessonContent }) {
         </div>
       </main>
     )
+  if (step.kind === 'promotion')
+    return (
+      <main className="lesson-page end promotion">
+        <p className="sub">しょうしん</p>
+        <h1 lang="en">{RANK_TITLE.Junior.en}</h1>
+        <p className="rank-ja">{RANK_TITLE.Junior.ja}に昇進したよ！</p>
+        <ul className="unlocks">
+          <li>温室のデスクが、ほんもののオフィスの部屋になった。</li>
+          <li>次の島リバーベンドへの橋が見えてきた。</li>
+          <li>ボーナスエピソードが届いたよ（準備中、もうすぐ読めるよ）。</li>
+        </ul>
+        <div className="actions">
+          <button
+            type="button"
+            className="primary"
+            onClick={() => setStep({ kind: 'end' })}
+            autoFocus
+          >
+            つづける <IconArrowRight size={20} />
+          </button>
+        </div>
+      </main>
+    )
   if (step.kind === 'round') {
     const round = lesson.rounds[step.i]
     const done = (e: GameResultEvent) => {
@@ -169,7 +196,9 @@ function Player({ lesson }: { lesson: LessonContent }) {
       const more = step.i + 1 < lesson.rounds.length
       setStep(
         !more
-          ? { kind: 'end' }
+          ? finale && firstClear
+            ? { kind: 'promotion' }
+            : { kind: 'end' }
           : finale
             ? { kind: 'segment', i: step.i + 1 }
             : { kind: 'round', i: step.i + 1 },

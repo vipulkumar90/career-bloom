@@ -857,3 +857,52 @@ input:focus-visible {
 .segment {
   text-align: center;
 }
+
+/* promotion ceremony: gold is reserved for this screen (storyline.md) */
+.promotion {
+  text-align: center;
+}
+.promotion h1 {
+  color: var(--g-green);
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  position: relative;
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  border-bottom: 3px solid var(--g-gold);
+  animation: rise 700ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+.promotion .rank-ja {
+  font-weight: 700;
+}
+.promotion .unlocks {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem auto;
+  max-width: 28rem;
+  display: grid;
+  gap: 0.75rem;
+  text-align: left;
+}
+.promotion .unlocks li {
+  padding-left: 1rem;
+  border-left: 3px solid var(--g-gold);
+  animation: rise 600ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+.promotion .unlocks li:nth-child(2) {
+  animation-delay: 250ms;
+}
+.promotion .unlocks li:nth-child(3) {
+  animation-delay: 500ms;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promotion h1,
+  .promotion .unlocks li {
+    animation: none;
+  }
+}
