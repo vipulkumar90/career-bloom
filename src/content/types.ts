@@ -10,6 +10,7 @@ export interface Vocab {
 export type Speaker = 'rowan' | 'companion' | 'player' | 'client' | 'narrator'
 export interface DialogueLine {
   who: Speaker
+  name?: string // shown instead of the generic speaker label, e.g. 'Ripple' or 'Tansy' on a client line
   en: string // may contain {{player}} {{companion}} {{town}} {{office}}
   ja?: string
 }
@@ -78,7 +79,16 @@ export interface SentenceGardenContent {
   items: SentenceGardenItem[]
 }
 
-export type SkillTag = 'rapport' | 'active-listening' | 'open-question' | 'empathy'
+export type SkillTag =
+  | 'rapport'
+  | 'active-listening'
+  | 'open-question'
+  | 'empathy'
+  | 'self-understanding' // Ch2: interests and strengths
+  | 'life-roles' // Ch3
+  | 'work-understanding' // Ch4: job information, trying things
+  | 'decision-support' // Ch5: values, options, goals
+  | 'action-support' // Ch6: action, chance, follow-up
 export interface SessionChoice {
   id: string
   text: string
@@ -117,6 +127,27 @@ export interface LessonMeta {
   topicJa: string // short line for the today card
   bubbleJa: string // companion line on the home map
   games: GameId[] // one entry per round, in order
+}
+
+export interface BonusEpisode {
+  id: string
+  title: string
+  titleJa: string
+  /** Lesson that must be complete before the episode opens (storyline.md reward rung rule). */
+  availableAfter: string
+  lines: DialogueLine[]
+}
+
+export interface Chapter {
+  n: 1 | 2 | 3 | 4 | 5 | 6
+  island: string
+  /** Goal line of each Session Day part: words, speaking, session, notes. */
+  segmentGoals: [string, string, string, string]
+  /** Lines on the promotion screen: what changed after this chapter's finale. */
+  unlocks: string[]
+  /** The 8 lessons in order; the last one is Session Day. */
+  lessons: LessonContent[]
+  bonus: BonusEpisode[]
 }
 
 export interface LessonContent extends LessonMeta {

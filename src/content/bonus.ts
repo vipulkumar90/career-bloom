@@ -1,13 +1,9 @@
-import type { DialogueLine } from './types'
-
-export interface BonusEpisode {
-  id: string
-  title: string
-  titleJa: string
-  /** Lesson that must be complete before the episode opens (storyline.md reward rung rule). */
-  availableAfter: string
-  lines: DialogueLine[]
-}
+import type { BonusEpisode } from './types'
+import { chapter2 } from './ch2'
+import { chapter3 } from './ch3'
+import { chapter4 } from './ch4'
+import { chapter5 } from './ch5'
+import { chapter6 } from './ch6'
 
 export const BONUS_EPISODES: BonusEpisode[] = [
   {
@@ -131,6 +127,7 @@ export const BONUS_EPISODES: BonusEpisode[] = [
       },
     ],
   },
+  ...[chapter2, chapter3, chapter4, chapter5, chapter6].flatMap((c) => c.bonus),
 ]
 
 export const getBonus = (id: string) => BONUS_EPISODES.find((e) => e.id === id)

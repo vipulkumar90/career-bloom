@@ -17,7 +17,7 @@ export function Dialogue({ lines }: { lines: DialogueLine[] }) {
     <ol className="dialogue">
       {lines.map((l, i) => (
         <li key={i} className={`line ${l.who}`}>
-          {who(l.who) && <span className="who">{who(l.who)}</span>}
+          {(l.name ?? who(l.who)) && <span className="who">{l.name ?? who(l.who)}</span>}
           <span className="en" lang="en">
             {fill(l.en)}
           </span>

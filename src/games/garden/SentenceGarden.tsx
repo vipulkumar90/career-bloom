@@ -41,7 +41,24 @@ interface ItemResult {
   firstWrong?: string
   revealed: boolean
 }
-const KEEP_CASE = new Set(['I', 'Gearwell', 'Clover', 'Bramble', 'Rowan', 'Japan'])
+const KEEP_CASE = new Set([
+  'I',
+  "I'm",
+  "I've",
+  "I'll",
+  "I'd",
+  'Gearwell',
+  'Clover',
+  'Bramble',
+  'Rowan',
+  'Japan',
+  'Ripple',
+  'Wren',
+  'Marlo',
+  'Kibi',
+  'Hazel',
+  'Tansy',
+])
 const shuffle = <T,>(a: T[]) => {
   const r = [...a]
   for (let i = r.length - 1; i > 0; i--) {

@@ -23,12 +23,22 @@ const SKILL_JA: Record<SkillTag, string> = {
   'active-listening': '傾聴',
   'open-question': 'オープンクエスチョン',
   empathy: '共感',
+  'self-understanding': '自己理解の支援',
+  'life-roles': 'ライフロール',
+  'work-understanding': '仕事理解の支援',
+  'decision-support': '意思決定の支援',
+  'action-support': '行動の支援',
 }
 const H1_JA: Record<SkillTag, string> = {
   rapport: 'まずは、安心してもらえる言い方を選ぼう。',
   'active-listening': 'まず相手の話を受けとめて、続きをうながそう。',
   'open-question': 'What や How で始まる質問はどれかな？',
   empathy: 'まず気持ちを言葉にしてあげよう。',
+  'self-understanding': '好きなことや得意なことに、相手が自分で気づける言い方はどれかな？',
+  'life-roles': '仕事だけじゃなく、いろいろな役割に目を向けてみよう。',
+  'work-understanding': '仕事のことをいっしょに調べたり、試したりする言い方はどれかな？',
+  'decision-support': '決めるのは相手。大切なことや選択肢を整理する言い方を選ぼう。',
+  'action-support': '小さな次の一歩につながる言い方はどれかな？',
 }
 const POINTS = { best: 3, good: 1, poor: 0 } as const
 const shuffle = <T,>(a: T[]) => {

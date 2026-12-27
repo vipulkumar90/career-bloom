@@ -1,7 +1,7 @@
 // progression.md sections 1, 2 and 4: XP, level and the weekly goal, derived from the local result log.
 // Review XP (watering) is not built yet, so it is not counted here.
 import type { LoggedResult } from '../store/progress'
-import { LESSONS } from '../content/lessons'
+import { isFinale, LESSONS } from '../content/lessons'
 
 const JST = 9 * 3600_000
 const FOUR_H = 4 * 3600_000
@@ -71,7 +71,7 @@ export function computeXp(log: LoggedResult[], sessions: WaterSessionLike[] = []
     const meta = LESSONS.find((l) => l.id === e.lessonId)
     if (meta && !lessonDone && set.size >= meta.games.length) {
       completed.add(e.lessonId)
-      xp += e.lessonId === LESSONS[LESSONS.length - 1].id ? 100 : 50
+      xp += isFinale(e.lessonId) ? 100 : 50
     }
   }
   // Watering: +3 per right card, +1 per missed, capped at 40 XP per study day; a session of 5+ cards is an activity.

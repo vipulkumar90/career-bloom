@@ -1,35 +1,49 @@
 import { describe, expect, it } from 'vitest'
-import { LESSONS, getLesson } from './index'
+import { CHAPTERS, LESSONS } from './index'
 import { EXPLAIN_JA } from './grammar'
 import { bestMatch, matchScore } from '../games/sayit/match'
 import type { LessonContent } from './types'
 
 // Counts come from lessons.md "Item counts per lesson per game".
-const ROUNDS = {
-  'c1-l1': 2,
-  'c1-l2': 2,
-  'c1-l3': 3,
-  'c1-l4': 2,
-  'c1-l5': 2,
-  'c1-l6': 3,
-  'c1-l7': 3,
-  'c1-l8': 4,
-} as const
-const SKILLS_BY_LESSON: Record<string, string[]> = {
-  'c1-l3': ['rapport'],
-  'c1-l4': ['rapport', 'active-listening'],
-  'c1-l5': ['rapport', 'active-listening', 'open-question'],
-  'c1-l7': ['rapport', 'active-listening', 'open-question', 'empathy'],
-  'c1-l8': ['rapport', 'active-listening', 'open-question', 'empathy'],
+const CH1_ROUNDS = [2, 2, 3, 2, 2, 3, 3, 4]
+const BASE = ['rapport', 'active-listening', 'open-question', 'empathy'] as const
+const CH1_SKILLS: Record<string, readonly string[]> = {
+  'c1-l3': BASE.slice(0, 1),
+  'c1-l4': BASE.slice(0, 2),
+  'c1-l5': BASE.slice(0, 3),
+  'c1-l7': BASE,
+  'c1-l8': BASE,
 }
+// Skill added by each later chapter; a lesson may score the base skills and any skill up to its chapter.
+const ADDED = [
+  'self-understanding',
+  'life-roles',
+  'work-understanding',
+  'decision-support',
+  'action-support',
+]
+const FINALE = ['leaf-match', 'say-it', 'session-choices', 'sentence-garden']
 
-describe('lesson metadata', () => {
-  it('has the 8 Chapter 1 lessons in order with the planned round counts', () => {
-    expect(LESSONS.map((l) => l.id)).toEqual(Object.keys(ROUNDS))
-    for (const l of LESSONS) expect(l.games).toHaveLength(ROUNDS[l.id as keyof typeof ROUNDS])
+describe('chapters', () => {
+  it('have 8 lessons in order and end with a four-game Session Day', () => {
+    for (const c of CHAPTERS) {
+      expect(c.lessons.map((l) => l.id)).toEqual(
+        Array.from({ length: 8 }, (_, i) => `c${c.n}-l${i + 1}`),
+      )
+      expect(c.lessons[7].games).toEqual(FINALE)
+      for (const l of c.lessons) expect(l.rounds.length, l.id).toBeGreaterThanOrEqual(2)
+      expect(c.segmentGoals.every(Boolean)).toBe(true)
+      expect(c.unlocks.length).toBeGreaterThan(0)
+    }
+    expect(CHAPTERS[0].lessons.map((l) => l.games.length)).toEqual(CH1_ROUNDS)
   })
-  it('c1-l8 plays all four games in the finale order', () => {
-    expect(LESSONS[7].games).toEqual(['leaf-match', 'say-it', 'session-choices', 'sentence-garden'])
+  it('give one vocab id the same meaning everywhere', () => {
+    const seen = new Map<string, string>()
+    for (const l of LESSONS)
+      for (const v of l.vocab) {
+        expect(seen.get(v.id) ?? v.en, `${l.id} ${v.id}`).toBe(v.en)
+        seen.set(v.id, v.en)
+      }
   })
 })
 
@@ -39,22 +53,17 @@ const itemIds = (l: LessonContent) =>
     if (r.gameId === 'session-choices') return r.turns.map((t) => t.id)
     return r.items.map((i) => i.id)
   })
-const allVocab = new Set(
-  LESSONS.map((m) => getLesson(m.id)).flatMap((l) => l?.vocab.map((v) => v.id) ?? []),
-)
+const allVocab = new Set(LESSONS.flatMap((l) => l.vocab.map((v) => v.id)))
 
 describe('written lesson content', () => {
-  const written = LESSONS.map((l) => getLesson(l.id)).filter((l): l is LessonContent => !!l)
-  it('all 8 lessons are written', () => expect(written).toHaveLength(8))
-
-  for (const l of written) {
+  for (const l of LESSONS) {
     describe(l.id, () => {
-      const meta = LESSONS.find((m) => m.id === l.id)!
+      const chapter = Number(l.id[1])
       const own = new Set(l.vocab.map((v) => v.id))
 
       it('matches its metadata and round order', () => {
-        expect(l.titleEn).toBe(meta.titleEn)
-        expect(l.rounds.map((r) => r.gameId)).toEqual(meta.games)
+        expect(l.rounds.map((r) => r.gameId)).toEqual(l.games)
+        for (const r of l.rounds) expect(r.lessonId).toBe(l.id)
       })
       it('vocab ids are v-lemma and unique', () => {
         expect(own.size).toBe(l.vocab.length)
@@ -74,7 +83,7 @@ describe('written lesson content', () => {
               for (const v of i.vocabIds ?? []) expect(allVocab, `${i.id} -> ${v}`).toContain(v)
         }
       })
-      it('say-it targets are scoreable and 2-12 words', () => {
+      it('say-it targets are scoreable and 2-16 words', () => {
         for (const r of l.rounds) {
           if (r.gameId !== 'say-it') continue
           expect(r.items.length).toBeGreaterThanOrEqual(3)
@@ -89,7 +98,7 @@ describe('written lesson content', () => {
               .trim()
               .split(/\s+/).length
             expect(words).toBeGreaterThanOrEqual(2)
-            expect(words).toBeLessThanOrEqual(12)
+            expect(words).toBeLessThanOrEqual(chapter === 1 ? 12 : 16)
             expect(i.ja.length).toBeGreaterThan(0)
           }
         }
@@ -129,7 +138,12 @@ describe('written lesson content', () => {
       it('session-choices turns have one best, a poor option, and skills inside the ladder scope', () => {
         for (const r of l.rounds) {
           if (r.gameId !== 'session-choices') continue
-          expect(r.scoredSkills).toEqual(SKILLS_BY_LESSON[l.id])
+          if (chapter === 1) expect(r.scoredSkills).toEqual(CH1_SKILLS[l.id])
+          else {
+            const allowed: string[] = [...BASE, ...ADDED.slice(0, chapter - 1)]
+            for (const k of r.scoredSkills) expect(allowed).toContain(k)
+            expect(r.scoredSkills).toContain(ADDED[chapter - 2])
+          }
           expect(r.turns.length).toBeGreaterThanOrEqual(3)
           for (const t of r.turns) {
             expect(

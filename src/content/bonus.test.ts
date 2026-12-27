@@ -8,7 +8,8 @@ const TOKENS = ['player', 'companion', 'town', 'office']
 describe('bonus episodes', () => {
   it('has unique ids and real rung lessons', () => {
     expect(new Set(BONUS_EPISODES.map((e) => e.id)).size).toBe(BONUS_EPISODES.length)
-    for (const e of BONUS_EPISODES) expect(LESSONS.some((l) => l.id === e.availableAfter)).toBe(true)
+    for (const e of BONUS_EPISODES)
+      expect(LESSONS.some((l) => l.id === e.availableAfter)).toBe(true)
   })
   it('has 6-12 well-shaped lines with only known tokens', () => {
     for (const e of BONUS_EPISODES) {
