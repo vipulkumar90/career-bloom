@@ -102,7 +102,11 @@ export default function Profile() {
         <span role="status"> {saved && t('profile.saved')}</span>
       </form>
       <p>
-        <button type="button" className="ghost" onClick={() => void getSupabase().then((s) => s?.auth.signOut())}>
+        <button
+          type="button"
+          className="ghost"
+          onClick={() => void getSupabase().then((s) => s?.auth.signOut({ scope: 'local' }))}
+        >
           {t('profile.signOut')}
         </button>
       </p>

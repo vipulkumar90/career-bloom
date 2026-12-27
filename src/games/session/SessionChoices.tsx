@@ -13,7 +13,7 @@ interface Props {
   content: SessionChoicesContent
   onDone: (e: GameResultEvent) => void
   onExit: () => void
-  /** Called with the finished attempt when the player retries, so it is not lost. */
+  /** Called once per finished attempt, as soon as its score shows, so closing the app cannot lose it. */
   onAttempt?: (e: GameResultEvent) => void
   /** Practice-mistakes replay: unscored, emits no event. */
   practice?: boolean
@@ -139,7 +139,7 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
           (100 * idxs.reduce((s, [, i]) => s + (records[i]?.points ?? 0), 0)) / (3 * idxs.length),
         )
     }
-    setDone({
+    const result: GameResultEvent = {
       gameId: 'session-choices',
       lessonId: content.lessonId,
       score,
@@ -147,7 +147,9 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
       durationMs: elapsed(),
       mistakes,
       meta: { hintsUsed: hints, skillScores },
-    })
+    }
+    setDone(result)
+    if (!practice) onAttempt?.(result)
   }
 
   const advance = () => {
@@ -192,10 +194,7 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
           mistakes={done.mistakes}
           companionName={names.companion}
           onContinue={() => onDone(done)}
-          onRetry={() => {
-            if (!practice) onAttempt?.(done)
-            restart()
-          }}
+          onRetry={restart}
           onPractice={
             practice
               ? undefined

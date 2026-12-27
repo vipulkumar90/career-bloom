@@ -11,11 +11,21 @@ import {
   speak,
   speechSupported,
   ttsSupported,
+  stopSpeaking,
   abortListening,
+  stopListening,
   type ListenError,
 } from '../../speech'
 import { useNames } from '../../lib/names'
-import { Plant, IconKeyboard, IconMic, IconSlow, IconSpeaker, IconCheck } from '../../ui/icons'
+import {
+  Plant,
+  IconKeyboard,
+  IconMic,
+  IconSlow,
+  IconSpeaker,
+  IconCheck,
+  IconArrowRight,
+} from '../../ui/icons'
 
 type Mode = 'speech' | 'typed' | 'self'
 const SELF = { good: 80, ok: 60, hard: 40 } as const
@@ -34,7 +44,7 @@ interface Props {
   content: SayItContent
   onDone: (e: GameResultEvent) => void
   onExit: () => void
-  /** Called with the finished attempt when the player retries, so it is not lost. */
+  /** Called once per finished attempt, as soon as its score shows, so closing the app cannot lose it. */
   onAttempt?: (e: GameResultEvent) => void
   /** Practice-mistakes replay: unscored, emits no event. */
   practice?: boolean
@@ -55,11 +65,12 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
   const [msg, setMsg] = useState('')
   const [attempts, setAttempts] = useState(0)
   const [last, setLast] = useState<(MatchResult & { heard: string }) | null>(null)
-  const [best, setBest] = useState<{ score: number; heard: string }[]>([])
+  const [best, setBest] = useState<({ score: number; heard: string } | undefined)[]>([]) // no entry = skipped
   const [inputModes, setInputModes] = useState<Set<Mode>>(new Set())
   const [hints, setHints] = useState(0)
   const [done, setDone] = useState<GameResultEvent | null>(null)
   const nulls = useRef(0)
+  const turn = useRef(0) // bumped on leaving an item, so a late recognition is ignored
   const [elapsed, resetTimer] = useActiveTimer(paused || !!done)
   const [replay, setReplay] = useState<SayItContent | null>(null)
 
@@ -70,11 +81,19 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
     [item],
   )
   const shown = item ? fill(item.text) : ''
-  const finishedItem = best.length > idx
+  const finishedItem = !!best[idx]
+
+  const stopAudio = () => {
+    turn.current += 1
+    abortListening()
+    stopSpeaking()
+    setBusy('idle')
+    setInterim('')
+  }
 
   const restart = () => {
     resetTimer()
-    abortListening()
+    stopAudio()
     setIdx(0)
     setBest([])
     setAttempts(0)
@@ -118,17 +137,21 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
   }
 
   const startMic = async () => {
+    if (busy === 'listening') return stopListening()
     if (busy !== 'idle') return
     localStorage.setItem(PREF, 'granted-once')
     setAskMic(false)
     setMsg('')
     setInterim('')
     setBusy('listening')
+    const mine = turn.current
     try {
-      const alts = await listen(setInterim)
+      const alts = await listen((t) => mine === turn.current && setInterim(t))
+      if (mine !== turn.current) return
       setBusy('thinking')
       submit(alts, 'speech')
     } catch (e) {
+      if (mine !== turn.current) return
       const code = (e as Error).message as ListenError
       if (code === 'aborted') return
       if (code === 'not-allowed' || code === 'no-mic' || code === 'network') setMode('typed')
@@ -136,8 +159,10 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
       setMsg(ERR_JA[code] ?? ERR_JA.other!)
       if (code === 'no-speech') nulls.current += 1
     } finally {
-      setBusy('idle')
-      setInterim('')
+      if (mine === turn.current) {
+        setBusy('idle')
+        setInterim('')
+      }
     }
   }
 
@@ -153,6 +178,7 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
   }
 
   const next = () => {
+    stopAudio()
     if (idx + 1 < items.length) {
       setIdx(idx + 1)
       setAttempts(0)
@@ -180,8 +206,9 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
     const score = Math.round(
       items.reduce((s, _it, i) => s + (best[i]?.score ?? 0), 0) / items.length,
     )
-    const m = inputModes.size === 1 ? [...inputModes][0] : 'mixed'
-    setDone({
+    // Everything skipped: no input mode to report.
+    const m = inputModes.size > 1 ? 'mixed' : [...inputModes][0]
+    const result: GameResultEvent = {
       gameId: 'say-it',
       lessonId: content.lessonId,
       score,
@@ -189,10 +216,12 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
       durationMs: elapsed(),
       mistakes,
       meta: {
-        inputMode: m === 'self' ? 'self-rated' : (m as 'speech' | 'typed' | 'mixed'),
+        inputMode: m === 'self' ? 'self-rated' : m,
         hintsUsed: hints,
       },
-    })
+    }
+    setDone(result)
+    if (!practice) onAttempt?.(result)
   }
 
   if (replay)
@@ -206,10 +235,7 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
           mistakes={done.mistakes}
           companionName={names.companion}
           onContinue={() => onDone(done)}
-          onRetry={() => {
-            if (!practice) onAttempt?.(done)
-            restart()
-          }}
+          onRetry={restart}
           onPractice={
             practice
               ? undefined
@@ -220,9 +246,10 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
       </div>
     )
 
-  const stars = best
-    .slice(0, idx + (finishedItem ? 1 : 0))
-    .map((b) => (b.score >= 90 ? 3 : b.score >= 70 ? 2 : 1) as 1 | 2 | 3)
+  const stars = items.slice(0, idx + (finishedItem ? 1 : 0)).map((_it, i) => {
+    const b = best[i]
+    return !b ? 0 : b.score >= 90 ? 3 : b.score >= 70 ? 2 : 1
+  })
   const mood =
     busy === 'listening'
       ? 'listening'
@@ -416,6 +443,11 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
                   {mode !== 'self' && (
                     <button type="button" className="link" onClick={() => setMode('self')}>
                       <IconCheck size={16} /> 聞いて自分で評価
+                    </button>
+                  )}
+                  {!finishedItem && (
+                    <button type="button" className="link" onClick={next}>
+                      <IconArrowRight size={16} /> 今回はとばす
                     </button>
                   )}
                 </div>

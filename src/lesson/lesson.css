@@ -211,6 +211,10 @@ input:focus-visible {
 .seed.done.s3 {
   background: var(--g-gold);
 }
+.seed.done.s0 {
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--g-ink) 50%, transparent);
+}
 .counter {
   font-variant-numeric: tabular-nums;
   color: var(--g-muted);
@@ -635,6 +639,24 @@ input:focus-visible {
 .word.again {
   border-style: dashed;
   border-color: var(--g-blue);
+}
+.tile,
+.word {
+  white-space: nowrap;
+}
+.tile.placed:disabled {
+  color: var(--g-ink);
+  opacity: 1;
+  cursor: default;
+}
+.word.half {
+  background: color-mix(in srgb, var(--g-gold) 22%, white);
+}
+.tile.next,
+.word.next,
+.chip.next {
+  outline: 3px solid var(--g-gold);
+  outline-offset: 2px;
 }
 .punct {
   font-size: 1.4rem;

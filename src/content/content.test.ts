@@ -118,6 +118,10 @@ describe('written lesson content', () => {
               expect(words[i.errorIndex].replace(/[.?!,]/g, ''), i.id).not.toBe(i.correction)
             }
             if (i.mode === 'gap') expect(i.options, i.id).toContain(i.answer)
+            if (i.mode !== 'order') {
+              const options = i.mode === 'gap' ? i.options : i.fixOptions
+              expect(new Set(options).size, i.id).toBe(options.length)
+            }
             expect(EXPLAIN_JA[i.grammarTag], `${i.id} grammarTag`).toBeTruthy()
           }
         }

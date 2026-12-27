@@ -67,6 +67,22 @@ export function mergeRound(
   }
 }
 
+/** Combine two bests of the same round (this device and the server): the better value wins. */
+const mergeBest = (p: RoundBest | undefined, r: RoundBest): RoundBest =>
+  !p
+    ? r
+    : {
+        ...p,
+        bestLeaves: Math.max(p.bestLeaves, r.bestLeaves),
+        bestScore: Math.max(p.bestScore, r.bestScore),
+        bestSpeechScore:
+          p.bestSpeechScore === null
+            ? r.bestSpeechScore
+            : Math.max(p.bestSpeechScore, r.bestSpeechScore ?? 0),
+        plays: Math.max(p.plays, r.plays),
+        firstTryClean: p.firstTryClean || r.firstTryClean,
+      }
+
 const toRow = (r: RoundBest) => ({
   lesson_id: r.lessonId,
   round_index: r.roundIndex,
@@ -115,29 +131,24 @@ export const useProgress = create<State>()(
         set((s) => {
           const have = new Set(s.log.map((l) => l.id))
           const add = rows.filter((r) => !have.has(r.id))
-          return add.length
-            ? { log: [...s.log, ...add].sort((a, b) => a.at.localeCompare(b.at)) }
-            : s
+          if (!add.length) return s
+          const log = [...s.log, ...add].sort((a, b) => a.at.localeCompare(b.at))
+          // The log alone must be enough to unlock lessons on a new device.
+          const fromLog: Record<string, RoundBest> = {}
+          for (const l of log) {
+            const k = key(l.lessonId, l.roundIndex)
+            fromLog[k] = mergeRound(fromLog[k], l, l.roundIndex, l.at)
+          }
+          const rounds = { ...s.rounds }
+          for (const [k, r] of Object.entries(fromLog)) rounds[k] = mergeBest(rounds[k], r)
+          return { log, rounds }
         }),
       adoptRemote: (rows) =>
         set((s) => {
           const next = { ...s.rounds }
           for (const r of rows) {
             const k = key(r.lessonId, r.roundIndex)
-            const p = next[k]
-            next[k] = p
-              ? {
-                  ...p,
-                  bestLeaves: Math.max(p.bestLeaves, r.bestLeaves),
-                  bestScore: Math.max(p.bestScore, r.bestScore),
-                  bestSpeechScore:
-                    p.bestSpeechScore === null
-                      ? r.bestSpeechScore
-                      : Math.max(p.bestSpeechScore, r.bestSpeechScore ?? 0),
-                  plays: Math.max(p.plays, r.plays),
-                  firstTryClean: p.firstTryClean || r.firstTryClean,
-                }
-              : r
+            next[k] = mergeBest(next[k], r)
           }
           return { rounds: next }
         }),

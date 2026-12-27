@@ -2,13 +2,18 @@ import { useState } from 'react'
 import { getSupabase } from '../supabase'
 import { useT } from '../i18n'
 
+// Read at load time: the Supabase SDK clears the hash. An expired or used link lands here.
+const badLink = /[#&]error(_code)?=/.test(location.hash)
+
 export default function Login() {
   const t = useT()
   const [email, setEmail] = useState('')
-  const [msg, setMsg] = useState('')
+  const [msg, setMsg] = useState(() => (badLink ? t('login.expired') : ''))
+  const [sending, setSending] = useState(false)
 
   async function send(e: React.FormEvent) {
     e.preventDefault()
+    setSending(true)
     try {
       const supabase = await getSupabase()
       if (!supabase) return setMsg(t('login.error'))
@@ -19,6 +24,8 @@ export default function Login() {
       setMsg(error ? t('login.error') : t('login.sent'))
     } catch {
       setMsg(t('login.error'))
+    } finally {
+      setSending(false)
     }
   }
 
@@ -37,7 +44,7 @@ export default function Login() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button type="submit" disabled={!email}>
+        <button type="submit" disabled={!email || sending}>
           {t('login.send')}
         </button>
       </form>

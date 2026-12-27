@@ -53,6 +53,9 @@ export function abortListening() {
   active = null
 }
 
+/** End the recording now and use what was heard so far (abort throws it away). */
+export const stopListening = () => active?.stop()
+
 /** One utterance. Resolves with up to 3 alternatives (best first). `onInterim` shows live text only. */
 export function listen(onInterim?: (text: string) => void): Promise<string[]> {
   return new Promise((resolve, reject) => {

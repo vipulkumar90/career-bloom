@@ -1,4 +1,5 @@
 import { idbGet, idbSet, key } from '../lib/idb'
+import { storedSession } from '../auth/stored'
 import { getSupabase, supabaseConfigured } from '../supabase'
 
 // Offline-first write queue. Profile rows are keyed by user_id, so a repeat upsert is safe
@@ -37,8 +38,7 @@ const exclusive = <T>(fn: () => Promise<T>): Promise<T> => {
 const read = async (): Promise<Op[]> => (await idbGet<Op[]>(K)) ?? []
 
 export async function enqueue(op: Op) {
-  const supabase = await getSupabase()
-  const uid = (await supabase?.auth.getSession())?.data.session?.user.id
+  const uid = storedSession()?.user.id
   const stamped: Op = { ...op, opId: crypto.randomUUID(), ...(uid && { uid }) }
   await exclusive(async () => {
     const q = await read()

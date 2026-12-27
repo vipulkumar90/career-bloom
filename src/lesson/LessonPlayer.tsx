@@ -115,7 +115,7 @@ function Player({ lesson }: { lesson: LessonContent }) {
           ステップ {step.i + 1}/4: {SEGMENTS[step.i].ja}
         </h1>
         <p>{SEGMENTS[step.i].goal}</p>
-        <p className="sub">途中で休憩できます（進み具合は保存されます）</p>
+        <p className="sub">終わったステップの結果は保存されるよ。</p>
         <div className="actions">
           <button
             type="button"
@@ -157,16 +157,13 @@ function Player({ lesson }: { lesson: LessonContent }) {
     const round = lesson.rounds[step.i]
     const tag = (e: GameResultEvent) =>
       finale ? { ...e, meta: { ...e.meta, finaleSegment: (step.i + 1) as 1 | 2 | 3 | 4 } } : e
-    // A retry from the results screen logs its own event so the earlier attempt is not lost.
+    // Every attempt is saved when its score shows; つぎへ only moves on.
     const attempt = (e: GameResultEvent) => {
       const ev = tag(e)
       record(ev, step.i)
       setResults((r) => [...r, { ...ev, roundIndex: step.i }])
     }
-    const done = (e: GameResultEvent) => {
-      const ev = tag(e)
-      record(ev, step.i)
-      setResults((r) => [...r, { ...ev, roundIndex: step.i }])
+    const done = () => {
       const more = step.i + 1 < lesson.rounds.length
       setStep(
         !more

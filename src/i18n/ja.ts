@@ -7,6 +7,7 @@ export const ja = {
     send: 'リンクを送る',
     sent: 'メールを送ったよ。届いたリンクを開いてね。',
     error: 'うまくいかなかった。もう一度やってみてね。',
+    expired: 'このリンクはもう使えないみたい。新しいリンクを送ってね。',
   },
   onboarding: {
     title: 'はじめに、名前を決めよう',
@@ -45,6 +46,9 @@ export const ja = {
     goalNote: '変えると、次の週から使うよ。',
     days: '{{n}}日',
   },
+  loading: 'よみこみ中…',
+  profileError: 'データを読み込めなかったよ。ネットのつながりを確認してね。',
+  retry: 'もう一度ためす',
   offline: 'オフラインだよ。つながったら自動で保存するね。',
 }
 export type Dict = typeof ja

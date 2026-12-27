@@ -2,6 +2,7 @@ import { BrowserRouter, NavLink, Route, Routes, useLocation } from 'react-router
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useSession } from './auth/useSession'
 import { useT } from './i18n'
+import { reloadStores } from './store/account'
 import { useProfile } from './store/profile'
 import MedalToast from './screens/MedalToast'
 import Home from './screens/Home'
@@ -80,11 +81,18 @@ function Shell() {
 }
 
 export default function App() {
-  const { session, ready } = useSession()
-  const hydrated = useProfile.persist.hasHydrated()
+  const t = useT()
+  const { session, ready, profile } = useSession()
+  // Stays true: re-reading the stores later must not take the current screen away.
+  const [hydrated, setHydrated] = useState(() => useProfile.persist.hasHydrated())
   const onboarded = useProfile((s) => s.onboarded)
-  const [, force] = useState(0)
-  useEffect(() => useProfile.persist.onFinishHydration(() => force((n) => n + 1)), [])
+  useEffect(() => useProfile.persist.onFinishHydration(() => setHydrated(true)), [])
+  // Another window (Chrome tab next to the installed app) may have saved newer progress.
+  useEffect(() => {
+    const onVis = () => !document.hidden && void reloadStores()
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [])
 
   const preview = import.meta.env.DEV && new URLSearchParams(location.search).has('preview')
   if (preview)
@@ -93,8 +101,23 @@ export default function App() {
         <Shell />
       </BrowserRouter>
     )
-  if (!ready || !hydrated) return null
+  const loading = (
+    <main className="narrow">
+      <p role="status">{t('loading')}</p>
+    </main>
+  )
+  if (!ready || !hydrated) return loading
   if (!session) return <Login />
+  if (!onboarded && profile === 'unknown') return loading
+  if (!onboarded && profile === 'error')
+    return (
+      <main className="narrow">
+        <p role="alert">{t('profileError')}</p>
+        <button type="button" onClick={() => location.reload()}>
+          {t('retry')}
+        </button>
+      </main>
+    )
   if (!onboarded) return <Onboarding />
   return (
     <BrowserRouter>

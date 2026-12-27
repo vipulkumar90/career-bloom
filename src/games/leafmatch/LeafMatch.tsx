@@ -13,7 +13,7 @@ interface Props {
   content: LeafMatchContent
   onDone: (e: GameResultEvent) => void
   onExit: () => void
-  /** Called with the finished attempt when the player retries, so it is not lost. */
+  /** Called once per finished attempt, as soon as its score shows, so closing the app cannot lose it. */
   onAttempt?: (e: GameResultEvent) => void
   /** Practice-mistakes replay: unscored, emits no event. */
   practice?: boolean
@@ -73,7 +73,7 @@ export default function LeafMatch({ content, onDone, onExit, onAttempt, practice
 
   const finish = (mm: number, miss: Record<string, GameMistake>) => {
     const score = leafMatchScore(pairs.length, mm, hintsH2)
-    setDone({
+    const result: GameResultEvent = {
       gameId: 'leaf-match',
       lessonId: content.lessonId,
       score,
@@ -81,7 +81,9 @@ export default function LeafMatch({ content, onDone, onExit, onAttempt, practice
       durationMs: elapsed(),
       mistakes: Object.values(miss),
       meta: { hintsUsed: hints },
-    })
+    }
+    setDone(result)
+    if (!practice) onAttempt?.(result)
   }
 
   const pick = (side: 'en' | 'ja', id: string) => {
@@ -138,10 +140,7 @@ export default function LeafMatch({ content, onDone, onExit, onAttempt, practice
           mistakes={done.mistakes}
           companionName={names.companion}
           onContinue={() => onDone(done)}
-          onRetry={() => {
-            if (!practice) onAttempt?.(done)
-            restart()
-          }}
+          onRetry={restart}
           onPractice={
             practice
               ? undefined
