@@ -1,0 +1,413 @@
+import type { LessonContent } from '../types'
+
+export const c5l7: LessonContent = {
+  id: 'c5-l7',
+  titleEn: 'Goal Steps',
+  titleJa: '目標への一歩',
+  topicJa: '小さくて、はっきりした目標',
+  bubbleJa: 'タンジーの目標、「木曜日までに偉大になる」だって。',
+  games: ['leaf-match', 'sentence-garden', 'session-choices'],
+  intro: [
+    {
+      who: 'narrator',
+      en: 'The office stairs have a hundred and twelve steps. Tansy is sitting on the first one, writing her goals.',
+      ja: '相談室へ続く階段は百十二段。タンジーは一段目にすわって、目標を書いている。',
+    },
+    {
+      who: 'client',
+      name: 'Tansy',
+      en: '"Goal: be a great consultant by Thursday."',
+      ja: '「目標。木曜日までに、偉大なコンサルタントになる」',
+    },
+    { who: 'companion', en: 'Today is Wednesday.', ja: '今日は水曜日だよ。' },
+    {
+      who: 'client',
+      name: 'Tansy',
+      en: 'I know! I should hurry!',
+      ja: '知ってます！ 急がないと！',
+    },
+    {
+      who: 'player',
+      en: 'It has a date, and that\'s good. But how will you check it? What does "great" look like?',
+      ja: '日付があるのはいいね。でも、どうやって確かめる？ 「偉大」って、どんな姿？',
+    },
+    { who: 'client', name: 'Tansy', en: 'Um… taller?', ja: 'えっと…背が高い？' },
+    {
+      who: 'companion',
+      en: 'My goal was "understand all humans by lunch". I had to change it.',
+      ja: 'ぼくの目標は「お昼までに人間を全部理解する」だったよ。変えるしかなかった。',
+    },
+    {
+      who: 'player',
+      en: "A good goal is like one stair. It's small, it's clear, and it has a date. You can put your foot on it.",
+      ja: 'いい目標は、階段の一段みたいなもの。小さくて、はっきりしていて、日付がある。だから足をのせられるの。',
+    },
+    {
+      who: 'client',
+      name: 'Tansy',
+      en: 'Then… "I plan to ask one open question by tomorrow evening."',
+      ja: 'じゃあ…「明日の夕方までに、開かれた質問を一つする」にします。',
+    },
+    {
+      who: 'player',
+      en: "That's specific. How does it feel?",
+      ja: '具体的だね。どんな感じがする？',
+    },
+    {
+      who: 'client',
+      name: 'Tansy',
+      en: 'Small. But my stomach stopped jumping.',
+      ja: '小さいです。でも、おなかがどきどきしなくなりました。',
+    },
+    {
+      who: 'narrator',
+      en: 'Someone is coming up the stairs and counting. "A hundred and ten, a hundred and eleven…" It is Bramble. He isn\'t wearing the hat.',
+      ja: 'だれかが数えながら階段をのぼってくる。「百十、百十一…」。ブランブルだ。帽子はかぶっていない。',
+    },
+  ],
+  vocab: [
+    { id: 'v-goal', en: 'goal', ja: '目標' },
+    { id: 'v-specific', en: 'specific', ja: '具体的な' },
+    { id: 'v-clear', en: 'clear', ja: 'はっきりした・明確な' },
+    { id: 'v-write-down', en: 'write down', ja: '書きとめる' },
+    { id: 'v-achieve', en: 'achieve', ja: '達成する' },
+    { id: 'v-begin', en: 'begin', ja: '始める・始まる' },
+    { id: 'v-date', en: 'date', ja: '日付' },
+    { id: 'v-soon', en: 'soon', ja: '近いうちに・すぐに' },
+    { id: 'v-tomorrow', en: 'tomorrow', ja: '明日' },
+    { id: 'v-stairs', en: 'stairs', ja: '階段' },
+  ],
+  rounds: [
+    {
+      gameId: 'leaf-match',
+      lessonId: 'c5-l7',
+      mode: 'en-ja',
+      reveal: 'open',
+      pairs: [
+        { id: 'c5-l7-leaf-01', vocabId: 'v-goal', en: 'goal', ja: '目標' },
+        { id: 'c5-l7-leaf-02', vocabId: 'v-specific', en: 'specific', ja: '具体的な' },
+        { id: 'c5-l7-leaf-03', vocabId: 'v-achieve', en: 'achieve', ja: '達成する' },
+        { id: 'c5-l7-leaf-04', vocabId: 'v-write-down', en: 'write down', ja: '書きとめる' },
+        { id: 'c5-l7-leaf-05', vocabId: 'v-begin', en: 'begin', ja: '始める・始まる' },
+        { id: 'c5-l7-leaf-06', vocabId: 'v-deadline', en: 'deadline', ja: '締め切り' },
+        { id: 'c5-l7-leaf-07', vocabId: 'v-progress', en: 'progress', ja: '進歩' },
+        { id: 'c5-l7-leaf-08', vocabId: 'v-step', en: 'step', ja: '一歩・段階' },
+      ],
+    },
+    {
+      gameId: 'sentence-garden',
+      lessonId: 'c5-l7',
+      items: [
+        {
+          id: 'c5-l7-sg-01',
+          mode: 'order',
+          ja: '金曜日までに両方のチームを訪ねる計画です。',
+          grammarTag: 'verb-to-infinitive',
+          answer: 'I plan to visit both teams by Friday.',
+          acceptAlso: ['By Friday I plan to visit both teams.'],
+          vocabIds: ['v-both'],
+        },
+        {
+          id: 'c5-l7-sg-02',
+          mode: 'gap',
+          ja: '彼女は今夜、目標を書きとめる計画です。',
+          grammarTag: 'verb-to-infinitive',
+          before: 'She plans ',
+          after: ' down her goal tonight.',
+          answer: 'to write',
+          options: ['to write', 'writing', 'write'],
+          vocabIds: ['v-write-down', 'v-goal'],
+        },
+        {
+          id: 'c5-l7-sg-03',
+          mode: 'fix',
+          ja: '毎週、進み具合を確かめる必要があります。',
+          grammarTag: 'need-to',
+          sentence: 'I need to checking my progress every week.',
+          errorIndex: 3,
+          correction: 'check',
+          fixOptions: ['check', 'checks', 'checked'],
+          vocabIds: ['v-check', 'v-progress'],
+        },
+        {
+          id: 'c5-l7-sg-04',
+          mode: 'gap',
+          ja: '目標がはっきりしていれば、最初の一歩は楽になります。',
+          grammarTag: 'conditional-1',
+          before: 'If the goal is clear, the first step ',
+          after: ' easier.',
+          answer: 'will be',
+          options: ['will be', 'was', 'being'],
+          vocabIds: ['v-goal', 'v-clear', 'v-step'],
+        },
+        {
+          id: 'c5-l7-sg-05',
+          mode: 'order',
+          ja: 'はっきりした目標を書きとめたほうがいいですよ。',
+          grammarTag: 'should-could-advice',
+          answer: 'You should write down a clear goal.',
+          acceptAlso: ['You should write a clear goal down.'],
+          vocabIds: ['v-write-down', 'v-clear', 'v-goal'],
+        },
+        {
+          id: 'c5-l7-sg-06',
+          mode: 'fix',
+          ja: '期限とは、始める助けになる日付のことです。',
+          grammarTag: 'relative-clause',
+          sentence: 'A deadline is a date who helps you begin.',
+          errorIndex: 5,
+          correction: 'which',
+          fixOptions: ['which', 'what', 'where'],
+          vocabIds: ['v-deadline', 'v-begin'],
+        },
+        {
+          id: 'c5-l7-sg-07',
+          mode: 'fix',
+          ja: '彼は小さな一歩から始めることに決めました。',
+          grammarTag: 'verb-to-infinitive',
+          sentence: 'He decided to begins with one small step.',
+          errorIndex: 3,
+          correction: 'begin',
+          fixOptions: ['begin', 'began', 'beginning'],
+          vocabIds: ['v-decide', 'v-begin', 'v-step'],
+        },
+      ],
+    },
+    {
+      gameId: 'session-choices',
+      lessonId: 'c5-l7',
+      clientId: 'client-bramble',
+      clientName: 'Bramble',
+      scoredSkills: ['rapport', 'active-listening', 'open-question', 'empathy', 'decision-support'],
+      closingLine:
+        'I came here to choose a job. First, I chose a Wednesday. My legs feel lighter already.',
+      closingLine_ja:
+        '仕事を選びに来たのに、まず選んだのは水曜日でした。もう足が軽くなった気がします。',
+      turns: [
+        {
+          id: 'c5-l7-ses-01',
+          clientLine: 'I wrote a goal, too. "Make the perfect decision." What do you think?',
+          clientLine_ja: 'ぼくも目標を書いてみました。「完ぺきな決断をする」。どう思いますか？',
+          choices: [
+            {
+              id: 'c5-l7-ses-01-a',
+              text: "That's a tall mountain. What could be the first small step?",
+              quality: 'best',
+              skills: ['open-question', 'decision-support'],
+              antiPatterns: [],
+              why_ja:
+                '否定せずに受けとめて、「最初の小さな一歩」へ目を向けたね。大きな目標が動きだすよ。',
+              clientReaction: 'Small… I could go and see the work with my own eyes.',
+              clientReaction_ja: '小さな…。自分の目で、仕事を見に行くことはできます。',
+            },
+            {
+              id: 'c5-l7-ses-01-b',
+              text: 'I can see that this choice is very important to you.',
+              quality: 'good',
+              skills: ['rapport'],
+              antiPatterns: [],
+              why_ja:
+                '真剣さを受けとめる、いい返事。次に「小さくするとしたら？」と聞くと、目標に近づけるよ。',
+              clientReaction: 'It is. I dream about envelopes.',
+              clientReaction_ja: 'はい。夢に封筒が出てきます。',
+            },
+            {
+              id: 'c5-l7-ses-01-c',
+              text: 'There is no perfect decision, so you should write a different goal.',
+              quality: 'poor',
+              skills: [],
+              antiPatterns: ['judging'],
+              why_ja:
+                '言っていることは正しくても、書いてきた目標をいきなり消してしまうと、勇気がしぼんでしまうよ。',
+              clientReaction: 'Oh. Okay. (He folds the paper very small.)',
+              clientReaction_ja: 'あ…はい。（紙をとても小さく折りたたむ）',
+            },
+          ],
+        },
+        {
+          id: 'c5-l7-ses-02',
+          clientLine:
+            "The drone team has an open day next Wednesday. And I can sit at the leader's desk any morning.",
+          clientLine_ja:
+            'ドローンのチームの見学日が、来週の水曜日にあります。リーダーの机には、どの朝でもすわらせてもらえます。',
+          choices: [
+            {
+              id: 'c5-l7-ses-02-a',
+              text: 'You have two chances to look. What would you like to find out?',
+              quality: 'best',
+              skills: ['open-question', 'decision-support'],
+              antiPatterns: [],
+              why_ja:
+                '「行く・行かない」ではなく、何を知りたいのかを聞いたね。見学がただの見学で終わらなくなるよ。',
+              clientReaction: 'Where I smile. And where I look at the clock.',
+              clientReaction_ja: 'ぼくが、どこで笑うのか。それと、どこで時計を見てしまうのか。',
+            },
+            {
+              id: 'c5-l7-ses-02-b',
+              text: 'You should go on Wednesday. I think it will help you a lot.',
+              quality: 'good',
+              skills: ['decision-support'],
+              antiPatterns: ['advice-too-soon'],
+              why_ja:
+                'いい案だけど、「行くべき」と先に言ってしまったね。本人が決めると、足取りがもっと軽くなるよ。',
+              clientReaction: "Okay, I'll go. If you think so.",
+              clientReaction_ja: 'わかりました、行きます。そうおっしゃるなら。',
+            },
+            {
+              id: 'c5-l7-ses-02-c',
+              text: "One day won't show you very much. You should just trust your heart.",
+              quality: 'poor',
+              skills: [],
+              antiPatterns: ['advice-too-soon'],
+              why_ja:
+                'すてきなことばに聞こえるけど、自分で確かめようとする気持ちを止めてしまうよ。',
+              clientReaction: "My heart says two things. That's why I came.",
+              clientReaction_ja: '心が二つのことを言うんです。だから来たんですけど。',
+            },
+          ],
+        },
+        {
+          id: 'c5-l7-ses-03',
+          clientLine: 'I plan to do both days soon. Very soon. Soon-ish.',
+          clientLine_ja: '二つとも、近いうちに行く計画です。すぐに。そのうち…くらいに。',
+          choices: [
+            {
+              id: 'c5-l7-ses-03-a',
+              text: '"Soon" is hard to check. What date could you write down?',
+              quality: 'best',
+              skills: ['decision-support'],
+              antiPatterns: [],
+              why_ja:
+                'やさしく笑える言い方で、「日付」に気づいてもらえたね。日付がつくと、計画は約束になるよ。',
+              clientReaction: "Next Friday. Both days, by next Friday. I'm writing it on my paw.",
+              clientReaction_ja: '来週の金曜日。金曜日までに二日とも。手に書いておきます。',
+            },
+            {
+              id: 'c5-l7-ses-03-b',
+              text: "I'm happy to hear that. You sound ready for the next step.",
+              quality: 'good',
+              skills: ['rapport'],
+              antiPatterns: [],
+              why_ja:
+                '前向きな気持ちを受けとめたね。「いつまでに」を聞くと、その気持ちが形になるよ。',
+              clientReaction: 'I am! Soon!',
+              clientReaction_ja: 'はい！ 近いうちに！',
+            },
+            {
+              id: 'c5-l7-ses-03-c',
+              text: 'You always say "soon". If you wait, you will lose both jobs.',
+              quality: 'poor',
+              skills: [],
+              antiPatterns: ['judging'],
+              why_ja:
+                'あせらせると、目標がこわいものになってしまうよ。日付は、おどかすためじゃなく、助けるためのものだね。',
+              clientReaction: "(His ears go down.) I know. I'm too slow.",
+              clientReaction_ja: '（耳が下がる）そうですよね。ぼく、おそいから。',
+            },
+          ],
+        },
+        {
+          id: 'c5-l7-ses-04',
+          clientLine: "What if I go to both, and I still don't know?",
+          clientLine_ja: '両方行っても、まだわからなかったら？',
+          choices: [
+            {
+              id: 'c5-l7-ses-04-a',
+              text: "That's a real worry. What would you know after those two days?",
+              quality: 'best',
+              skills: ['empathy', 'decision-support'],
+              antiPatterns: [],
+              why_ja:
+                '不安をそのまま受けとめてから、「それでも手に入るもの」に気づける質問をしたね。',
+              clientReaction:
+                "What the mornings feel like. That's not nothing. That's a lot, really.",
+              clientReaction_ja: '朝がどんな感じか。ゼロじゃないですね。いや、けっこう大きいです。',
+            },
+            {
+              id: 'c5-l7-ses-04-b',
+              text: "You're afraid that nothing will change after all that work.",
+              quality: 'good',
+              skills: ['empathy'],
+              antiPatterns: [],
+              why_ja:
+                '気持ちをよくつかめているよ。そのあと、二日間で何が見えるかを聞くと、不安が少し軽くなるね。',
+              clientReaction: "Yes. That's it.",
+              clientReaction_ja: 'はい。それです。',
+            },
+            {
+              id: 'c5-l7-ses-04-c',
+              text: "Don't worry about that now. If you go, you will find the answer.",
+              quality: 'poor',
+              skills: [],
+              antiPatterns: ['ignoring-feeling'],
+              why_ja:
+                '安心させたくて約束してしまったね。答えが出るかはわからないし、不安も置き去りになるよ。',
+              clientReaction: "And if I don't find it?",
+              clientReaction_ja: '見つからなかったら、どうすれば？',
+            },
+          ],
+        },
+        {
+          id: 'c5-l7-ses-05',
+          clientLine:
+            'Okay. "I plan to spend one day with each team by next Friday." Is it too small?',
+          clientLine_ja:
+            'よし。「来週の金曜日までに、それぞれのチームで一日ずつ過ごす」。小さすぎますか？',
+          choices: [
+            {
+              id: 'c5-l7-ses-05-a',
+              text: "It's small, it's clear, and it has a date. How does it feel?",
+              quality: 'best',
+              skills: ['decision-support'],
+              antiPatterns: [],
+              why_ja:
+                'よい目標の形を確かめてから、本人の感じ方を聞いたね。最後のものさしは、いつも本人の中にあるよ。',
+              clientReaction: 'Like a letter with an address on it. I can deliver that.',
+              clientReaction_ja: '宛先のある手紙みたいです。これなら届けられます。',
+            },
+            {
+              id: 'c5-l7-ses-05-b',
+              text: "Not at all! I think it's a perfect goal for you, Bramble.",
+              quality: 'good',
+              skills: ['rapport'],
+              antiPatterns: [],
+              why_ja:
+                'うれしいことばだね。ほめるだけでなく「どう感じる？」と聞くと、本人のものになるよ。',
+              clientReaction: 'Thank you! I hope so.',
+              clientReaction_ja: 'ありがとうございます！ そうだといいな。',
+            },
+            {
+              id: 'c5-l7-ses-05-c',
+              text: 'Maybe a little. You could add three more goals to it today.',
+              quality: 'poor',
+              skills: [],
+              antiPatterns: ['advice-too-soon'],
+              why_ja:
+                'がんばる人ほど足したくなるよね。でも、せっかく足をのせられる大きさにした一段が、また高くなってしまうよ。',
+              clientReaction: 'Three more? Um… I only have two paws.',
+              clientReaction_ja: 'あと三つ？ えっと…手は二つしかないんですけど。',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  outro: [
+    {
+      who: 'client',
+      name: 'Tansy',
+      en: 'I asked him one open question at the door. "How was the climb?" He talked for ten minutes!',
+      ja: '入り口で、開かれた質問を一つしたんです。「のぼってくるの、どうでしたか？」って。十分も話してくれました！',
+    },
+    {
+      who: 'companion',
+      en: 'You finished your goal one day early.',
+      ja: '目標、一日早く達成だね。',
+    },
+    {
+      who: 'player',
+      en: "Then you're ready for the next stair. Tomorrow is Session Day, and I'd like you beside me.",
+      ja: 'じゃあ、次の段に進めるね。明日はセッションデー。となりにいてほしいな。',
+    },
+  ],
+}
