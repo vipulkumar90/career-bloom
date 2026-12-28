@@ -113,7 +113,7 @@ export default function Medals() {
                   <li key={a.id}>
                     <button
                       type="button"
-                      className={`tile ${st.earned ? 'earned' : 'locked'}`}
+                      className={`medal-tile ${st.earned ? 'earned' : 'locked'}`}
                       aria-label={label}
                       onClick={(e) => {
                         opener.current = e.currentTarget
@@ -202,7 +202,6 @@ export default function Medals() {
               </p>
             )}
             {status[open.id].earned && <p className="when">獲得日: {fmt(dates[open.id])}</p>}
-            <p className="reward">ごほうび: ストーリー（もうすぐ解放されるよ）</p>
           </div>
         </div>
       )}

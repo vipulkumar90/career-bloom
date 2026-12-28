@@ -13,21 +13,36 @@ export const c1l5: LessonContent = {
   intro: [
     {
       who: 'narrator',
-      en: 'C draws two doors on the greenhouse glass with its antenna: a small one that says YES/NO and a big round one that says WHAT/HOW.',
+      en: '{{companion}} draws two doors on the greenhouse glass with its antenna: a small one that says YES/NO and a big round one that says WHAT/HOW.',
+      ja: '{{companion}}がアンテナで、温室のガラスに二つのドアを描く。YES/NOと書いた小さなドアと、WHAT/HOWと書いた大きな丸いドアだ。',
     },
     {
       who: 'companion',
       en: 'Question one: "Do you like baking?" She can say only yes or no. Small door.',
+      ja: '質問その一。「パンを焼くのは好きですか？」 答えは「はい」か「いいえ」だけ。小さなドアだね。',
     },
-    { who: 'player', en: "That's a closed question." },
-    { who: 'companion', en: 'Question two?' },
-    { who: 'player', en: '"What do you like about baking?"' },
+    { who: 'player', en: "That's a closed question.", ja: 'それは「閉じた質問」だね。' },
+    { who: 'companion', en: 'Question two?', ja: 'じゃあ、質問その二は？' },
+    {
+      who: 'player',
+      en: '"What do you like about baking?"',
+      ja: '「パンを焼くことの、どんなところが好きですか？」',
+    },
     {
       who: 'client',
       en: 'Oh! I like the smell in the morning. And when bread rises, I feel calm.',
+      ja: 'ああ！ 朝のにおいが好きです。それに、パンがふくらむと、気持ちが落ち着きます。',
     },
-    { who: 'player', en: 'Tell me more about the morning.' },
-    { who: 'client', en: 'The bakery is quiet before customers come…' },
+    {
+      who: 'player',
+      en: 'Tell me more about the morning.',
+      ja: '朝のことを、もっと聞かせてください。',
+    },
+    {
+      who: 'client',
+      en: 'The bakery is quiet before customers come…',
+      ja: 'お客さんが来る前のパン屋は静かで…。',
+    },
     {
       who: 'companion',
       en: 'Big door! Many words came out!',
@@ -64,6 +79,7 @@ export const c1l5: LessonContent = {
           ja: '週末はふだん何をしますか？',
           grammarTag: 'frequency-adverb',
           answer: 'What do you usually do on weekends?',
+          acceptAlso: ['On weekends what do you usually do?'],
         },
         {
           id: 'c1-l5-sg-02',

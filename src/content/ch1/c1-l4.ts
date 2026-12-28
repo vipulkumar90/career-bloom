@@ -14,21 +14,22 @@ export const c1l4: LessonContent = {
     {
       who: 'narrator',
       en: 'Same afternoon. Rowan has made mint tea. Clover is talking more slowly now.',
+      ja: '同じ日の午後。ローワンおばさんがミントティーをいれてくれた。クローバーは、さっきよりゆっくり話している。',
     },
     {
       who: 'client',
       en: 'Yesterday I practiced. I said "Good morning" to a duck. My voice was very small.',
       ja: 'きのう練習したの。アヒルさんに「おはよう」って言った。声がすごく小さかった。',
     },
-    { who: 'player', en: 'I see.' },
+    { who: 'player', en: 'I see.', ja: 'そうなんですね。' },
     { who: 'client', en: "The duck didn't hear me.", ja: 'アヒルさんには聞こえなかったの。' },
-    { who: 'player', en: 'Oh, that sounds hard.' },
+    { who: 'player', en: 'Oh, that sounds hard.', ja: 'ああ、それはつらいですね。' },
     {
       who: 'client',
       en: 'Yes! And then I dropped a bun.',
       ja: 'そう！それから、パンを落としちゃったの。',
     },
-    { who: 'player', en: 'Mm-hm. And then?' },
+    { who: 'player', en: 'Mm-hm. And then?', ja: 'うん、うん。それで？' },
     {
       who: 'companion',
       en: 'You are not giving answers. But she is talking more!',

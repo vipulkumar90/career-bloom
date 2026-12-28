@@ -90,7 +90,7 @@ main.home {
   transform: rotate(-2deg);
 }
 
-.chip,
+.hud-chip,
 .banner {
   background: var(--cream);
   border: 0.35cqw solid var(--leaf);
@@ -102,7 +102,7 @@ main.home {
   gap: 1cqw;
   white-space: nowrap;
 }
-.chip b {
+.hud-chip b {
   font: 700 5.8cqw/1 var(--latin);
 }
 .r-level-chip .lv {
@@ -307,12 +307,12 @@ main.home {
 .logo-text {
   font: 900 6.7cqw/1 var(--latin);
 }
-.chip,
+.hud-chip,
 .banner {
   background: linear-gradient(#fbf7e6, #f1e9c8);
   border: 0.4cqw solid #3f8f47;
 }
-.chip b,
+.hud-chip b,
 .r-level-chip .lv,
 .r-goal-chip b,
 .days {
@@ -399,7 +399,7 @@ main.home {
 }
 
 /* v3: match measured crops */
-.chip {
+.hud-chip {
   background: #f6f0d8;
   border: 0.9cqw solid #a7cf5c;
   box-shadow:
@@ -409,7 +409,7 @@ main.home {
 .r-level-chip .lv {
   font-size: 5.2cqw;
 }
-.chip b {
+.hud-chip b {
   font-size: 7cqw;
 }
 .r-goal-chip b {

@@ -88,7 +88,7 @@ describe('bonus episodes by chapter', () => {
 it('the medal sheet keeps Tab inside, closes on Escape and gives focus back', async () => {
   finish(0)
   await show('/medals')
-  const tile = el.querySelector<HTMLElement>('.tile')!
+  const tile = el.querySelector<HTMLElement>('.medal-tile')!
   await act(async () => tile.click())
   const sheet = el.querySelector<HTMLElement>('.medal-sheet')!
   const press = async (key: string) => {

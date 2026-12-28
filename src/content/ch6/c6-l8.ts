@@ -32,8 +32,8 @@ export const c6l8: LessonContent = {
     },
     {
       who: 'companion',
-      en: 'I remember! I wanted to give you advice, and Aunt Rowan told me that I should just listen.',
-      ja: '覚えてるよ！ ぼくがアドバイスしようとしたら、まず聴きなさいって、ローワンおばさんに言われたんだ。',
+      en: "I remember! I told you that talking was just words. I'm sorry about that.",
+      ja: '覚えてるよ！ ぼく、「話すって、ただのことばだよ」って言っちゃったんだ。あのときは、ごめんね。',
     },
     {
       who: 'narrator',
@@ -430,8 +430,8 @@ export const c6l8: LessonContent = {
               antiPatterns: ['advice-too-soon'],
               why_ja:
                 '不安が出たとたんに、道を一つ閉じちゃったね。こわさがあっても、選びたい道かもしれないよ。',
-              clientReaction: 'But the old shop is under the water…',
-              clientReaction_ja: 'でも、昔のお店は、水の下なんです…。',
+              clientReaction: 'But the old shop is full of mud…',
+              clientReaction_ja: 'でも、昔のお店は、泥だらけなんです…。',
             },
           ],
         },

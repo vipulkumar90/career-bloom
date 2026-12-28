@@ -33,7 +33,7 @@ const SKILL_JA: Record<SkillTag, string> = {
 const H1_JA: Record<SkillTag, string> = {
   rapport: 'まずは、安心してもらえる言い方を選ぼう。',
   'active-listening': 'まず相手の話を受けとめて、続きをうながそう。',
-  'open-question': 'What や How で始まる質問はどれかな？',
+  'open-question': '相手が自由に話せる質問はどれかな？',
   empathy: 'まず気持ちを言葉にしてあげよう。',
   'self-understanding': '好きなことや得意なことに、相手が自分で気づける言い方はどれかな？',
   'life-roles': '仕事だけじゃなく、いろいろな役割に目を向けてみよう。',
@@ -218,12 +218,14 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
           extra={
             content.scoredSkills.length > 0 && (
               <ul className="skills" aria-label="スキル別">
-                {content.scoredSkills.map((k) => (
-                  <li key={k}>
-                    <span>{SKILL_JA[k]}</span>
-                    <b>{sk[k] ?? '–'}</b>
-                  </li>
-                ))}
+                {content.scoredSkills
+                  .filter((k) => k in sk)
+                  .map((k) => (
+                    <li key={k}>
+                      <span>{SKILL_JA[k]}</span>
+                      <b>{sk[k]}</b>
+                    </li>
+                  ))}
               </ul>
             )
           }
@@ -359,6 +361,7 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
                 <p lang="en" className="en">
                   {content.clientName}: “{fill(react.clientReaction)}”
                 </p>
+                {react.clientReaction_ja && <p className="ja">{fill(react.clientReaction_ja)}</p>}
                 <div className="actions">
                   {react.quality === 'poor' ? (
                     <button

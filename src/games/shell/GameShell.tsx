@@ -109,7 +109,8 @@ export default function GameShell(p: GameShellProps) {
               type="button"
               className="secondary"
               onClick={() =>
-                window.confirm('レッスンを出る？ 途中の結果は保存されないよ。') && p.onExit()
+                window.confirm('レッスンを出る？ 今のゲームの途中の結果は保存されないよ。') &&
+                p.onExit()
               }
             >
               レッスンを出る

@@ -63,7 +63,7 @@ export const c4l5: LessonContent = {
     {
       who: 'client',
       name: 'Ripple',
-      en: "I've thought about that boat for three weeks. I've never thought about a job for three weeks.",
+      en: "I've thought about that boat for three weeks. I've never thought about one job for this long.",
       ja: 'あの船のことを、三週間ずっと考えているんです。一つの仕事を三週間も考えたのは、初めてです。',
     },
     {

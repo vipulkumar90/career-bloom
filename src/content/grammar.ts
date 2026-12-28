@@ -22,7 +22,7 @@ export const EXPLAIN_JA: Record<string, string> = {
   'good-at-ing': 'be good at や enjoy のあとは、～ing の形にするよ。',
   'can-could-ability': '今できることは can、昔できたことは could。どちらもあとの動詞は原形だよ。',
   'present-perfect':
-    '今につながる経験や続いていることは have / has ＋ 過去分詞。期間は for、始まりは since だよ。',
+    '今につながる経験や続いていることは have / has ＋ 過去分詞。期間は for、始まりは since。「一度も〜ない」は never、「もう／まだ」は already / yet だよ。',
   'going-to': 'もう決めている予定は am / is / are going to ＋ 動詞の原形だよ。',
   'have-to': '「しなければならない」は have to、「しなくてもいい」は don’t have to だよ。',
   'too-much-enough':

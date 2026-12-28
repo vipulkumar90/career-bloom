@@ -396,8 +396,8 @@ export const c3l6: LessonContent = {
               skills: ['rapport'],
               antiPatterns: [],
               why_ja: 'お礼はすてき。せっかくの気づきを、明日の一歩にもつなげてみよう。',
-              clientReaction: "I put a little water in my opinion. That's all.",
-              clientReaction_ja: '自分の意見を、ちょっと水でうすめただけですよ。',
+              clientReaction: "I only made my words a little softer. That's all.",
+              clientReaction_ja: '言い方を、ちょっとやわらかくしただけですよ。',
             },
             {
               id: 'c3-l6-ses-06-c',

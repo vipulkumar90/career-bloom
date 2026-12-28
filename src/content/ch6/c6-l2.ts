@@ -349,8 +349,8 @@ export const c6l2: LessonContent = {
               skills: ['empathy'],
               why_ja:
                 '歌を惜しむ気持ちに寄りそってるね。人数よりも、羽が痛くなるまで書いたレン自身に目を向けてみよう。',
-              clientReaction: 'Three or four, maybe. I wrote every night, just in case.',
-              clientReaction_ja: '三、四人でしょうか。念のため、毎晩書いていました。',
+              clientReaction: 'Three or four, maybe. So I wrote all night, just in case.',
+              clientReaction_ja: '三、四人でしょうか。だから念のため、一晩じゅう書いていました。',
             },
             {
               id: 'c6-l2-ses-04-c',

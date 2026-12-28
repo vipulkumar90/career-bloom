@@ -43,8 +43,8 @@ export const c4l8: LessonContent = {
     {
       who: 'client',
       name: 'Kibi',
-      en: 'I was built for one road. Hill Road, from the big tree to the lake. Eighty-two doors.',
-      ja: 'ぼくは、一本の道のために作られました。大きな木から湖までの、ヒルロードです。ドアは八十二枚あります。',
+      en: 'I was built for one road. Lamp Road, from the big tree to the lake. Eighty-two doors.',
+      ja: 'ぼくは、一本の道のために作られました。大きな木から湖までの、ランプロードです。ドアは八十二枚あります。',
     },
     {
       who: 'client',
@@ -263,9 +263,9 @@ export const c4l8: LessonContent = {
       turns: [
         {
           id: 'c4-l8-ses-01',
-          clientLine: "I know every door on Hill Road. And next month, it won't be my road.",
+          clientLine: "I know every door on Lamp Road. And next month, it won't be my road.",
           clientLine_ja:
-            'ヒルロードのドアは、全部知っています。それなのに来月からは、ぼくの道じゃなくなるんです。',
+            'ランプロードのドアは、全部知っています。それなのに来月からは、ぼくの道じゃなくなるんです。',
           vocabIds: [],
           choices: [
             {

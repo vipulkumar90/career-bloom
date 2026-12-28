@@ -36,7 +36,7 @@ export function speak(text: string, rate = 0.95, lang = 'en-US'): Promise<void> 
   if (!ttsSupported) return Promise.resolve()
   return new Promise((resolve) => {
     window.speechSynthesis.cancel()
-    const u = new SpeechSynthesisUtterance(text)
+    const u = new SpeechSynthesisUtterance(text.replace(/\([^)]*\)\s*/g, '')) // no stage directions
     u.lang = lang
     u.rate = rate
     const v = pickVoice(lang)

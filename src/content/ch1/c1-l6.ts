@@ -13,23 +13,40 @@ export const c1l6: LessonContent = {
     {
       who: 'narrator',
       en: 'The greenhouse garden beds. Each flower has a feeling word on a tag: happy, nervous, worried, calm, proud, lonely, excited, tired.',
+      ja: '温室の花だん。花には一つずつ、気持ちのことばの札がついている。うれしい、緊張、心配、おだやか、ほこらしい、さびしい、わくわく、つかれた。',
     },
-    { who: 'player', en: 'Clover, which flower is your feeling?' },
-    { who: 'client', en: 'Nervous. And… a little excited.' },
+    {
+      who: 'player',
+      en: 'Clover, which flower is your feeling?',
+      ja: 'クローバーさん、今の気持ちはどの花ですか？',
+    },
+    {
+      who: 'client',
+      en: 'Nervous. And… a little excited.',
+      ja: '緊張、です。それと…少し、わくわく。',
+    },
     {
       who: 'player',
       en: 'You feel nervous because talking to customers is new.',
-      ja: '「〜だから、〜と感じているんですね」と気持ちを言い換える。',
+      ja: 'お客さんと話すのが初めてだから、緊張しているんですね。',
     },
-    { who: 'client', en: "Yes. That's it." },
-    { who: 'player', en: 'And you feel excited because you love baking.' },
-    { who: 'client', en: 'Yes!' },
+    { who: 'client', en: "Yes. That's it.", ja: 'はい。そうなんです。' },
+    {
+      who: 'player',
+      en: 'And you feel excited because you love baking.',
+      ja: 'そして、パンを焼くのが大好きだから、わくわくしているんですね。',
+    },
+    { who: 'client', en: 'Yes!', ja: 'はい！' },
     {
       who: 'companion',
       en: "I didn't know two feelings can live together.",
       ja: '二つの気持ちがいっしょにあってもいいなんて、知らなかった。',
     },
-    { who: 'client', en: 'Maybe I can start with "Good morning" and a smile. Thank you.' },
+    {
+      who: 'client',
+      en: 'Maybe I can start with "Good morning" and a smile. Thank you.',
+      ja: 'まずは「おはようございます」と笑顔から、始められそうです。ありがとうございます。',
+    },
   ],
   vocab: [
     { id: 'v-feeling', en: 'feeling', ja: '気持ち' },

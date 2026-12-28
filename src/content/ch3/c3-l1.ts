@@ -42,8 +42,8 @@ export const c3l1: LessonContent = {
     {
       who: 'client',
       name: 'Clover',
-      en: 'I have been head baker for two months. I bring bread to the harbor every Monday.',
-      ja: 'ヘッドベーカーになって二か月です。毎週月曜に、港へパンを届けているんです。',
+      en: 'The old baker retired and gave me the keys. I have been head baker for two months! I bring bread to the harbor every Monday.',
+      ja: '前の店長が引退して、お店のかぎをゆずってくれたんです。ヘッドベーカーになって、二か月です！ 毎週月曜に、港へパンを届けているんです。',
     },
     {
       who: 'companion',

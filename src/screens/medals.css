@@ -72,7 +72,7 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-.tile {
+.medal-tile {
   width: 100%;
   min-height: 72px;
   display: grid;
@@ -88,26 +88,26 @@
   color: #1e2a22;
   cursor: pointer;
 }
-.tile svg {
+.medal-tile svg {
   grid-row: 1 / 5;
   align-self: center;
 }
-.tile .nm {
+.medal-tile .nm {
   font-weight: 800;
 }
-.tile .en {
+.medal-tile .en {
   font-size: 0.8rem;
   color: #4d5f52;
   font-family: 'Nunito', sans-serif;
 }
-.tile .ds {
+.medal-tile .ds {
   font-size: 0.85rem;
   color: #4d5f52;
 }
-.tile.locked {
+.medal-tile.locked {
   background: #f0f2ea;
 }
-.tile.locked .nm {
+.medal-tile.locked .nm {
   color: #4d5f52;
 }
 .prog {
@@ -124,6 +124,8 @@
   background: #8fbf5a;
 }
 .prog b {
+  display: block;
+  line-height: 16px;
   position: relative;
   font-size: 0.7rem;
   padding-left: 0.5rem;

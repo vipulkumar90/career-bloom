@@ -29,7 +29,9 @@ export const ja = {
     bubble: '今日はオープンクエスチョンだよ!',
     sproutAlt: '{{companion}}',
     start: 'はじめる',
-    soon: 'このレッスンはもうすぐ遊べるよ。',
+    again: 'もう一度',
+    allDone:
+      '六つの島のお話、ぜんぶ読んだね！ ありがとう。すきなレッスンに、いつでも戻ってきてね。',
   },
   medals: { title: 'メダル', empty: 'ここにメダルが集まるよ。' },
   profile: {
@@ -45,7 +47,7 @@ export const ja = {
     rest: 'おやすみの葉',
     restNote: '目標に届かなかった週は、おやすみの葉が1枚まもってくれるよ。',
     goal: '週の目標（学習日数）',
-    goalNote: '変えると、次の週から使うよ。',
+    goalNote: '変えると、連続記録もすぐに新しい目標で数え直すよ。',
     days: '{{n}}日',
   },
   loading: 'よみこみ中…',

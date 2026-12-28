@@ -1,20 +1,20 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { chapterOf, getLesson, isFinale, lessonMeta } from '../content'
+import { chapterOf, getLesson, isFinale, lessonMeta, LESSONS } from '../content'
 import { BONUS_EPISODES, episodeChapter } from '../content/bonus'
 import type { LessonContent } from '../content/types'
 import SayIt from '../games/sayit/SayIt'
 import SessionChoices from '../games/session/SessionChoices'
 import SentenceGarden from '../games/garden/SentenceGarden'
 import LeafMatch from '../games/leafmatch/LeafMatch'
-import { isLessonComplete, useProgress } from '../store/progress'
+import { currentLessonIndex, useProgress } from '../store/progress'
 import { RANKS, RANK_TITLE } from '../content/ranks'
 import { useNames } from '../lib/names'
 import { speak } from '../speech'
 import { Dialogue } from '../ui/Dialogue'
 import { IconArrowRight } from '../ui/icons'
 import { Leaf } from '../ui/icons'
-import type { GameResultEvent } from '../games/shared/score'
+import { leavesFor, type GameResultEvent } from '../games/shared/score'
 import { bestPerRound, type PlayedResult } from '../games/shared/best'
 
 type Step =
@@ -34,18 +34,49 @@ const WEIGHT: Record<string, number> = {
   'sentence-garden': 0.2,
 }
 
+/** Holds the id of a finale whose ceremony has not been seen to the end (reload, bonus episode). */
+const CEREMONY = 'cb-ceremony'
+
+/** Where this run begins: a lesson left halfway goes on at its first unfinished round. */
+function startOf(lesson: LessonContent) {
+  const { rounds } = useProgress.getState()
+  const stored = lesson.rounds.map((_r, i) => rounds[`${lesson.id}#${i}`])
+  const complete = stored.every(Boolean)
+  const ceremony = complete && localStorage.getItem(CEREMONY) === lesson.id
+  const firstClear = !complete || ceremony
+  const results = !firstClear
+    ? []
+    : stored.flatMap((r, i): PlayedResult[] =>
+        r
+          ? [
+              {
+                gameId: lesson.rounds[i].gameId,
+                lessonId: lesson.id,
+                score: r.bestScore,
+                leaves: leavesFor(r.bestScore),
+                durationMs: 0,
+                mistakes: [],
+                roundIndex: i,
+              },
+            ]
+          : [],
+      )
+  return { ceremony, firstClear, results, round: complete ? 0 : stored.findIndex((r) => !r) }
+}
+
 function Player({ lesson }: { lesson: LessonContent }) {
   const nav = useNavigate()
   const record = useProgress((s) => s.record)
-  const [step, setStep] = useState<Step>({ kind: 'story' })
-  const [results, setResults] = useState<PlayedResult[]>([])
+  // The promotion plays once: `firstClear` is false when the lesson was already complete.
+  const [start] = useState(() => startOf(lesson))
+  const { firstClear } = start
+  const [step, setStep] = useState<Step>({ kind: start.ceremony ? 'promotion' : 'story' })
+  const [results, setResults] = useState(start.results)
   const exit = () => nav('/')
   const { fill } = useNames()
   const chapter = chapterOf(lesson.id)!
   const finale = isFinale(lesson.id)
   const rank = RANK_TITLE[RANKS[chapter.n]]
-  // The ceremony plays once: only if the finale was not already complete when this run began.
-  const [firstClear] = useState(() => !isLessonComplete(useProgress.getState().rounds, lesson.id))
 
   if (step.kind === 'story')
     return (
@@ -89,7 +120,7 @@ function Player({ lesson }: { lesson: LessonContent }) {
           <button
             type="button"
             className="primary"
-            onClick={() => setStep(finale ? { kind: 'segment', i: 0 } : { kind: 'round', i: 0 })}
+            onClick={() => setStep({ kind: finale ? 'segment' : 'round', i: start.round })}
             autoFocus
           >
             はじめる <IconArrowRight size={20} />
@@ -167,6 +198,7 @@ function Player({ lesson }: { lesson: LessonContent }) {
     // Every attempt is saved when its score shows; つぎへ only moves on.
     const attempt = (e: GameResultEvent) => {
       const ev = tag(e)
+      if (finale && firstClear) localStorage.setItem(CEREMONY, lesson.id)
       record(ev, step.i)
       setResults((r) => [...r, { ...ev, roundIndex: step.i }])
     }
@@ -236,7 +268,15 @@ function Player({ lesson }: { lesson: LessonContent }) {
       </p>
       {lesson.outro && <Dialogue lines={lesson.outro} />}
       <div className="actions">
-        <button type="button" className="primary" onClick={exit} autoFocus>
+        <button
+          type="button"
+          className="primary"
+          onClick={() => {
+            if (localStorage.getItem(CEREMONY) === lesson.id) localStorage.removeItem(CEREMONY)
+            exit()
+          }}
+          autoFocus
+        >
           マップにもどる
         </button>
       </div>
@@ -249,11 +289,15 @@ export default function LessonPlayer() {
   const nav = useNavigate()
   const lesson = getLesson(id)
   const meta = lessonMeta(id)
-  if (!lesson)
+  const reached = useProgress((s) => currentLessonIndex(s.rounds))
+  const locked = !!lesson && LESSONS.indexOf(lesson) > reached
+  if (!lesson || locked)
     return (
       <main className="lesson-page">
         <h1>{meta?.titleJa ?? 'レッスン'}</h1>
-        <p>このレッスンはもうすぐ遊べるよ。</p>
+        <p>
+          {locked ? '前のレッスンが終わると、遊べるようになるよ。' : 'レッスンが見つからないよ。'}
+        </p>
         <div className="actions">
           <button type="button" className="primary" onClick={() => nav('/')}>
             マップにもどる

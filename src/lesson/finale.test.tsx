@@ -28,7 +28,7 @@ vi.mock('../games/session/SessionChoices', () => game)
 vi.mock('../games/garden/SentenceGarden', () => game)
 vi.mock('../games/leafmatch/LeafMatch', () => game)
 
-import { CHAPTERS } from '../content'
+import { CHAPTERS, LESSONS } from '../content'
 import { BONUS_EPISODES, episodeChapter } from '../content/bonus'
 import { RANKS, RANK_TITLE } from '../content/ranks'
 import { useProfile } from '../store/profile'
@@ -39,6 +39,7 @@ let el: HTMLElement
 let root: Root
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  localStorage.clear()
   useProgress.setState({ rounds: {}, log: [] })
   el = document.body.appendChild(document.createElement('div'))
   root = createRoot(el)
@@ -47,12 +48,33 @@ afterEach(async () => {
   await act(async () => root.unmount())
   el.remove()
 })
+const result = (r: { gameId: string }, lessonId: string) =>
+  ({ gameId: r.gameId, lessonId, score: 80, leaves: 2, durationMs: 1, mistakes: [] }) as never
+/** Completes every lesson before `id`, so that it is unlocked. */
+const unlock = (id: string) => {
+  for (const l of LESSONS.slice(
+    0,
+    LESSONS.findIndex((x) => x.id === id),
+  ))
+    l.rounds.forEach((r, i) => useProgress.getState().record(result(r, l.id), i))
+}
+const reopen = async (id: string) => {
+  await act(async () => root.unmount())
+  root = createRoot(el)
+  await open(id)
+}
 const click = (label: string) =>
   act(async () =>
     [...el.querySelectorAll('button')].find((b) => b.textContent!.includes(label))!.click(),
   )
 /** Plays the whole Session Day; returns the goal line of each part. */
 async function playFinale(id: string) {
+  await open(id)
+  await click('ことばを見る')
+  await click('はじめる')
+  return playParts()
+}
+async function open(id: string) {
   await act(async () =>
     root.render(
       <MemoryRouter initialEntries={[`/lesson/${id}`]}>
@@ -62,10 +84,10 @@ async function playFinale(id: string) {
       </MemoryRouter>,
     ),
   )
-  await click('ことばを見る')
-  await click('はじめる')
+}
+async function playParts(max = 4) {
   const goals: string[] = []
-  while (el.querySelector('.segment')) {
+  while (el.querySelector('.segment') && goals.length < max) {
     goals.push(el.querySelector('h1 + p')!.textContent!)
     await click('はじめる')
     await click('PLAY')
@@ -84,6 +106,7 @@ const fill = (s: string) => {
 describe.each(CHAPTERS.map((c) => [c.n, c] as const))('Session Day of chapter %i', (n, c) => {
   const finale = c.lessons.at(-1)!
   const title = RANK_TITLE[RANKS[n]]
+  beforeEach(() => unlock(finale.id))
 
   it('shows its own goals, rank, unlocks and bonus links', async () => {
     expect(await playFinale(finale.id)).toEqual(c.segmentGoals.map(fill))
@@ -120,5 +143,40 @@ describe.each(CHAPTERS.map((c) => [c.n, c] as const))('Session Day of chapter %i
     expect(el.querySelector('.promotion')).toBeNull()
     expect(el.textContent).toContain('セッションデー完了！')
     expect(el.textContent).not.toContain('昇進したよ')
+  })
+})
+
+describe('leaving a lesson', () => {
+  const finale = CHAPTERS[0].lessons.at(-1)!
+
+  it('goes on at the first unfinished part', async () => {
+    unlock(finale.id)
+    await open(finale.id)
+    await click('ことばを見る')
+    await click('はじめる')
+    await playParts(2)
+    await reopen(finale.id)
+    await click('ことばを見る')
+    await click('はじめる')
+    expect(el.querySelector('.segment h1')!.textContent).toContain('3/4')
+    await playParts()
+    expect(el.querySelector('.promotion')).not.toBeNull()
+  })
+
+  it('shows the ceremony again until its last screen is closed', async () => {
+    unlock(finale.id)
+    await playFinale(finale.id)
+    await reopen(finale.id) // reload, or back from the bonus episode
+    expect(el.querySelector('.promotion')).not.toBeNull()
+    await click('つづける')
+    expect(el.querySelector('.results-line')!.textContent).toContain('セッションスコア 95')
+    await click('マップにもどる')
+    await reopen(finale.id)
+    expect(el.querySelector('.promotion')).toBeNull()
+  })
+
+  it('a lesson that is not reached yet stays shut', async () => {
+    await open(finale.id)
+    expect(el.textContent).toContain('前のレッスンが終わると')
   })
 })

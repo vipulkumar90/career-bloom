@@ -23,8 +23,8 @@ export const c1l1: LessonContent = {
     { who: 'player', en: 'Yes. Nice to meet you.', ja: 'はい。はじめまして。' },
     {
       who: 'rowan',
-      en: 'Nice to meet you too. Look, someone is waking up.',
-      ja: 'こちらこそ。見て、だれかが目を覚まそうとしているわ。',
+      en: 'Nice to meet you too. Look, someone is waking up in my basket.',
+      ja: 'こちらこそ。見て、カゴの中で、だれかが目を覚まそうとしているわ。',
     },
     {
       who: 'companion',
@@ -83,7 +83,7 @@ export const c1l1: LessonContent = {
           accept: ['Hello. Nice to meet you.'],
           focusWords: ['nice', 'meet'],
           vocabIds: ['v-hello', 'v-nice', 'v-meet'],
-          tipJa: 'meet は「ミート」。nice の最後の s は「ス」と軽く。',
+          tipJa: 'meet は「ミート」。nice の最後は「ス」と軽く。',
         },
         {
           id: 'c1-l1-say-02',

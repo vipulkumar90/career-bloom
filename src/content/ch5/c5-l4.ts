@@ -395,8 +395,8 @@ export const c5l4: LessonContent = {
               antiPatterns: ['ignoring-feeling'],
               why_ja:
                 'はげましのつもりでも、不安を「簡単」で片づけてしまうと、本人は一人で不安をかかえることになるよ。',
-              clientReaction: 'It took me three years…',
-              clientReaction_ja: '三年かかったんですけど…。',
+              clientReaction: 'It took me a long time…',
+              clientReaction_ja: '長い時間がかかったんですけど…。',
             },
           ],
         },

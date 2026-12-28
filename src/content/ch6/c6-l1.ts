@@ -127,13 +127,13 @@ export const c6l1: LessonContent = {
         {
           id: 'c6-l1-sg-03',
           mode: 'fix',
-          ja: '水が入ってきたとき、クローバーはパンを焼いていました。',
+          ja: '水が入ってきたとき、クローバーは店を閉めているところでした。',
           grammarTag: 'past-continuous',
           vocabIds: ['v-flood'],
-          sentence: 'Clover was bake bread when the water came in.',
+          sentence: 'Clover was close the shop when the water came in.',
           errorIndex: 2,
-          correction: 'baking',
-          fixOptions: ['baking', 'bakes', 'baked'],
+          correction: 'closing',
+          fixOptions: ['closing', 'closes', 'closed'],
         },
         {
           id: 'c6-l1-sg-04',

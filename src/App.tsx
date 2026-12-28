@@ -4,6 +4,7 @@ import { useSession } from './auth/useSession'
 import { useT } from './i18n'
 import { reloadStores } from './store/account'
 import { useProfile } from './store/profile'
+import { useProgress } from './store/progress'
 import MedalToast from './screens/MedalToast'
 import Home from './screens/Home'
 import Login from './screens/Login'
@@ -80,13 +81,31 @@ function Shell() {
   )
 }
 
+const STORES = [useProfile, useProgress]
+const loaded = () => STORES.every((s) => s.persist.hasHydrated())
+
 export default function App() {
   const t = useT()
   const { session, ready, profile } = useSession()
   // Stays true: re-reading the stores later must not take the current screen away.
-  const [hydrated, setHydrated] = useState(() => useProfile.persist.hasHydrated())
+  const [hydrated, setHydrated] = useState(loaded)
   const onboarded = useProfile((s) => s.onboarded)
-  useEffect(() => useProfile.persist.onFinishHydration(() => setHydrated(true)), [])
+  useEffect(() => {
+    const check = () => loaded() && setHydrated(true)
+    const offs = STORES.map((s) => s.persist.onFinishHydration(check))
+    check() // They may have finished between the first render and this effect.
+    return () => offs.forEach((off) => off())
+  }, [])
+  // The second tap of a double tap must not press the button that takes the first one's place.
+  useEffect(() => {
+    const once = (e: MouseEvent) => {
+      if (e.detail < 2 || !(e.target as Element).closest('.actions, .water-opts, .link')) return
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    document.addEventListener('click', once, true)
+    return () => document.removeEventListener('click', once, true)
+  }, [])
   // Another window (Chrome tab next to the installed app) may have saved newer progress.
   useEffect(() => {
     const onVis = () => !document.hidden && void reloadStores()

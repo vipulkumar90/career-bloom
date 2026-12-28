@@ -16,7 +16,7 @@ export const c3l7: LessonContent = {
     {
       who: 'companion',
       en: 'Clover! Did you go? Did you hear the song?',
-      ja: 'クローバー！ 行ったの？ 歌、聞けた？',
+      ja: 'クローバーさん！ 行ったの？ 歌、聞けた？',
     },
     {
       who: 'client',

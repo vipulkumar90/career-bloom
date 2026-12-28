@@ -11,12 +11,26 @@ export const c1l3: LessonContent = {
   bubbleJa: 'はじめてのお客さんだ。どきどきするね！',
   games: ['say-it', 'session-choices', 'leaf-match'],
   intro: [
-    { who: 'narrator', en: 'Clover peeks in, holding a paper bag of flour. Her ears are down.' },
-    { who: 'player', en: "Hello! Welcome to {{office}}. I'm {{player}}." },
-    { who: 'client', en: "H-hello. I'm Clover." },
+    {
+      who: 'narrator',
+      en: 'Clover peeks in, holding a paper bag of flour. Her ears are down.',
+      ja: 'クローバーが、小麦粉の紙ぶくろを抱えて、そっとのぞきこむ。耳が下がっている。',
+    },
+    {
+      who: 'player',
+      en: "Hello! Welcome to {{office}}. I'm {{player}}.",
+      ja: 'こんにちは！ {{office}}へようこそ。{{player}}です。',
+    },
+    { who: 'client', en: "H-hello. I'm Clover.", ja: 'こ、こんにちは。クローバーです。' },
     {
       who: 'player',
       en: 'Nice to meet you, Clover. Please have a seat. How can I help you today?',
+      ja: 'はじめまして、クローバーさん。どうぞ、おかけください。今日はどうされましたか？',
+    },
+    {
+      who: 'client',
+      en: "I'm fine. Really, I'm fine.",
+      ja: 'だいじょうぶです。本当に、だいじょうぶ。',
     },
     {
       who: 'client',
@@ -24,9 +38,21 @@ export const c1l3: LessonContent = {
       ja: '来週からパン屋で働き始めるんです。',
     },
     { who: 'player', en: 'Could you tell me a little more?', ja: 'もう少し教えてもらえますか？' },
-    { who: 'client', en: "I like baking. But I'm shy. Talking to customers is scary." },
-    { who: 'companion', en: 'Why is talking scary? Talking is just words.' },
-    { who: 'player', en: "For some people, it's hard. That's OK." },
+    {
+      who: 'client',
+      en: "I like baking. But I'm shy. Talking to customers is scary.",
+      ja: 'パンを焼くのは好きです。でも、はずかしがりやで。お客さんと話すのがこわいんです。',
+    },
+    {
+      who: 'companion',
+      en: 'Why is talking scary? Talking is just words.',
+      ja: '話すのが、どうしてこわいの？ 話すって、ただのことばだよ。',
+    },
+    {
+      who: 'player',
+      en: "For some people, it's hard. That's OK.",
+      ja: 'むずかしいと感じる人もいるんだよ。それでいいの。',
+    },
   ],
   vocab: [
     { id: 'v-client', en: 'client', ja: '相談者・クライアント' },

@@ -59,8 +59,8 @@ export const c4l7: LessonContent = {
     {
       who: 'client',
       name: 'Ripple',
-      en: 'Small. I have never tried small. {{player}}, can we talk before she finishes that sandwich?',
-      ja: '小さく…。小さく始めたことは、一度もないです。{{player}}さん、あのサンドイッチがなくなる前に、話せますか？',
+      en: 'Small. I have only tried small once. {{player}}, can we talk before she finishes that sandwich?',
+      ja: '小さく…。小さく試したことは、一度しかないです。{{player}}さん、あのサンドイッチがなくなる前に、話せますか？',
     },
   ],
   vocab: [

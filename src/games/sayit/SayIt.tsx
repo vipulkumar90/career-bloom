@@ -260,7 +260,7 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
             ? 'happy'
             : 'try-again'
           : 'idle'
-  const canRetry = attempts > 0 && (best[idx]?.score ?? 0) < 90 && attempts < 3
+  const canRetry = attempts > 0 && (best[idx]?.score ?? 0) < 100 && attempts < 3
   const stage =
     !last && !finishedItem
       ? 0
@@ -362,9 +362,21 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
             </div>
             {last && (
               <p className="heard" aria-live="polite">
-                聞こえた英語: <span lang="en">{last.heard}</span>{' '}
+                {mode === 'speech' ? '聞こえた英語' : 'あなたの英語'}:{' '}
+                <span lang="en">{last.heard}</span>{' '}
                 {last.words.filter((w) => w.status === 'match').length}/{last.words.length}
                 語一致。スコア{last.score}。
+                {last.words.some((w) => w.status !== 'match') && (
+                  <>
+                    ここを見直そう:{' '}
+                    <b lang="en">
+                      {last.words
+                        .filter((w) => w.status !== 'match')
+                        .map((w) => w.token)
+                        .join(', ')}
+                    </b>
+                  </>
+                )}
               </p>
             )}
 

@@ -25,8 +25,8 @@ export const c2l7: LessonContent = {
     },
     {
       who: 'rowan',
-      en: "That's a good one. Last year you could only count them. Now you can wait for them, too.",
-      ja: 'いいわね。去年は数えることしかできなかったのに。今は、待つこともできるのね。',
+      en: "That's a good one. At first you could only count them. Now you can wait for them, too.",
+      ja: 'いいわね。はじめは、数えることしかできなかったのに。今は、待つこともできるのね。',
     },
     {
       who: 'client',

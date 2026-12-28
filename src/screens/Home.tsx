@@ -83,10 +83,10 @@ export default function Home() {
 
         <img className="plate r-logo-flower" src={plate('logo-flower')} alt="" />
         <h1 className="r-logo-text logo-text">Career Bloom</h1>
-        <p className="chip r-level-chip">
+        <p className="hud-chip r-level-chip">
           <span className="lv">Lv</span> <b>{level}</b>
         </p>
-        <p className="chip r-goal-chip">
+        <p className="hud-chip r-goal-chip">
           <span className="goal-label">{t('home.goal')}</span>{' '}
           <b>
             {Math.min(studied, goal)}/{goal}
@@ -156,7 +156,7 @@ export default function Home() {
           })}
         </ol>
 
-        <p className="bubble r-bubble">{fill(current.bubbleJa)}</p>
+        <p className="bubble r-bubble">{allDone ? t('home.allDone') : fill(current.bubbleJa)}</p>
         <img className="plate r-sprout" src={plate('sprout')} alt={t('home.sproutAlt')} />
 
         <div className="today-card r-today-card" aria-hidden="true" />
@@ -169,7 +169,7 @@ export default function Home() {
         </h2>
         <p className="today-sub r-today-sub">{fill(current.topicJa)}</p>
         <button type="button" className="go r-today-go" onClick={() => go(current.id)}>
-          {t('home.start')} <span aria-hidden="true">▶</span>
+          {t(allDone ? 'home.again' : 'home.start')} <span aria-hidden="true">▶</span>
         </button>
       </div>
     </main>

@@ -163,7 +163,9 @@ export default function LeafMatch({ content, onDone, onExit, onAttempt, practice
       void speak(target.en)
     } else if (target) {
       setLine(
-        sel ? `「${target.en.slice(0, 1)}」ではじまる言葉だよ。` : 'わかる言葉からはじめてみよう！',
+        !sel
+          ? 'わかる言葉からはじめてみよう！'
+          : `「${(sel.side === 'ja' ? target.en : target.ja).slice(0, 1)}」ではじまる言葉だよ。`,
       )
       void speak(target.en)
     }
