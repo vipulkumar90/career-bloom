@@ -25,26 +25,28 @@ type State = Profile & {
     p: Pick<Profile, 'displayName' | 'companionName' | 'townName' | 'officeName'>,
   ) => void
   adopt: (p: Partial<Profile>) => void
+  /** Sends every field, for a server that has no profile yet. */
+  pushAll: () => void
 }
+
+const COLUMNS = {
+  displayName: 'display_name',
+  companionName: 'companion_name',
+  townName: 'town_name',
+  officeName: 'office_name',
+  weeklyGoal: 'weekly_goal',
+} as const
+const FIELDS = Object.keys(COLUMNS) as (keyof typeof COLUMNS)[]
+
+const toRow = (p: Partial<Profile>) =>
+  Object.fromEntries(FIELDS.filter((f) => p[f] !== undefined).map((f) => [COLUMNS[f], p[f]]))
 
 const clean = (v: string, fallback: string) => v.trim().slice(0, 24) || fallback
 
 export const useProfile = create<State>()(
   persist(
     (set, get) => {
-      const push = () => {
-        const s = get()
-        void enqueue({
-          table: 'profiles',
-          row: {
-            display_name: s.displayName,
-            companion_name: s.companionName,
-            town_name: s.townName,
-            office_name: s.officeName,
-            weekly_goal: s.weeklyGoal,
-          },
-        })
-      }
+      const push = (p: Partial<Profile>) => void enqueue({ table: 'profiles', row: toRow(p) })
       return {
         displayName: '',
         companionName: DEFAULT_NAMES.companion,
@@ -54,8 +56,12 @@ export const useProfile = create<State>()(
         onboarded: false,
         updatedAt: new Date(0).toISOString(),
         save: (p) => {
-          set({
-            ...(p.displayName !== undefined && { displayName: clean(p.displayName, '') }),
+          const now = get()
+          const next = {
+            // An empty name keeps the old one.
+            ...(p.displayName !== undefined && {
+              displayName: clean(p.displayName, now.displayName),
+            }),
             ...(p.companionName !== undefined && {
               companionName: clean(p.companionName, DEFAULT_NAMES.companion),
             }),
@@ -66,14 +72,21 @@ export const useProfile = create<State>()(
             ...(p.weeklyGoal !== undefined && {
               weeklyGoal: Math.min(5, Math.max(1, p.weeklyGoal)),
             }),
-            updatedAt: new Date().toISOString(),
-          })
-          push()
+          }
+          // Only real changes are sent, so this device never pushes its old names back.
+          const changed = Object.fromEntries(
+            Object.entries(next).filter(([k, v]) => v !== now[k as keyof typeof next]),
+          )
+          if (!Object.keys(changed).length) return
+          set({ ...changed, updatedAt: new Date().toISOString() })
+          push(changed)
         },
         finishOnboarding: (p) => {
           get().save(p)
           set({ onboarded: true })
+          get().pushAll()
         },
+        pushAll: () => push(get()),
         adopt: (p) => set({ ...p, updatedAt: p.updatedAt ?? new Date().toISOString() }),
       }
     },

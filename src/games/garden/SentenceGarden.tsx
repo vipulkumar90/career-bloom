@@ -17,6 +17,7 @@ import { explainFor } from '../../content/grammar'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
 import { keepMissed } from '../shared/practice'
+import { radioKeys } from '../shared/radio'
 import { useActiveTimer } from '../shell/useActiveTimer'
 import { normalize } from '../sayit/match'
 import { leavesFor, type GameMistake, type GameResultEvent } from '../shared/score'
@@ -561,9 +562,11 @@ function useOptions(
     setPick(null)
     report({ correct: false, given: pick })
   }
+  const off = (o: string) => solved || out.includes(o) || !!removed?.includes(o)
+  const tabStop = pick ?? order.find((o) => !off(o))
   const view = (
     <>
-      <div role="radiogroup" aria-label={label} className="options">
+      <div role="radiogroup" aria-label={label} className="options" onKeyDown={radioKeys}>
         {order.map((o) => {
           const next = hint === 3 && !solved && o === answer
           return (
@@ -574,7 +577,8 @@ function useOptions(
               lang="en"
               aria-checked={pick === o}
               className={`chip ${pick === o ? 'on' : ''} ${next ? 'next' : ''}`}
-              disabled={solved || out.includes(o) || removed?.includes(o)}
+              tabIndex={o === tabStop ? 0 : -1}
+              disabled={off(o)}
               onClick={() => setPick(o)}
             >
               {next ? '→ ' : ''}

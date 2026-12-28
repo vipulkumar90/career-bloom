@@ -2,7 +2,8 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { idbStorage } from '../lib/idb'
 import { enqueue } from '../sync/outbox'
-import { LESSONS } from '../content/lessons'
+import { chapterOf, LESSONS } from '../content/lessons'
+import type { Chapter } from '../content/types'
 import { roundVocabIds } from '../content'
 import { useVocab } from './vocab'
 import type { GameResultEvent } from '../games/shared/score'
@@ -167,4 +168,10 @@ export function isLessonComplete(rounds: Record<string, RoundBest>, lessonId: st
 export function currentLessonIndex(rounds: Record<string, RoundBest>): number {
   const i = LESSONS.findIndex((l) => !isLessonComplete(rounds, l.id))
   return i === -1 ? LESSONS.length : i
+}
+
+/** The chapter being played: that of the current lesson, or the last chapter when all are done. */
+export function currentChapter(rounds: Record<string, RoundBest>): Chapter {
+  const i = Math.min(currentLessonIndex(rounds), LESSONS.length - 1)
+  return chapterOf(LESSONS[i].id)!
 }

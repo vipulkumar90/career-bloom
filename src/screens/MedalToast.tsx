@@ -4,6 +4,8 @@ import { useProgress } from '../store/progress'
 import { useProfile } from '../store/profile'
 import { useVocab } from '../store/vocab'
 import { useSeen } from '../store/seen'
+import { supabaseConfigured } from '../supabase'
+import { usePulled } from '../sync/pulled'
 import { Medal } from '../ui/Medal'
 
 /** After a lesson (never mid-question): one card per new medal, queued. */
@@ -13,6 +15,8 @@ export default function MedalToast() {
   const weeklyGoal = useProfile((p) => p.weeklyGoal)
   const cards = useVocab((v) => v.cards)
   const sessions = useVocab((v) => v.sessions)
+  // Before the server's data is in, old medals would look new.
+  const pulled = usePulled((p) => p.uid !== null) || !supabaseConfigured
   const { seen, baselined, markSeen, baseline } = useSeen()
   const [hydrated, setHydrated] = useState(
     useSeen.persist.hasHydrated() && useProgress.persist.hasHydrated(),
@@ -34,8 +38,8 @@ export default function MedalToast() {
   }, [log, companion, weeklyGoal, now, cards, sessions])
 
   useEffect(() => {
-    if (hydrated && !baselined) baseline(earned.map((a) => a.id)) // existing medals on this device are not "new"
-  }, [hydrated, baselined, earned, baseline])
+    if (hydrated && pulled && !baselined) baseline(earned.map((a) => a.id)) // existing medals on this device are not "new"
+  }, [hydrated, pulled, baselined, earned, baseline])
 
   if (!hydrated || !baselined) return null
   const fresh = earned.filter((a) => !seen.includes(a.id))

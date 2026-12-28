@@ -18,6 +18,12 @@ describe('profile names', () => {
     expect(s.townName).toBe('Hinata')
   })
 
+  it('keeps the old display name when the input is empty', () => {
+    useProfile.getState().save({ displayName: 'Mina' })
+    useProfile.getState().save({ displayName: '  ' })
+    expect(useProfile.getState().displayName).toBe('Mina')
+  })
+
   it('finishOnboarding marks onboarded', () => {
     useProfile.getState().finishOnboarding({
       displayName: 'Mina',

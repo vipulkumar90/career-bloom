@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { currentLessonIndex, isLessonComplete, mergeRound, type RoundBest } from './progress'
+import {
+  currentChapter,
+  currentLessonIndex,
+  isLessonComplete,
+  mergeRound,
+  type RoundBest,
+} from './progress'
+import { CHAPTERS, LESSONS } from '../content/lessons'
 import type { GameResultEvent } from '../games/shared/score'
 
 const ev = (score: number, over: Partial<GameResultEvent> = {}): GameResultEvent => ({
@@ -67,5 +74,16 @@ describe('lesson completion', () => {
     expect(currentLessonIndex({ 'c1-l1#0': round('c1-l1', 0), 'c1-l1#1': round('c1-l1', 1) })).toBe(
       1,
     )
+  })
+  it('current chapter moves on after a finale and stays on the last one at the end', () => {
+    const all = (n: number) =>
+      Object.fromEntries(
+        LESSONS.slice(0, n).flatMap((l) =>
+          l.games.map((_g, i) => [`${l.id}#${i}`, round(l.id, i)] as const),
+        ),
+      )
+    expect(currentChapter({}).n).toBe(1)
+    expect(currentChapter(all(8)).n).toBe(CHAPTERS[1]?.n ?? 1)
+    expect(currentChapter(all(LESSONS.length))).toBe(CHAPTERS.at(-1))
   })
 })

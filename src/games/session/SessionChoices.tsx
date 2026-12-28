@@ -3,6 +3,7 @@ import type { SessionChoice, SessionChoicesContent, SkillTag } from '../../conte
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
 import { keepMissed } from '../shared/practice'
+import { radioKeys } from '../shared/radio'
 import { useActiveTimer } from '../shell/useActiveTimer'
 import { leavesFor, type GameMistake, type GameResultEvent } from '../shared/score'
 import { speak, ttsSupported } from '../../speech'
@@ -78,6 +79,7 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
   const order = useMemo(() => shuffle(turn.choices), [turn])
   const best = turn.choices.find((c) => c.quality === 'best') as SessionChoice
   const firstDone = records.length > idx
+  const tabStop = sel ?? order.find((c) => !tried.includes(c.id))?.id
 
   const restart = () => {
     resetTimer()
@@ -121,6 +123,7 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
             skill: b.skills[0],
             expected: b.text,
             given: r.first.text,
+            vocabIds: turns[i].vocabIds,
           },
         ]
       return r.first.quality === 'best'
@@ -132,6 +135,7 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
               skill: b.skills[0],
               expected: b.text,
               given: r.first.text,
+              vocabIds: turns[i].vocabIds,
             },
           ]
     })
@@ -292,7 +296,12 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
 
         {phase.kind !== 'closing' && (
           <>
-            <div role="radiogroup" aria-label="返事をえらぶ" className="replies">
+            <div
+              role="radiogroup"
+              aria-label="返事をえらぶ"
+              className="replies"
+              onKeyDown={radioKeys}
+            >
               {order.map((c) => {
                 const isTried = tried.includes(c.id)
                 const isBestHint = hintLevel >= 3 && c.quality === 'best'
@@ -302,6 +311,7 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
                       type="button"
                       role="radio"
                       aria-checked={sel === c.id}
+                      tabIndex={c.id === tabStop ? 0 : -1}
                       lang="en"
                       className={`reply ${sel === c.id ? 'on' : ''} ${isTried ? 'tried' : ''} ${faded === c.id ? 'faded' : ''} ${isBestHint ? 'best-hint' : ''}`}
                       disabled={isTried || phase.kind === 'react'}

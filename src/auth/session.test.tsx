@@ -15,8 +15,9 @@ vi.mock('../supabase', () => {
   const q = {
     select: () => q,
     eq: () => q,
+    match: () => q,
     order: () => q,
-    limit: () => list,
+    range: () => list,
     maybeSingle: () => Promise.resolve(fake.profile),
     then: list.then.bind(list),
   }

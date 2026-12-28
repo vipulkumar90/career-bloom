@@ -7,15 +7,13 @@ import { useVocab } from '../store/vocab'
 import { computeXp } from '../lib/xp'
 import { computeStreak } from '../lib/streak'
 
+type NameField = 'displayName' | 'companionName' | 'townName' | 'officeName'
+
 export default function Profile() {
   const t = useT()
   const p = useProfile()
-  const [v, setV] = useState({
-    displayName: p.displayName,
-    companionName: p.companionName,
-    townName: p.townName,
-    officeName: p.officeName,
-  })
+  // Only what was typed here: a name synced while this page is open must not be saved back as it was.
+  const [v, setV] = useState<Partial<Record<NameField, string>>>({})
   const [saved, setSaved] = useState(false)
   const [now] = useState(() => Date.now())
   const log = useProgress((st) => st.log)
@@ -26,7 +24,7 @@ export default function Profile() {
     p.weeklyGoal,
     now,
   )
-  const rows: [keyof typeof v, string, string | null][] = [
+  const rows: [NameField, string, string | null][] = [
     ['displayName', 'onboarding.you', null],
     ['companionName', 'onboarding.companion', DEFAULT_NAMES.companion],
     ['townName', 'onboarding.town', DEFAULT_NAMES.town],
@@ -76,6 +74,7 @@ export default function Profile() {
         onSubmit={(e) => {
           e.preventDefault()
           p.save(v)
+          setV({})
           setSaved(true)
         }}
       >
@@ -85,13 +84,13 @@ export default function Profile() {
             <input
               id={f}
               maxLength={24}
-              value={v[f]}
+              value={v[f] ?? p[f]}
               onChange={(e) => {
                 setSaved(false)
                 setV({ ...v, [f]: e.target.value })
               }}
             />
-            {def && v[f] !== def && (
+            {def && (v[f] ?? p[f]) !== def && (
               <button type="button" className="chip" onClick={() => setV({ ...v, [f]: def })}>
                 {t('onboarding.useDefault', { name: def })}
               </button>
