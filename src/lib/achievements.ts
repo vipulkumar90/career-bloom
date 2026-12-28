@@ -1,9 +1,9 @@
 // achievements.md: the medals that can be derived from the local result log today.
 // Not built yet (need watering, streak weeks, rest leaves or a 14-day gap): first-watering, watering-100,
 // first-mastered, mastered-10, mastered-50, streak-3, streak-8, rest-well, welcome-back, never-give-up,
-// rowan-memory, rank-certified. Rewards (story unlocks) are not wired yet.
+// rowan-memory. Rewards (story unlocks) are not wired yet.
 import type { LoggedResult } from '../store/progress'
-import { LESSONS } from '../content/lessons'
+import { CHAPTERS, LESSONS } from '../content/lessons'
 import { getLesson } from '../content'
 import { computeXp, jstHour, studyDay, studyWeek } from './xp'
 import { computeStreak } from './streak'
@@ -41,7 +41,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     ja: '最初の一歩',
     en: 'First Step',
     desc: 'シードリング島に到着したよ。',
-    condition: 'レッスン1をクリア',
+    condition: '第1章のレッスン1をクリア',
     tier: 'bronze',
     category: 'lessons',
   },
@@ -50,7 +50,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     ja: 'はじめての相談',
     en: 'First Client',
     desc: 'はじめての相談者を助けたよ。',
-    condition: 'レッスン3をクリア',
+    condition: '第1章のレッスン3をクリア',
     tier: 'bronze',
     category: 'lessons',
   },
@@ -59,7 +59,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     ja: '昇進の日',
     en: 'Promotion Day',
     desc: 'アシスタントコンサルタントになったよ。',
-    condition: 'レッスン8（セッションデー）をクリア',
+    condition: '第1章のレッスン8（セッションデー）をクリア',
     tier: 'gold',
     category: 'lessons',
   },
@@ -109,6 +109,15 @@ export const ACHIEVEMENTS: Achievement[] = [
     category: 'levels',
   },
   {
+    id: 'rank-certified',
+    ja: 'キャリアコンサルタント誕生',
+    en: 'Certified!',
+    desc: '見習いから、いちばん上のランクまでのぼったよ。',
+    condition: '第6章のセッションデーをクリア',
+    tier: 'gold',
+    category: 'levels',
+  },
+  {
     id: 'goal-week',
     ja: '今週もよくできました',
     en: 'Goal Week',
@@ -149,7 +158,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     ja: '安定した声',
     en: 'Steady Voice',
     desc: '第1章をとおして安定したスピーキング。',
-    condition: '5つのスピーキングで、すべて70点以上、平均80点以上',
+    condition: '第1章の5つのスピーキングで、すべて70点以上、平均80点以上',
     tier: 'gold',
     category: 'speaking',
   },
@@ -176,7 +185,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     ja: '完璧なセッション',
     en: 'Perfect Session Day',
     desc: '完璧な相談セッション。',
-    condition: 'セッションデーの4ラウンドすべてで葉っぱ3枚',
+    condition: '第1章のセッションデーの4ラウンドすべてで葉っぱ3枚',
     tier: 'gold',
     category: 'perfect',
   },
@@ -306,7 +315,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     ja: '思い出のはじめて',
     en: 'Remember the First Time',
     desc: 'はじめての相談者を、もう一度。',
-    condition: 'セッションデーのあと、レッスン3をもう一度全部クリア',
+    condition: '第1章のセッションデーのあと、第1章のレッスン3をもう一度全部クリア',
     tier: 'bronze',
     category: 'hidden',
     hidden: true,
@@ -362,7 +371,10 @@ export interface Status {
 
 const lessonIds = LESSONS.map((l) => l.id)
 const roundCount = (id: string) => LESSONS.find((l) => l.id === id)?.games.length ?? 0
-const LESSON_ROUNDS_TOTAL = LESSONS.reduce((s, l) => s + l.games.length, 0)
+// full-bloom-c1 and steady-voice are Chapter 1 medals: later chapters must not change them.
+const CH1_ROUNDS = CHAPTERS.find((c) => c.n === 1)!.lessons.flatMap((l) =>
+  l.games.map((game, i) => ({ game, key: `${l.id}#${i}` })),
+)
 
 function bestPerRound(log: LoggedResult[]) {
   const m = new Map<string, { leaves: number; speech: number | null }>()
@@ -377,9 +389,12 @@ function bestPerRound(log: LoggedResult[]) {
   }
   return m
 }
+// A lesson that is not written yet has 0 rounds, and every() on an empty list is true.
 const lessonDone = (best: ReturnType<typeof bestPerRound>, id: string) =>
+  roundCount(id) > 0 &&
   Array.from({ length: roundCount(id) }, (_, i) => best.has(`${id}#${i}`)).every(Boolean)
 const lessonAll3 = (best: ReturnType<typeof bestPerRound>, id: string) =>
+  roundCount(id) > 0 &&
   Array.from({ length: roundCount(id) }, (_, i) => best.get(`${id}#${i}`)?.leaves === 3).every(
     Boolean,
   )
@@ -404,8 +419,9 @@ export function evaluate(ctx: Ctx): Record<string, Status> {
   set('first-step', lessonDone(best, 'c1-l1'))
   set('first-client', lessonDone(best, 'c1-l3'))
   set('promotion-day', lessonDone(best, 'c1-l8'))
-  const threes = [...best.values()].filter((b) => b.leaves === 3).length
-  set('full-bloom-c1', threes >= LESSON_ROUNDS_TOTAL, { n: threes, of: LESSON_ROUNDS_TOTAL })
+  const threes = CH1_ROUNDS.filter((r) => best.get(r.key)?.leaves === 3).length
+  set('full-bloom-c1', threes === CH1_ROUNDS.length, { n: threes, of: CH1_ROUNDS.length })
+  set('rank-certified', lessonDone(best, 'c6-l8'))
 
   const { xp, level } = computeXp(log, ctx.sessions)
   for (const [id, lv] of [
@@ -438,13 +454,8 @@ export function evaluate(ctx: Ctx): Record<string, Status> {
   )
   const s90 = speech.filter((e) => e.score >= 90).length
   set('perfect-echo', s90 >= 3, { n: s90, of: 3 })
-  const sayRounds = lessonIds.flatMap(
-    (id) =>
-      (getLesson(id)?.rounds ?? [])
-        .map((r, i) => (r.gameId === 'say-it' ? `${id}#${i}` : null))
-        .filter(Boolean) as string[],
-  )
-  const sp = sayRounds.map((k) => best.get(k)?.speech ?? null)
+  const sayRounds = CH1_ROUNDS.filter((r) => r.game === 'say-it')
+  const sp = sayRounds.map((r) => best.get(r.key)?.speech ?? null)
   const have = sp.filter((v): v is number => v !== null)
   set(
     'steady-voice',

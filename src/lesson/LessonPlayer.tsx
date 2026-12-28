@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { getLesson, lessonMeta } from '../content'
+import { chapterOf, getLesson, isFinale, lessonMeta } from '../content'
+import { BONUS_EPISODES, episodeChapter } from '../content/bonus'
 import type { LessonContent } from '../content/types'
 import SayIt from '../games/sayit/SayIt'
 import SessionChoices from '../games/session/SessionChoices'
 import SentenceGarden from '../games/garden/SentenceGarden'
 import LeafMatch from '../games/leafmatch/LeafMatch'
 import { isLessonComplete, useProgress } from '../store/progress'
-import { RANK_TITLE } from '../content/ranks'
+import { RANKS, RANK_TITLE } from '../content/ranks'
+import { useNames } from '../lib/names'
 import { speak } from '../speech'
 import { Dialogue } from '../ui/Dialogue'
 import { IconArrowRight } from '../ui/icons'
@@ -24,12 +26,7 @@ type Step =
   | { kind: 'end' }
 
 // Session Day (games.md section 7): four parts of one session.
-const SEGMENTS = [
-  { ja: '準備', goal: 'ブランブルの相談メモにあることばを確認しよう。' },
-  { ja: 'あいさつ', goal: 'あいさつと自己紹介、相談の始め方を声に出そう。' },
-  { ja: 'セッション', goal: '聴いて、質問して、気持ちを受けとめよう。' },
-  { ja: 'セッションメモ', goal: '相談のまとめを、英語で書こう。' },
-]
+const SEGMENTS = ['準備', 'あいさつ', 'セッション', 'セッションメモ']
 const WEIGHT: Record<string, number> = {
   'leaf-match': 0.2,
   'say-it': 0.2,
@@ -43,7 +40,10 @@ function Player({ lesson }: { lesson: LessonContent }) {
   const [step, setStep] = useState<Step>({ kind: 'story' })
   const [results, setResults] = useState<PlayedResult[]>([])
   const exit = () => nav('/')
-  const finale = lesson.id === 'c1-l8'
+  const { fill } = useNames()
+  const chapter = chapterOf(lesson.id)!
+  const finale = isFinale(lesson.id)
+  const rank = RANK_TITLE[RANKS[chapter.n]]
   // The ceremony plays once: only if the finale was not already complete when this run began.
   const [firstClear] = useState(() => !isLessonComplete(useProgress.getState().rounds, lesson.id))
 
@@ -103,7 +103,7 @@ function Player({ lesson }: { lesson: LessonContent }) {
         <ol className="path" aria-label="セッションの進み方">
           {SEGMENTS.map((sg, k) => (
             <li
-              key={sg.ja}
+              key={sg}
               aria-current={k === step.i ? 'step' : undefined}
               className={k < step.i ? 'done' : k === step.i ? 'now' : ''}
             >
@@ -112,9 +112,9 @@ function Player({ lesson }: { lesson: LessonContent }) {
           ))}
         </ol>
         <h1>
-          ステップ {step.i + 1}/4: {SEGMENTS[step.i].ja}
+          ステップ {step.i + 1}/4: {SEGMENTS[step.i]}
         </h1>
-        <p>{SEGMENTS[step.i].goal}</p>
+        <p>{fill(chapter.segmentGoals[step.i])}</p>
         <p className="sub">終わったステップの結果は保存されるよ。</p>
         <div className="actions">
           <button
@@ -132,14 +132,21 @@ function Player({ lesson }: { lesson: LessonContent }) {
     return (
       <main className="lesson-page end promotion">
         <p className="sub">しょうしん</p>
-        <h1 lang="en">{RANK_TITLE.Junior.en}</h1>
-        <p className="rank-ja">{RANK_TITLE.Junior.ja}に昇進したよ！</p>
+        <h1 lang="en">{rank.en}</h1>
+        <p className="rank-ja">{rank.ja}に昇進したよ！</p>
         <ul className="unlocks">
-          <li>温室のデスクが、ほんもののオフィスの部屋になった。</li>
-          <li>次の島リバーベンドへの橋が見えてきた。</li>
-          <li>
-            <Link to="/episode/bonus-c1">ボーナスエピソードが届いたよ。読んでみる</Link>
-          </li>
+          {chapter.unlocks.map((u) => (
+            <li key={u}>{fill(u)}</li>
+          ))}
+          {BONUS_EPISODES.filter(
+            (e) => e.availableAfter === lesson.id && episodeChapter(e.id) === chapter.n,
+          ).map((e) => (
+            <li key={e.id}>
+              <Link to={`/episode/${e.id}`}>
+                ボーナスエピソード「{fill(e.titleJa)}」が届いたよ。読んでみる
+              </Link>
+            </li>
+          ))}
         </ul>
         <div className="actions">
           <button
@@ -216,7 +223,7 @@ function Player({ lesson }: { lesson: LessonContent }) {
         <p className="results-line">
           セッションスコア {sessionScore} / 100
           {firstClear && <br />}
-          {firstClear && <span className="ja">アシスタントコンサルタントに昇進したよ！</span>}
+          {firstClear && <span className="ja">{rank.ja}に昇進したよ！</span>}
         </p>
       )}
       <p className="leaves" role="img" aria-label={`葉っぱ ${total}枚`}>

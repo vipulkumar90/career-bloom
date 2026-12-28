@@ -445,3 +445,118 @@ main.home {
 .pill.r-lesson-7 button {
   padding-right: 3cqw;
 }
+
+/* Six chapters: island switcher (a native select over the banner) and longer names and titles */
+.banner.long {
+  font-size: 3.9cqw;
+  gap: 1.2cqw;
+}
+.banner::after {
+  content: none;
+}
+.chevron {
+  flex: none;
+  width: 3cqw;
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.banner select {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: max(100%, 44px);
+  transform: translateY(-50%);
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.banner:focus-within {
+  outline: max(0.6cqw, 3px) solid #1f5fbf;
+  outline-offset: 0.4cqw;
+}
+/* Labels grow around the centre of the badge column. */
+.stage .rank-label {
+  left: 8.24%;
+  width: auto;
+  min-width: 13.36%;
+  padding: 0 0.4cqw;
+  transform: translateX(-50%);
+}
+/* Pills keep their place; a long title first widens the pill to the right, then wraps. */
+.lessons .pill {
+  display: flex;
+  align-items: center;
+}
+.lessons button {
+  flex: none;
+  width: max-content;
+  min-width: 100%;
+  max-width: var(--pill-max, 100%);
+  height: auto;
+  min-height: 100%;
+}
+.r-lesson-2 {
+  --pill-max: 51cqw;
+}
+.r-lesson-3 {
+  --pill-max: 46cqw;
+}
+.r-lesson-4 {
+  --pill-max: 42cqw;
+}
+.r-lesson-5 {
+  --pill-max: 37cqw;
+}
+.r-lesson-6 {
+  --pill-max: 35cqw;
+}
+.r-lesson-7 {
+  --pill-max: 31.5cqw;
+}
+.r-lesson-8 {
+  --pill-max: 29cqw;
+}
+/* The two narrowest pills: less air, so the title still fits beside the check. */
+.pill.r-lesson-7 button,
+.pill.r-lesson-8 button {
+  gap: 1.4cqw;
+  padding-right: 1.6cqw;
+}
+.num {
+  height: 4.8cqw;
+}
+.r-lesson-8 .num {
+  height: 4.19cqw;
+}
+.ttl {
+  white-space: normal;
+}
+.bubble {
+  white-space: normal;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.stage .today-title.long {
+  top: 133cqw;
+  width: 62%;
+  height: 10.6cqw;
+  font-size: 5cqw;
+  line-height: 1.05;
+  white-space: normal;
+  text-wrap: balance;
+}
+.stage .today-sub {
+  width: max-content;
+  min-width: 48.66%;
+  max-width: 60%;
+  height: auto;
+  min-height: 6.454cqw;
+  padding: 0 2.5cqw;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}

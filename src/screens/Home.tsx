@@ -1,31 +1,36 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { LESSONS } from '../content/lessons'
-import { RANKS } from '../content/ranks'
-import { currentLessonIndex, useProgress } from '../store/progress'
+import { CHAPTERS, LESSONS } from '../content/lessons'
+import { RANKS, type Rank } from '../content/ranks'
+import { currentChapter, currentLessonIndex, useProgress } from '../store/progress'
 import { useT } from '../i18n'
 import { useProfile } from '../store/profile'
 import { useVocab } from '../store/vocab'
+import { useNames } from '../lib/names'
 import { computeXp, weekDays } from '../lib/xp'
-import scene from '../assets/plates/scene.webp'
-import logoFlower from '../assets/plates/logo-flower.webp'
-import sprout from '../assets/plates/sprout.webp'
-import todayBadge from '../assets/plates/today-badge.webp'
-import bTrainee from '../assets/plates/badge-trainee.webp'
-import bAssociate from '../assets/plates/badge-associate.webp'
-import bJunior from '../assets/plates/badge-junior.webp'
-import bSenior from '../assets/plates/badge-senior.webp'
-import bCertified from '../assets/plates/badge-certified.webp'
 import './home.css'
 import './home.regions.css'
 
-const BADGE = {
-  Trainee: bTrainee,
-  Junior: bJunior,
-  Associate: bAssociate,
-  Senior: bSenior,
-  Certified: bCertified,
-} as const
+const PLATES = import.meta.glob<string>('../assets/plates/*.webp', {
+  eager: true,
+  import: 'default',
+})
+const plate = (name: string, fallback = name) =>
+  PLATES[`../assets/plates/${name}.webp`] ?? PLATES[`../assets/plates/${fallback}.webp`]
+
+const BADGE: Record<Rank, string> = {
+  Trainee: plate('badge-trainee'),
+  Assistant: plate('badge-assistant', 'badge-junior'),
+  Junior: plate('badge-junior'),
+  Consultant: plate('badge-associate'),
+  Senior: plate('badge-senior'),
+  Lead: plate('badge-lead', 'badge-senior'),
+  Certified: plate('badge-certified'),
+}
+// These two images are square-cornered, so CSS cuts them to a circle.
+const ROUND = [plate('badge-senior'), plate('badge-certified')]
+// Ladder places, bottom to top; the names are the class suffixes in home.regions.css, not ranks.
+const SLOTS = ['trainee', 'junior', 'associate', 'senior', 'certified']
 
 const Check = () => (
   <svg className="chk" viewBox="0 0 24 24" aria-hidden="true">
@@ -43,6 +48,7 @@ const Check = () => (
 
 export default function Home() {
   const t = useT()
+  const { fill } = useNames()
   const [now] = useState(() => Date.now())
   const nav = useNavigate()
   const rounds = useProgress((st) => st.rounds)
@@ -54,7 +60,13 @@ export default function Home() {
   const DONE = Math.min(currentLessonIndex(rounds), LESSONS.length - 1)
   const allDone = currentLessonIndex(rounds) >= LESSONS.length
   const current = LESSONS[DONE]
-  const rank = allDone ? 'Junior' : 'Trainee'
+  const chapter = currentChapter(rounds)
+  const rankIndex = allDone ? chapter.n : chapter.n - 1
+  const rankStart = Math.min(Math.max(rankIndex - 2, 0), RANKS.length - SLOTS.length)
+  // null = follow the current chapter: progress loads after mount.
+  const [picked, setPicked] = useState<number | null>(null)
+  const viewed = CHAPTERS.find((c) => c.n === picked) ?? chapter
+  const viewedStart = LESSONS.indexOf(viewed.lessons[0])
   // From lesson 2 on, a short warm-up watering comes first (skippable; goes straight on when nothing is due).
   const go = (id: string) => nav(id === 'c1-l1' ? `/lesson/${id}` : `/water?warmup=${id}`)
   const lessonRegion = (i: number) => `r-lesson-${i + 1}`
@@ -62,9 +74,14 @@ export default function Home() {
   return (
     <main className="home">
       <div className="stage">
-        <img className="plate r-scene" src={scene} alt="" decoding="async" />
+        <img
+          className="plate r-scene"
+          src={plate(`scene-c${viewed.n}`, 'scene')}
+          alt=""
+          decoding="async"
+        />
 
-        <img className="plate r-logo-flower" src={logoFlower} alt="" />
+        <img className="plate r-logo-flower" src={plate('logo-flower')} alt="" />
         <h1 className="r-logo-text logo-text">Career Bloom</h1>
         <p className="chip r-level-chip">
           <span className="lv">Lv</span> <b>{level}</b>
@@ -76,31 +93,52 @@ export default function Home() {
           </b>{' '}
           <span className="days">days</span>
         </p>
-        <p className="banner r-chapter-banner">Seedling Isle</p>
+        <div className={`banner r-chapter-banner ${viewed.island.length > 13 ? 'long' : ''}`}>
+          <span aria-hidden="true">{viewed.island}</span>
+          <svg className="chevron" viewBox="0 0 12 8" aria-hidden="true">
+            <path d="M1.5 1.5L6 6l4.5-4.5" />
+          </svg>
+          <select
+            aria-label={t('home.islands')}
+            value={viewed.n}
+            onChange={(e) => setPicked(Number(e.target.value))}
+          >
+            {CHAPTERS.map((c) => {
+              const locked = LESSONS.indexOf(c.lessons[0]) > DONE
+              return (
+                <option key={c.n} value={c.n} disabled={locked}>
+                  {locked ? `${c.island}（${t('home.locked')}）` : c.island}
+                </option>
+              )
+            })}
+          </select>
+        </div>
 
         <span className="rank-line r-rank-line-0" aria-hidden="true" />
         <span className="rank-line r-rank-line-1" aria-hidden="true" />
         <span className="rank-line r-rank-line-2" aria-hidden="true" />
         <span className="rank-line r-rank-line-3" aria-hidden="true" />
         <ol className="ranks" aria-label={t('home.ranks')}>
-          {[...RANKS].reverse().map((r) => (
-            <li key={r} aria-current={r === rank ? 'step' : undefined}>
-              <img
-                className={`plate r-badge-${r.toLowerCase()} ${r === 'Certified' || r === 'Senior' ? 'round' : ''}`}
-                src={BADGE[r]}
-                alt=""
-              />
-              <span className={`rank-label r-rank-${r.toLowerCase()} ${r === rank ? 'now' : ''}`}>
-                {r}
-              </span>
-            </li>
-          ))}
+          {SLOTS.map((slot, i) => {
+            const r = RANKS[rankStart + i]
+            const now = rankStart + i === rankIndex
+            return (
+              <li key={slot} aria-current={now ? 'step' : undefined}>
+                <img
+                  className={`plate r-badge-${slot} ${ROUND.includes(BADGE[r]) ? 'round' : ''}`}
+                  src={BADGE[r]}
+                  alt=""
+                />
+                <span className={`rank-label r-rank-${slot} ${now ? 'now' : ''}`}>{r}</span>
+              </li>
+            )
+          }).reverse()}
         </ol>
 
-        <ol className="lessons" aria-label="Seedling Isle">
-          {LESSONS.map((l, i) => {
-            const state =
-              i < DONE || (allDone && i === DONE) ? 'done' : i === DONE ? 'current' : 'locked'
+        <ol className="lessons" aria-label={viewed.island}>
+          {viewed.lessons.map((l, i) => {
+            const at = viewedStart + i
+            const state = at < DONE || allDone ? 'done' : at === DONE ? 'current' : 'locked'
             return (
               <li key={l.id} className={`pill ${state} ${lessonRegion(i)}`}>
                 <button
@@ -118,16 +156,18 @@ export default function Home() {
           })}
         </ol>
 
-        <p className="bubble r-bubble">{current.bubbleJa}</p>
-        <img className="plate r-sprout" src={sprout} alt={t('home.sproutAlt')} />
+        <p className="bubble r-bubble">{fill(current.bubbleJa)}</p>
+        <img className="plate r-sprout" src={plate('sprout')} alt={t('home.sproutAlt')} />
 
         <div className="today-card r-today-card" aria-hidden="true" />
-        <img className="plate r-today-badge" src={todayBadge} alt="" />
+        <img className="plate r-today-badge" src={plate('today-badge')} alt="" />
         <span className="today-num r-today-badge" aria-hidden="true">
-          {DONE + 1}
+          {chapter.lessons.indexOf(current) + 1}
         </span>
-        <h2 className="today-title r-today-title">{current.titleEn}</h2>
-        <p className="today-sub r-today-sub">{current.topicJa}</p>
+        <h2 className={`today-title r-today-title ${current.titleEn.length > 13 ? 'long' : ''}`}>
+          {current.titleEn}
+        </h2>
+        <p className="today-sub r-today-sub">{fill(current.topicJa)}</p>
         <button type="button" className="go r-today-go" onClick={() => go(current.id)}>
           {t('home.start')} <span aria-hidden="true">▶</span>
         </button>

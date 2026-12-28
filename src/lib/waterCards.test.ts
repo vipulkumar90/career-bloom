@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { buildCards, gapCorrect, warmupLesson, type WaterContent } from './waterCards'
-import { WATER_CONTENT } from './waterContent'
+import { waterContent } from './waterContent'
 import { newCard } from './leitner'
-import { VOCAB } from '../content'
+import { LESSONS, VOCAB } from '../content'
+import type { RoundBest } from '../store/progress'
 
 const gap = {
   before: 'You feel ',
@@ -35,6 +36,28 @@ describe('buildCards', () => {
   })
 })
 
+/** Progress with the first n lessons complete. */
+const doneUpTo = (n: number) =>
+  Object.fromEntries(
+    LESSONS.slice(0, n).flatMap((l) => l.games.map((_g, i) => [`${l.id}#${i}`, {} as RoundBest])),
+  )
+
+describe('waterContent', () => {
+  it('uses only lessons up to and including the current one', () => {
+    for (let n = 0; n <= LESSONS.length; n++) {
+      const reached = LESSONS.slice(0, n + 1)
+      const items = new Set<unknown>(
+        reached.flatMap((l) => l.rounds.flatMap((r): unknown[] => ('items' in r ? r.items : []))),
+      )
+      const words = new Set(reached.flatMap((l) => l.vocab.map((v) => v.id)))
+      const c = waterContent(doneUpTo(n))
+      expect([...c.gaps, ...c.says].every((i) => items.has(i))).toBe(true)
+      expect(new Set(c.vocabIds)).toEqual(words)
+      expect(c.vocabIds.length).toBe(words.size)
+    }
+  })
+})
+
 describe('helpers', () => {
   it('gapCorrect ignores case and spaces', () => expect(gapCorrect(gap, ' Worried ')).toBe(true))
   it('warmupLesson accepts later lessons only', () => {
@@ -44,9 +67,9 @@ describe('helpers', () => {
     expect(warmupLesson(null)).toBeNull()
   })
   it('real content: gap answers are among the options; vocab exists for say-it ids', () => {
-    expect(WATER_CONTENT.gaps.length).toBeGreaterThan(0)
-    for (const g of WATER_CONTENT.gaps) expect(g.options).toContain(g.answer)
-    for (const s of WATER_CONTENT.says)
-      for (const v of s.vocabIds ?? []) expect(VOCAB[v]).toBeDefined()
+    const all = waterContent(doneUpTo(LESSONS.length))
+    expect(all.gaps.length).toBeGreaterThan(0)
+    for (const g of all.gaps) expect(g.options).toContain(g.answer)
+    for (const s of all.says) for (const v of s.vocabIds ?? []) expect(VOCAB[v]).toBeDefined()
   })
 })

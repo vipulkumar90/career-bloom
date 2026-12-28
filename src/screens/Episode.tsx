@@ -1,8 +1,8 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { getBonus } from '../content/bonus'
+import { episodeChapter, getBonus } from '../content/bonus'
 import { lessonMeta } from '../content'
 import { useNames } from '../lib/names'
-import { isLessonComplete, useProgress } from '../store/progress'
+import { currentChapter, isLessonComplete, useProgress } from '../store/progress'
 import { Dialogue } from '../ui/Dialogue'
 
 export default function Episode() {
@@ -19,7 +19,8 @@ export default function Episode() {
     </div>
   )
 
-  if (!ep)
+  // The sealed page names a lesson, so episodes of a chapter not reached yet stay unknown.
+  if (!ep || episodeChapter(ep.id) > currentChapter(rounds).n)
     return (
       <main className="lesson-page">
         <h1>エピソードが見つからないよ</h1>

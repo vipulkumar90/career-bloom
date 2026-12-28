@@ -24,6 +24,8 @@ export const ja = {
     today: '今日のレッスン',
     goal: '週間目標',
     ranks: 'ランク',
+    islands: '島をえらぶ',
+    locked: 'まだ行けないよ',
     bubble: '今日はオープンクエスチョンだよ!',
     sproutAlt: '{{companion}}',
     start: 'はじめる',

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useProgress } from '../store/progress'
 import { useVocab } from '../store/vocab'
 import { VOCAB } from '../content'
 import { dueQueue } from '../lib/leitner'
@@ -11,9 +12,9 @@ import {
   warmupLesson,
   type WaterCard,
 } from '../lib/waterCards'
-import { WATER_CONTENT } from '../lib/waterContent'
+import { waterContent } from '../lib/waterContent'
 import { bestMatch } from '../games/sayit/match'
-import { listen, speak, speechSupported } from '../speech'
+import { abortListening, listen, speak, speechSupported } from '../speech'
 import { Leaf, Plant } from '../ui/icons'
 
 const LIMIT = 20
@@ -32,11 +33,22 @@ const shuffle = <T,>(a: T[]) => {
  * Right = up a box, miss = down a box.
  */
 export default function Water() {
-  // The queue is built once from stored cards, so wait until they are loaded from IndexedDB.
-  const [ready, setReady] = useState(useVocab.persist.hasHydrated())
-  useEffect(() => useVocab.persist.onFinishHydration(() => setReady(true)), [])
+  // The queue is built once from stored cards and progress, so wait until both are loaded from IndexedDB.
+  const [ready, setReady] = useState(storesLoaded)
+  useEffect(() => {
+    // Never back to false: a later re-read of the stores must not end the session.
+    const check = () => storesLoaded() && setReady(true)
+    const a = useVocab.persist.onFinishHydration(check)
+    const b = useProgress.persist.onFinishHydration(check)
+    return () => {
+      a()
+      b()
+    }
+  }, [])
   return ready ? <WaterSession /> : null
 }
+
+const storesLoaded = () => useVocab.persist.hasHydrated() && useProgress.persist.hasHydrated()
 
 function WaterSession() {
   const nav = useNavigate()
@@ -46,9 +58,10 @@ function WaterSession() {
   const cards = useVocab((s) => s.cards)
   const reviewCard = useVocab((s) => s.reviewCard)
   const endSession = useVocab((s) => s.endSession)
+  const [content] = useState(() => waterContent(useProgress.getState().rounds))
   const [queue] = useState<WaterCard[]>(() => {
     const ids = dueQueue(cards, Date.now(), warm ? WARMUP_LIMIT : LIMIT).filter((id) => VOCAB[id])
-    return buildCards(ids, cards, VOCAB, WATER_CONTENT, speechSupported)
+    return buildCards(ids, cards, VOCAB, content, speechSupported)
   })
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<string | null>(null)
@@ -131,7 +144,7 @@ function WaterSession() {
         </button>
       )}
       {card.kind === 'meaning' && (
-        <MeaningCard key={i} id={card.id} picked={picked} choose={choose} />
+        <MeaningCard key={i} id={card.id} pool={content.vocabIds} picked={picked} choose={choose} />
       )}
       {card.kind === 'gap' && <GapCard key={i} card={card} picked={picked} choose={choose} />}
       {card.kind === 'say' && <SayCard key={i} card={card} done={!!picked} onResult={choose} />}
@@ -152,19 +165,19 @@ const mark = (state: string) => (state === 'ok' ? ' âœ“' : state === 'no' ? ' â†
 /** English word -> pick the Japanese meaning. */
 function MeaningCard({
   id,
+  pool,
   picked,
   choose,
 }: {
   id: string
+  pool: string[] // words the wrong options come from
   picked: string | null
   choose: Choose
 }) {
   const options = useMemo(() => {
-    const others = shuffle(
-      Object.keys(VOCAB).filter((k) => k !== id && VOCAB[k].ja !== VOCAB[id].ja),
-    ).slice(0, 2)
+    const others = shuffle(pool.filter((k) => k !== id && VOCAB[k].ja !== VOCAB[id].ja)).slice(0, 2)
     return shuffle([id, ...others])
-  }, [id])
+  }, [id, pool])
   return (
     <>
       <h1 lang="en">{VOCAB[id].en}</h1>
@@ -252,6 +265,7 @@ function SayCard({
   const s = card.say
   const [state, setState] = useState<'idle' | 'listening' | 'fallback'>('idle')
   const [msg, setMsg] = useState('')
+  useEffect(() => abortListening, []) // leaving the card closes the mic
   const go = async () => {
     setState('listening')
     setMsg('')

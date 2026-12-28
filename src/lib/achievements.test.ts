@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ACHIEVEMENTS, earnedDates, evaluate } from './achievements'
 import type { LoggedResult } from '../store/progress'
+import { CHAPTERS, getLesson, type Chapter } from '../content'
 
 const ev = (
   over: Partial<LoggedResult> & Pick<LoggedResult, 'lessonId' | 'roundIndex' | 'gameId'>,
@@ -106,6 +107,37 @@ describe('achievements', () => {
       ),
     )
     expect(evaluate({ ...ctx(log), now: Date.parse(wk(3, 0)) })['streak-3'].earned).toBe(true)
+  })
+})
+
+describe('chapter medals', () => {
+  const play = (lessons: Chapter['lessons'], over: Partial<LoggedResult> = {}) =>
+    lessons.flatMap((l) =>
+      l.games.map((gameId, roundIndex) =>
+        ev({ lessonId: l.id, roundIndex, gameId, meta: { inputMode: 'speech' }, ...over }),
+      ),
+    )
+  const ch1 = CHAPTERS[0].lessons
+  const later = CHAPTERS.slice(1).flatMap((c) => c.lessons)
+
+  it('a full Chapter 1 is enough for the Chapter 1 medals, and does not certify', () => {
+    expect(later.length).toBeGreaterThan(0)
+    const st = evaluate(ctx(play(ch1)))
+    for (const id of ['full-bloom-c1', 'steady-voice', 'promotion-day', 'perfect-session-day'])
+      expect(st[id].earned, id).toBe(true)
+    expect(st['rank-certified'].earned).toBe(false)
+  })
+  it('later chapters neither add to the Chapter 1 medals nor take them away', () => {
+    const only = evaluate(ctx(play(later)))
+    expect(only['full-bloom-c1']).toMatchObject({ earned: false, progress: { n: 0 } })
+    expect(only['steady-voice']).toMatchObject({ earned: false, progress: { n: 0 } })
+    const both = evaluate(ctx([...play(ch1), ...play(later, { score: 40, leaves: 1 })]))
+    expect(both['full-bloom-c1'].earned && both['steady-voice'].earned).toBe(true)
+  })
+  it('rank-certified comes from c6-l8, only once that lesson exists', () => {
+    const l = getLesson('c6-l8')
+    const log = l ? play([l]) : [ev({ lessonId: 'c6-l8', roundIndex: 0, gameId: 'say-it' })]
+    expect(evaluate(ctx(log))['rank-certified'].earned).toBe(!!l)
   })
 })
 

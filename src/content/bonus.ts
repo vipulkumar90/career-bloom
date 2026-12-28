@@ -131,3 +131,6 @@ export const BONUS_EPISODES: BonusEpisode[] = [
 ]
 
 export const getBonus = (id: string) => BONUS_EPISODES.find((e) => e.id === id)
+
+/** Chapter an episode belongs to, from its id (availableAfter can be the previous chapter's finale). */
+export const episodeChapter = (id: string) => Number(/^bonus-c(\d)/.exec(id)?.[1])

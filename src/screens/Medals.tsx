@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BONUS_EPISODES } from '../content/bonus'
+import { BONUS_EPISODES, episodeChapter } from '../content/bonus'
 import { useNames } from '../lib/names'
-import { isLessonComplete, useProgress } from '../store/progress'
+import { currentChapter, isLessonComplete, useProgress } from '../store/progress'
 import { useProfile } from '../store/profile'
 import { useVocab } from '../store/vocab'
 import {
@@ -45,6 +45,14 @@ export default function Medals() {
   const close = () => {
     setOpen(null)
     opener.current?.focus()
+  }
+  const onSheetKey = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === 'Escape') close()
+    else if (e.key === 'Tab') {
+      // The close button is the only control in the sheet, so Tab always lands on it.
+      e.preventDefault()
+      e.currentTarget.querySelector('button')?.focus()
+    }
   }
 
   return (
@@ -138,17 +146,19 @@ export default function Medals() {
       <section className="medal-sec" aria-labelledby="sec-bonus">
         <h2 id="sec-bonus">ボーナスエピソード</h2>
         <ul className="bonus-list">
-          {BONUS_EPISODES.map((e) => {
-            const open = isLessonComplete(rounds, e.availableAfter)
-            return (
-              <li key={e.id}>
-                <Link to={`/episode/${e.id}`}>
-                  <span lang="en">{fill(e.title)}</span>
-                  <small>{open ? 'よむ' : 'ふうのされた手紙'}</small>
-                </Link>
-              </li>
-            )
-          })}
+          {BONUS_EPISODES.filter((e) => episodeChapter(e.id) <= currentChapter(rounds).n).map(
+            (e) => {
+              const open = isLessonComplete(rounds, e.availableAfter)
+              return (
+                <li key={e.id}>
+                  <Link to={`/episode/${e.id}`}>
+                    <span lang="en">{fill(e.title)}</span>
+                    <small>{open ? 'よむ' : 'ふうのされた手紙'}</small>
+                  </Link>
+                </li>
+              )
+            },
+          )}
         </ul>
       </section>
 
@@ -156,11 +166,12 @@ export default function Medals() {
         <div className="sheet-backdrop" onClick={close}>
           <div
             className="sheet medal-sheet"
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={open.ja}
             onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.key === 'Escape' && close()}
+            onKeyDown={onSheetKey}
           >
             <button
               type="button"
