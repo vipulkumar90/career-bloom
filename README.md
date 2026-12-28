@@ -35,6 +35,6 @@ The app stores no audio. When you use the microphone, Chrome's speech recognitio
 Vite · React · TypeScript (strict) · Zustand + IndexedDB · Supabase (Postgres with row-level security) · Web Speech API · vite-plugin-pwa · Vitest · Cloudflare Workers (static assets)
 
 ## Status
-All six chapters are written and playable in this repo. The live site still has an earlier version. The Japanese in the new chapters has not been read by a native speaker yet.
+All six chapters are live and playable. The Japanese in the new chapters has not been read by a native speaker yet.
 
 Original characters and art only. Music and some nature sounds are by others, under open licences (see the credits).
