@@ -757,7 +757,7 @@ Lesson 8 of every chapter is "Session Day" (finale using all that chapter's skil
 
 - **Rapport (ラポール):** trust and a safe feeling between client and consultant. It comes first; without it, the client does not talk openly.
 - **Active listening (傾聴):** listen to understand, not to answer. The 厚生労働省 mental-health portal explains 傾聴 with Rogers' three attitudes (below).
-- **Ivey's micro-skills (アイビイのマイクロカウンセリング):** Allen Ivey organized skills that many counselling schools share into a hierarchy (階層表). The base is **attending behaviour (かかわり行動)**: eye contact, body language, voice, and staying on the client's topic, and the **basic listening sequence (基本的傾聴の連鎖)**: open and closed questions, encouraging (はげまし), paraphrasing (いいかえ), reflecting feelings (感情の反映) and summarizing (要約). The MHLW 能力評価 text lists かかわり行動 and 基本的傾聴の連鎖 as concrete techniques for building rapport.
+- **Ivey's micro-skills (アイビイのマイクロカウンセリング):** Allen Ivey organized skills that many counselling schools share into a hierarchy (階層表). Its lowest tier is 民族的多重文化的要素・ウエルネス (multicultural factors and wellness; 2007 version, newer editions may differ). Next comes **attending behaviour (かかわり行動)**: eye contact, body language, voice, and staying on the client's topic, and the **basic listening sequence (基本的傾聴の連鎖)**: open and closed questions, client observation (クライエント観察技法), encouraging (はげまし), paraphrasing (いいかえ), reflecting feelings (感情の反映) and summarizing (要約). The MHLW 能力評価 text lists かかわり行動 and 基本的傾聴の連鎖 as concrete techniques for building rapport. Figure: p.98 of https://www.mhlw.go.jp/bunya/nouryoku/kyarikon/dl/h24text-15.pdf
 - **Open vs closed questions (開かれた質問／閉ざされた質問):** closed = short answer (yes/no, a fact); open = *What / How*, lets the client talk freely.
 - **Reflecting feelings (感情の反映):** say the client's feeling back (*You feel ___ because ___*).
 - **Rogers' client-centred approach (来談者中心療法, Carl Rogers):** In 1957 Rogers proposed **six** conditions that are "necessary and sufficient" for personality change. Three are about the counsellor and are now called the **core conditions**:
@@ -835,6 +835,8 @@ Mitchell, Levin & Krumboltz (1999), "Planned Happenstance: Constructing Unexpect
   7. 新たな仕事への適応の支援: help the client adapt to the new job
   8. 相談過程の総括: review and close the whole process
 
+**Pending change:** on 2026-12-25 MHLW published a proposal to rename step 4 to 啓発的経験の支援. No effective date found; keep the current name until it is final. https://www.mhlw.go.jp/stf/newpage_78244.html
+
 **Commonly taught related model:** the six steps of career formation (キャリア形成の6ステップ): 自己理解 → しごと理解 → 啓発的経験 → 意思決定 → 方策の実行 → 新たな環境への適応 (MHLW technique-development report). Note the wording: 新たな**環境**への適応 here vs 新たな**仕事**への適応 in the 養成講習 list.
 
 **Chapter ↔ official step mapping**
@@ -852,10 +854,13 @@ Mitchell, Levin & Krumboltz (1999), "Planned Happenstance: Constructing Unexpect
 
 ### To verify
 
-- Super: **nine roles verified** (CERIC article, read in full: child, student, leisurite, citizen, worker, spouse, homemaker, parent, pensioner) + four theatres (from the 1980 paper's snippet). Still open after a second search: exactly which roles the original rainbow *figure* draws. Sources disagree (6, 7, 8 or 9 bands in secondary drawings), so the app keeps teaching 'nine roles (Super, 1980)' and labels any drawing a simplified example. Life stages and their age ranges are also still from secondary memory; the CERIC page gives none.
-- Schein: **8 anchors verified**. JA names now follow the MHLW ジョブ・カード講習テキスト (平成30年10月版) as quoted by asuene.com (2026): 専門・職能的コンピタンス, 全般管理コンピタンス, 自律・独立, 保障・安定, 起業家的創造性, 奉仕・社会貢献, 純粋な挑戦, ライフスタイル. NOT read from the MHLW PDF itself (the full text PDF is over the 10 MB fetch limit; the two smaller MHLW PDFs did not contain it). Other sites differ (kaonavi: 管理能力, ワークライフバランス, チャレンジ), so the names vary by text. Ch5 is not built yet; re-check against the PDF before writing Ch5 JA copy.
-- Short descriptions of each official process step (the parenthetical English above) are my plain-English glosses of the step names, not quotations.
-- Ivey hierarchy order (exact tiers) was not read from the figure; only the basic tiers named above are used.
+Checked 2026-12-29 against primary or official text:
+- Schein: all eight Japanese names match the MHLW job-card text, printed p.44 (text_seido-H3010-1.pdf).
+- Super: nine roles, life stages and ages confirmed (JILPT 資料シリーズ 165, pp.19-20; it gives 45-65 for maintenance). Its figure names six roles plus an "other roles" band, so label any drawing a simplified example.
+- Holland (order, names, opposites) and Krumboltz (five skills) confirmed (same JILPT PDF, pp.25-26, 47).
+- Step glosses fit the exam scope (career-shiken.org past-03.pdf); step 7 there means follow-up after the plan is carried out.
+
+Still open: the original papers of Super (1980), Rogers (1957) and Mitchell et al. (1999) were not read; Schein's "five, then three added" history and the Truax and Carkhuff "core conditions" origin rest on secondary sources.
 
 ---
 

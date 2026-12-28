@@ -12,6 +12,7 @@ changes.md
 test-report.md
 decisions.md
 playtest-feedback.md
+swarm-log.md
 *.tsbuildinfo
 dev-dist
 
