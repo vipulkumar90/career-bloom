@@ -12,6 +12,11 @@ export default defineConfig({
       // Fonts and art are cached the first time they load, so lessons look right offline afterwards.
       runtimeCaching: [
         {
+          urlPattern: ({ url }: { url: URL }) => url.pathname.endsWith('.ogg'),
+          handler: 'CacheFirst',
+          options: { cacheName: 'cb-sound', expiration: { maxEntries: 30 } },
+        },
+        {
           urlPattern: ({ url }: { url: URL }) => /\.(woff2?|webp|png|svg)$/.test(url.pathname),
           handler: 'CacheFirst',
           options: {

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { LeafMatchContent, LeafMatchPair } from '../../content/types'
+import { play } from '../../audio'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
 import { keepMissed } from '../shared/practice'
@@ -91,6 +92,7 @@ export default function LeafMatch({ content, onDone, onExit, onAttempt, practice
     setHintRun(0)
     if (side === (audio ? 'ja' : 'en')) void speak(byId(id).en)
     if (!sel || sel.side === side) {
+      play('tap')
       setSel(sel && sel.side === side && sel.id === id ? null : { side, id })
       return
     }
@@ -100,7 +102,8 @@ export default function LeafMatch({ content, onDone, onExit, onAttempt, practice
       const nm = [...matched, enId]
       setMatched(nm)
       setSel(null)
-      setStreak((s) => s + 1)
+      setStreak(streak + 1)
+      play((streak + 1) % 3 === 0 ? 'streak' : 'match')
       setLine(`${byId(enId).en} = ${byId(enId).ja}`)
       if (nm.length === pairs.length) finish(mismatches, missed)
     } else {
@@ -109,6 +112,7 @@ export default function LeafMatch({ content, onDone, onExit, onAttempt, practice
       const given = side === 'en' ? byId(id).en : byId(id).ja
       const expected = sel.side === 'en' ? first.ja : first.en
       const mm = mismatches + 1
+      play('retry')
       const miss = {
         ...missed,
         [first.id]: {

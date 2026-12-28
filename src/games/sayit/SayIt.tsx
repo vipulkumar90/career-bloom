@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import type { SayItContent } from '../../content/types'
+import { play as playEffect } from '../../audio'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
 import { keepMissed } from '../shared/practice'
@@ -124,6 +125,8 @@ export default function SayIt({ content, onDone, onExit, onAttempt, practice }: 
       return
     }
     nulls.current = 0
+    if (r.score >= 70) playEffect(r.score >= 90 ? 'three' : 'two')
+    else if (r.score < 40) playEffect('tap')
     setInputModes((s) => new Set(s).add(via))
     setLast(r)
     setAttempts((a) => a + 1)

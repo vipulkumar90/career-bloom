@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { SessionChoice, SessionChoicesContent, SkillTag } from '../../content/types'
+import { play } from '../../audio'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
 import { keepMissed } from '../shared/practice'
@@ -109,6 +110,7 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
     setPhase({ kind: 'react', choice: c })
     setSel(null)
     setLine(undefined)
+    if (c.quality !== 'good') play(c.quality === 'best' ? 'match' : 'retry')
     void speak(fill(c.clientReaction))
   }
 
@@ -317,7 +319,10 @@ export default function SessionChoices({ content, onDone, onExit, onAttempt, pra
                       lang="en"
                       className={`reply ${sel === c.id ? 'on' : ''} ${isTried ? 'tried' : ''} ${faded === c.id ? 'faded' : ''} ${isBestHint ? 'best-hint' : ''}`}
                       disabled={isTried || phase.kind === 'react'}
-                      onClick={() => setSel(c.id)}
+                      onClick={() => {
+                        play('tap')
+                        setSel(c.id)
+                      }}
                     >
                       {isBestHint && <Leaf size={18} />} {fill(c.text)}
                       {isTried && <span className="ja"> ↺ 試した</span>}

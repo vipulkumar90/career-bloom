@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { IconPause, IconHint } from '../../ui/icons'
+import { SoundButton } from '../../ui/SoundButton'
 import sproutImg from '../../assets/plates/sprout.webp'
 import { stopSpeaking, abortListening } from '../../speech'
 
@@ -94,6 +95,7 @@ export default function GameShell(p: GameShellProps) {
       {p.paused && (
         <div className="sheet-backdrop">
           <div className="sheet" role="dialog" aria-modal="true" aria-label="一時停止">
+            <SoundButton className="sheet-sound" />
             <h2>一時停止中</h2>
             <button type="button" className="primary" ref={resumeRef} onClick={p.onResume}>
               つづける

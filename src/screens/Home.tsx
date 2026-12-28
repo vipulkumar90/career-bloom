@@ -8,6 +8,8 @@ import { useProfile } from '../store/profile'
 import { useVocab } from '../store/vocab'
 import { useNames } from '../lib/names'
 import { computeXp, weekDays } from '../lib/xp'
+import { useScene } from '../audio'
+import { SoundButton } from '../ui/SoundButton'
 import './home.css'
 import './home.regions.css'
 
@@ -66,6 +68,7 @@ export default function Home() {
   // null = follow the current chapter: progress loads after mount.
   const [picked, setPicked] = useState<number | null>(null)
   const viewed = CHAPTERS.find((c) => c.n === picked) ?? chapter
+  useScene(viewed.n, true)
   const viewedStart = LESSONS.indexOf(viewed.lessons[0])
   // From lesson 2 on, a short warm-up watering comes first (skippable; goes straight on when nothing is due).
   const go = (id: string) => nav(id === 'c1-l1' ? `/lesson/${id}` : `/water?warmup=${id}`)
@@ -93,6 +96,7 @@ export default function Home() {
           </b>{' '}
           <span className="days">days</span>
         </p>
+        <SoundButton className="r-sound" />
         <div className={`banner r-chapter-banner ${viewed.island.length > 13 ? 'long' : ''}`}>
           <span aria-hidden="true">{viewed.island}</span>
           <svg className="chevron" viewBox="0 0 12 8" aria-hidden="true">

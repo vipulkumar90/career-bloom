@@ -1,5 +1,6 @@
 import { BrowserRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { useAudioStart } from './audio'
 import { useSession } from './auth/useSession'
 import { useT } from './i18n'
 import { reloadStores } from './store/account'
@@ -30,6 +31,7 @@ function Shell() {
       window.removeEventListener('offline', off)
     }
   }, [])
+  useAudioStart()
   const { pathname } = useLocation()
   const inLesson = pathname.startsWith('/lesson/')
   const tabs = [

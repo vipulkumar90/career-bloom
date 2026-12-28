@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { chapterOf, getLesson, isFinale, lessonMeta, LESSONS } from '../content'
 import { BONUS_EPISODES, episodeChapter } from '../content/bonus'
 import type { LessonContent } from '../content/types'
+import { play, useScene } from '../audio'
 import SayIt from '../games/sayit/SayIt'
 import SessionChoices from '../games/session/SessionChoices'
 import SentenceGarden from '../games/garden/SentenceGarden'
@@ -11,6 +12,7 @@ import { currentLessonIndex, useProgress } from '../store/progress'
 import { RANKS, RANK_TITLE } from '../content/ranks'
 import { useNames } from '../lib/names'
 import { speak } from '../speech'
+import { SoundButton } from '../ui/SoundButton'
 import { Dialogue } from '../ui/Dialogue'
 import { IconArrowRight } from '../ui/icons'
 import { Leaf } from '../ui/icons'
@@ -76,11 +78,16 @@ function Player({ lesson }: { lesson: LessonContent }) {
   const { fill } = useNames()
   const chapter = chapterOf(lesson.id)!
   const finale = isFinale(lesson.id)
+  useScene(chapter.n, step.kind !== 'round') // games keep only the quiet ambience
+  useEffect(() => {
+    if (step.kind === 'promotion') play('ceremony')
+  }, [step.kind])
   const rank = RANK_TITLE[RANKS[chapter.n]]
 
   if (step.kind === 'story')
     return (
       <main className="lesson-page">
+        <SoundButton className="story-sound" />
         <h1>{lesson.titleJa}</h1>
         <p className="sub" lang="en">
           {lesson.titleEn}

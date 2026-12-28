@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { play, useScene } from '../audio'
 import { useProgress } from '../store/progress'
 import { useVocab } from '../store/vocab'
 import { VOCAB } from '../content'
@@ -51,6 +52,7 @@ export default function Water() {
 const storesLoaded = () => useVocab.persist.hasHydrated() && useProgress.persist.hasHydrated()
 
 function WaterSession() {
+  useScene(null, false)
   const nav = useNavigate()
   const [params] = useSearchParams()
   const warm = warmupLesson(params.get('warmup'))
@@ -80,6 +82,7 @@ function WaterSession() {
   }
   /** Record one card result (right = up a box, miss = down a box). */
   const answer = (ok: boolean) => {
+    play(ok ? 'match' : 'retry')
     if (ok) setRight((r) => r + 1)
     reviewCard(card.id, ok, new Date().toISOString())
     void speak(VOCAB[card.id].en)

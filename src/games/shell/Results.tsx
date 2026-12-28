@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { play } from '../../audio'
 import { Leaf, Plant, IconRetry, IconArrowRight } from '../../ui/icons'
 import { leavesFor, type GameMistake } from '../shared/score'
 import { showGiven } from '../shared/practice'
@@ -31,6 +33,12 @@ export default function Results({
   extra,
 }: Props) {
   const leaves = leavesFor(score)
+  useEffect(() => {
+    const timers = Array.from({ length: leaves }, (_, i) =>
+      window.setTimeout(() => play('leaf'), 300 + i * 280),
+    )
+    return () => timers.forEach((t) => window.clearTimeout(t))
+  }, [leaves])
   const [, en, ja] = LINE.find(([min]) => score >= min)!
   return (
     <section className="results" aria-label="けっか">

@@ -560,3 +560,10 @@ main.home {
   text-align: center;
   text-wrap: balance;
 }
+
+.stage .r-sound {
+  position: absolute;
+  z-index: 3;
+  left: 62.5%;
+  top: 0.2cqw;
+}

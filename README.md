@@ -15,6 +15,7 @@ A cozy, game-like English-learning PWA. You run a tiny consulting office on a ga
 - **Watering**: spaced-repetition review of learned words (Leitner boxes), with meaning, fill-the-gap and say-it cards and a short warm-up before lessons.
 - Lessons left halfway go on at the first unfinished part. Bonus story episodes open along the way.
 - Offline-first progress, XP and medals that sync across devices (Supabase magic-link login).
+- Game sounds, plus optional music and nature sounds for each island (off until switched on in the profile). They get quieter while English is spoken and stop while the microphone listens. Credits: `src/assets/sound/CREDITS.md`.
 - Speaking uses the browser's Web Speech API. Every speaking task also works by typing or self-rating.
 
 ## Run locally
@@ -36,4 +37,4 @@ Vite · React · TypeScript (strict) · Zustand + IndexedDB · Supabase (Postgre
 ## Status
 All six chapters are written and playable in this repo. The live site still has an earlier version. The Japanese in the new chapters has not been read by a native speaker yet.
 
-Original characters and art only.
+Original characters and art only. Music and some nature sounds are by others, under open licences (see the credits).

@@ -14,6 +14,7 @@ import type {
   SGOrderItem,
 } from '../../content/types'
 import { explainFor } from '../../content/grammar'
+import { play } from '../../audio'
 import GameShell from '../shell/GameShell'
 import Results from '../shell/Results'
 import { keepMissed } from '../shared/practice'
@@ -142,6 +143,7 @@ export default function SentenceGarden({ content, onDone, onExit, onAttempt, pra
 
   const report: Report = ({ correct, given }) => {
     const n = checks + 1
+    play(correct ? 'match' : 'retry')
     if (correct) {
       const revealed = hint === 3
       setResults((r) => [...r, { score: itemScore(n, hint), checks: n, firstWrong, revealed }])
@@ -359,12 +361,14 @@ function Order({ item, hint, solved, report }: ModeProps<SGOrderItem>) {
   const punct = item.answer.trim().slice(-1)
   const place = (t: (typeof all)[number]) => {
     if (solved) return
+    play('tap')
     setTray((a) => a.filter((x) => x.id !== t.id))
     setRow((r) => [...r, t])
     setWrongIds([])
   }
   const back = (t: (typeof all)[number]) => {
     if (solved) return
+    play('tap')
     setRow((r) => r.filter((x) => x.id !== t.id))
     setTray((a) => [...a, t])
     setWrongIds([])
@@ -579,7 +583,10 @@ function useOptions(
               className={`chip ${pick === o ? 'on' : ''} ${next ? 'next' : ''}`}
               tabIndex={o === tabStop ? 0 : -1}
               disabled={off(o)}
-              onClick={() => setPick(o)}
+              onClick={() => {
+                play('tap')
+                setPick(o)
+              }}
             >
               {next ? '→ ' : ''}
               {out.includes(o) ? `${o} ↺` : o}
@@ -624,8 +631,9 @@ function Fix({ item, ...p }: ModeProps<SGFixItem>) {
   const searching = !found && !solved
   const tap = (i: number) => {
     if (!searching) return
-    if (i === item.errorIndex) return setFound(true)
     if (taps.includes(i)) return
+    play(i === item.errorIndex ? 'tap' : 'retry')
+    if (i === item.errorIndex) return setFound(true)
     if (taps.length === 2) assist()
     setTaps([...taps, i])
   }
