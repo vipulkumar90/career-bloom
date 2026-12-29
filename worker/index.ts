@@ -9,4 +9,10 @@ export async function ping() {
   console.log(`Supabase ping: ${res.status}`)
 }
 
-export default { scheduled: ping }
+type Env = { ASSETS: { fetch: typeof fetch } }
+
+export default {
+  // Paths that are not files and not browser page loads arrive here: answer them with the app too.
+  fetch: (req: Request, env: Env) => env.ASSETS.fetch(req),
+  scheduled: ping,
+}
