@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useT } from '../i18n'
 import { useSound } from '../audio'
-import { getSupabase } from '../supabase'
+import { signOut } from '../auth/signOut'
 import { DEFAULT_NAMES, useProfile } from '../store/profile'
 import { useProgress } from '../store/progress'
 import { useVocab } from '../store/vocab'
@@ -19,6 +19,7 @@ export default function Profile() {
   // Only what was typed here: a name synced while this page is open must not be saved back as it was.
   const [v, setV] = useState<Partial<Record<NameField, string>>>({})
   const [saved, setSaved] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const [now] = useState(() => Date.now())
   const log = useProgress((st) => st.log)
   const sessions = useVocab((st) => st.sessions)
@@ -150,7 +151,11 @@ export default function Profile() {
         <button
           type="button"
           className="ghost"
-          onClick={() => void getSupabase().then((s) => s?.auth.signOut({ scope: 'local' }))}
+          disabled={leaving}
+          onClick={() => {
+            setLeaving(true)
+            void signOut()
+          }}
         >
           {t('profile.signOut')}
         </button>
