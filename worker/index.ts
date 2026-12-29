@@ -4,8 +4,11 @@ export async function ping() {
     `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/profiles?select=user_id&limit=1`,
     { headers: { apikey: import.meta.env.VITE_SUPABASE_ANON_KEY } },
   )
+  const body = await res.text()
+  // Anonymous reads are not granted, on purpose. Postgres itself sends 42501, so it is awake.
   // Throwing marks the run as failed in the Cloudflare dashboard.
-  if (!res.ok) throw new Error(`Supabase ping failed: ${res.status} ${await res.text()}`)
+  if (!res.ok && !body.includes('"42501"'))
+    throw new Error(`Supabase ping failed: ${res.status} ${body}`)
   console.log(`Supabase ping: ${res.status}`)
 }
 
